@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Contatos dos materiais</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0D0D0C;--sup:#161614;--linha:#2C2C28;--texto:#F5F4EF;--texto2:#A6A49B;--laranja:#D97757;--claro:#F0A285;--erro:#FF8E7A;--tinta:#141413}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 15px/1.6 'Poppins',system-ui,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.larg{max-width:920px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.03em;line-height:1.15;margin:0}
+input{width:100%;min-width:0;font:500 16px 'Poppins',system-ui,sans-serif;padding:14px;border:1px solid #3A3A35;border-radius:12px;background:var(--sup);color:var(--texto)}
+input:focus{outline:3px solid rgba(217,119,87,.3);border-color:var(--laranja)}
+button,.botao{font:600 14px/1.2 'Poppins',system-ui,sans-serif;border:1px solid #3A3A35;border-radius:10px;background:var(--sup);color:var(--texto);padding:13px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.botao:hover{border-color:var(--laranja)}
+.forte{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+#entrar{max-width:360px;margin:12vh auto 0;display:grid;gap:14px}
+.erro{color:var(--erro);margin:0;font-size:14px}
+.topo{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.conta{color:var(--texto2);margin:6px 0 14px}
+#filtro{margin-bottom:12px}
+#filtro button{border-radius:999px;font-weight:500}
+#filtro button[aria-pressed=true]{background:rgba(217,119,87,.16);border-color:var(--laranja)}
+#filtro b{color:var(--claro);margin-left:6px}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+li{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+li b{display:block;font-size:16px}
+li span{display:block;color:var(--texto2);font-size:14px}
+li .tag{display:inline-block;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--claro);border:1px solid rgba(217,119,87,.45);border-radius:999px;padding:2px 10px}
+li .acoes a{color:var(--tinta)}
+.apagar{color:var(--erro);background:transparent}
+@media(min-width:680px){li{grid-template-columns:1fr auto;align-items:center}}
+</style>
+</head>
+<body>
+<main class="larg">
+  <form id="entrar" autocomplete="on">
+    <h1>Contatos</h1>
+    <input type="text" name="username" value="painel" autocomplete="username" hidden>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button class="forte" type="submit">Entrar</button>
+    <p class="erro" id="erro" role="alert"></p>
+  </form>
+  <section id="painel" hidden>
+    <div class="topo">
+      <h1>Contatos</h1>
+      <div class="acoes"><button type="button" id="atualizar">Atualizar</button><button type="button" id="csv" class="forte">Baixar CSV</button><button type="button" id="sair">Sair</button></div>
+    </div>
+    <p class="conta" id="conta" aria-live="polite"></p>
+    <div class="acoes" id="filtro" role="group" aria-label="Filtrar por material"></div>
+    <input id="busca" type="search" placeholder="Nome, e-mail ou WhatsApp" aria-label="Buscar">
+    <ul id="lista"></ul>
+  </section>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+let senha='', todos=[], materiais={}, escolhido='';
+try{senha=sessionStorage.getItem('guia-painel')||''}catch(e){}
+const api=(metodo,corpo)=>fetch('/api/guia',{method:metodo,cache:'no-store',headers:{authorization:'Bearer '+senha,'content-type':'application/json'},body:corpo&&JSON.stringify(corpo)});
+const data=i=>new Date(i).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const zap=n=>n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n;
+const nomeMaterial=m=>materiais[m]||m||'sem material';
+const origem=c=>['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(u=>c[u]).filter(Boolean).join(' / ');
+const filtrados=()=>{const q=$('busca').value.trim().toLowerCase(), n=q.replace(/\D/g,'');
+  return todos.filter(c=>(!escolhido||c.material===escolhido)&&(!q||(c.nome+' '+c.email).toLowerCase().includes(q)||(n&&c.whatsapp.includes(n))))};
+function el(tag,texto,attrs){const e=document.createElement(tag);if(texto)e.textContent=texto;Object.assign(e,attrs||{});return e}
+function filtro(){
+  $('filtro').textContent='';
+  const ids=['',...new Set([...Object.keys(materiais),...todos.map(c=>c.material)])];
+  ids.forEach(id=>{
+    const b=el('button',id?nomeMaterial(id):'Todos',{type:'button'});
+    b.append(el('b',String(id?todos.filter(c=>c.material===id).length:todos.length)));
+    b.setAttribute('aria-pressed',id===escolhido);
+    b.addEventListener('click',()=>{escolhido=id;pintar()});
+    $('filtro').append(b);
+  });
+}
+function pintar(){
+  const lista=filtrados();
+  filtro();
+  $('conta').textContent=todos.length+(todos.length===1?' contato':' contatos')+(lista.length!==todos.length?' · '+lista.length+' na tela':'');
+  $('lista').textContent='';
+  lista.forEach(c=>{
+    const li=el('li'), dados=el('div'), acoes=el('div','',{className:'acoes'});
+    dados.append(el('span',nomeMaterial(c.material),{className:'tag'}),el('b',c.nome),el('span',c.email),el('span',zap(c.whatsapp)+' · '+data(c.criado_em)+(origem(c)?' · '+origem(c):'')));
+    const b=el('button','Apagar',{type:'button',className:'apagar'});
+    b.addEventListener('click',async()=>{if(!confirm('Apagar o contato de '+c.nome+' em "'+nomeMaterial(c.material)+'"? Não dá para desfazer.'))return;
+      const r=await api('DELETE',{id:c.id});if(r.ok){todos=todos.filter(x=>x.id!==c.id);pintar()}else alert('Não foi possível apagar.')});
+    acoes.append(el('a','WhatsApp',{className:'botao forte',href:'https://wa.me/55'+c.whatsapp,target:'_blank',rel:'noopener noreferrer'}),b);
+    li.append(dados,acoes);$('lista').append(li);
+  });
+}
+async function carregar(){
+  $('erro').textContent='';
+  try{
+    const r=await api('GET');
+    if(!r.ok){sair();$('erro').textContent=r.status===401?'Senha incorreta.':'Não foi possível carregar agora.';return}
+    ({contatos:todos,materiais}=await r.json());
+    try{sessionStorage.setItem('guia-painel',senha)}catch(e){}
+    $('entrar').hidden=true;$('painel').hidden=false;$('senha').value='';pintar();
+  }catch(e){$('erro').textContent='Sem conexão. Tente de novo.'}
+}
+function sair(){senha='';todos=[];try{sessionStorage.removeItem('guia-painel')}catch(e){}$('lista').textContent='';$('painel').hidden=true;$('entrar').hidden=false}
+$('entrar').addEventListener('submit',e=>{e.preventDefault();senha=$('senha').value.trim();carregar()});
+$('atualizar').addEventListener('click',carregar);
+$('sair').addEventListener('click',sair);
+$('busca').addEventListener('input',pintar);
+$('csv').addEventListener('click',()=>{
+  // célula começando com = + - @ vira texto, para a planilha não executar fórmula
+  const cel=v=>{v=String(v||'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const linhas=[['Data','Material','Nome','E-mail','WhatsApp','Origem','Campanha','Mídia','Conteúdo','Termo','Autorizou contato']]
+    .concat(filtrados().map(c=>[data(c.criado_em),nomeMaterial(c.material),c.nome,c.email,c.whatsapp,c.utm_source,c.utm_campaign,c.utm_medium,c.utm_content,c.utm_term,c.consentimento?'sim':'não']));
+  const a=el('a','',{href:URL.createObjectURL(new Blob(['\ufeff'+linhas.map(l=>l.map(cel).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),download:'contatos'+(escolhido?'-'+escolhido:'')+'.csv'});
+  a.click();URL.revokeObjectURL(a.href);
+});
+if(senha)carregar();
+})();
+</script>
+</body>
+</html>
