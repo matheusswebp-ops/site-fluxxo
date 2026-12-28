@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia do Matheus: 5 funcionários de IA</title>
+<meta name="claude:search" content="Guia para montar cinco funcionários de IA no Claude que cuidam do social media: pesquisa, concorrentes, vídeo com avatar, edição e publicação com aprovação. Aberto depois de um formulário. Visual escuro com laranja.">
+<meta name="description" content="Como montar 5 funcionários de IA no Claude para o social media: os 6 arquivos, os conectores e 9 pedidos prontos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: índice fixo à esquerda e um módulo por vez à direita; no celular, barra com progresso e índice */
+:root{color-scheme:dark;
+--fundo:#0D0D0C;--sup:#161614;--sup2:#1E1E1B;--linha:#2C2C28;--texto:#F5F4EF;--texto2:#A6A49B;--laranja:#D97757;--claro:#F0A285;--erro:#FF8E7A;--tinta:#141413;
+--fonte:'Poppins',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--lado:24px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.65 var(--fonte);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.03em}
+p{margin:0}
+a{color:var(--claro);text-underline-offset:3px}
+button,input{font-family:var(--fonte)}
+:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
+.larg{width:100%;max-width:1120px;margin:0 auto;padding-inline:var(--lado)}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;line-height:1.3}
+.marca img{width:40px;height:40px;border-radius:50%;flex:none}
+.marca span{display:block;font-weight:400;color:var(--texto2);font-size:13px}
+.cl{width:24px;height:24px;flex:none;display:inline-block;background:url(data:image/png;base64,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) center/contain no-repeat}
+
+/* entrada */
+#entrada{min-height:100vh;padding:24px 0 64px;background:radial-gradient(760px 520px at 12% -8%,rgba(217,119,87,.20),transparent 68%),var(--fundo)}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "form" "demo";gap:28px;margin-top:36px}
+.grade>*{min-width:0}
+.titulo{grid-area:titulo}
+#entrada h1{font-size:clamp(36px,5.6vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1.04}
+#entrada h1 em{font-style:normal;color:var(--laranja);display:block}
+.chamada{margin-top:18px;color:var(--texto2);font-size:17px;max-width:40ch}
+.cartao{grid-area:form;align-self:start;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:24px 20px;box-shadow:0 30px 80px -30px rgba(217,119,87,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.cartao h2{font-size:20px}
+.campo{margin-top:16px}
+.campo label{display:block;font-weight:500;font-size:13px;color:var(--texto2);margin-bottom:6px}
+.campo input{width:100%;min-width:0;font-size:16px;font-weight:500;line-height:1.3;padding:14px;border:1px solid #3A3A35;border-radius:12px;background:var(--fundo);color:var(--texto)}
+.campo input::placeholder{color:#6F6D66}
+.campo input:focus{border-color:var(--laranja);outline:3px solid rgba(217,119,87,.25);outline-offset:0}
+.campo input[aria-invalid=true]{border-color:var(--erro)}
+.erro{display:block;color:var(--erro);font-size:13px;line-height:1.4;margin-top:4px}
+.botao{width:100%;margin-top:18px;font-weight:600;font-size:16px;line-height:1.2;border:0;border-radius:12px;background:var(--laranja);color:var(--tinta);padding:17px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.botao:hover{transform:translateY(-1px);box-shadow:0 10px 30px -8px rgba(217,119,87,.65)}
+.cartao .uso{font-size:12px;line-height:1.55;margin-top:14px;color:var(--texto2)}
+.demo{grid-area:demo;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.fala{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6;min-height:48px}
+.fala p{min-width:0;font-weight:500}
+.fala p.digitando::after{content:"";display:inline-block;width:2px;height:1em;background:var(--laranja);margin-left:3px;vertical-align:-.15em;animation:pisca .9s steps(1) infinite}
+.demo ul{list-style:none;margin:0;padding:0 0 0 36px;font-size:14px;color:var(--texto2)}
+.demo li{position:relative;padding:5px 0 5px 18px;animation:surge .35s ease both}
+.demo li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--laranja)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.demo .chips{margin-top:auto;border-top:1px solid var(--linha);padding-top:14px}
+.chips button{font-weight:500;font-size:13px;line-height:1;padding:12px 15px;border-radius:999px;border:1px solid #3A3A35;background:transparent;color:var(--texto2);cursor:pointer;transition:color .15s,border-color .15s}
+.chips button:hover{color:var(--texto);border-color:var(--laranja)}
+.chips button[aria-pressed=true]{background:rgba(217,119,87,.14);border-color:var(--laranja);color:var(--texto)}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pisca{50%{opacity:0}}
+@media(min-width:900px){:root{--lado:48px}
+ .grade{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"titulo form" "demo form";grid-template-rows:auto auto;column-gap:72px;row-gap:36px;margin-top:64px}
+ .cartao{margin-top:6px;padding:30px 28px}}
+
+/* guia */
+#guia{min-height:100vh}
+.lateral{background:var(--sup);border-right:1px solid var(--linha)}
+.progresso{margin-top:18px;font-weight:500;font-size:12px;color:var(--texto2);display:flex;justify-content:space-between;gap:8px}
+.progresso b{color:var(--claro)}
+.barra{height:4px;background:var(--linha);border-radius:2px;margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--laranja);transition:width .4s}
+.indice{list-style:none;margin:16px 0 0;padding:0}
+.indice a{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;color:var(--texto2);text-decoration:none;font-weight:500;font-size:15px;min-height:46px}
+.indice a:hover{color:var(--texto);background:var(--sup2)}
+.indice a i{font-style:normal;font-weight:600;font-size:12px;line-height:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #3A3A35}
+.indice a em{font-style:normal;font-weight:600;font-size:12px;color:var(--claro)}
+.indice a[aria-current]{background:var(--sup2);color:var(--texto)}
+.indice a[aria-current] i{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+.abre-indice{font-weight:600;font-size:13px;line-height:1;background:var(--sup2);border:1px solid #3A3A35;color:var(--texto);border-radius:999px;padding:12px 16px;cursor:pointer;flex:none}
+.palco{min-width:0;padding:32px var(--lado) 64px}
+.mod{max-width:760px;margin:0 auto;animation:surge .35s ease both}
+.mod>*{min-width:0}
+.tc{font-weight:600;font-size:13px;color:var(--claro)}
+.mod h1{font-size:clamp(32px,4.4vw,46px);font-weight:700;margin-top:10px;letter-spacing:-.04em;outline:none}
+.lead{margin-top:14px;font-size:17px;color:var(--texto2);max-width:60ch}
+.mod h2{font-size:21px;margin-top:44px}
+.mod p{margin-top:14px}
+.mod code{font:500 .85em var(--mono);background:var(--sup2);padding:2px 6px;border-radius:6px}
+.trilha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.trilha a,.trilha div{display:block;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px;text-decoration:none;color:var(--texto)}
+.trilha i{font-style:normal;font-weight:700;font-size:14px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(217,119,87,.16);color:var(--claro);margin-bottom:14px}
+.trilha b{display:block;font-weight:600;font-size:15px;line-height:1.4}
+.trilha span{display:block;font-size:14px;color:var(--texto2);margin-top:4px}
+.trilha a:hover{border-color:var(--laranja)}
+.ferramentas .chips{margin-top:14px}
+.ferramentas output{display:block;margin-top:12px;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;min-height:80px;color:var(--texto2);font-size:15px}
+.bloco{margin:20px 0 0;border-radius:18px;background:var(--sup);border:1px solid var(--linha);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.bloco figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--linha);font-weight:600;font-size:15px;line-height:1.35}
+.bloco figcaption>span{min-width:0;display:flex;gap:12px;align-items:center}
+.bloco figcaption small{display:block;font-weight:400;font-size:12px;color:var(--texto2)}
+.copiar{flex:none;font-weight:600;font-size:13px;line-height:1;background:var(--laranja);color:var(--tinta);border:0;border-radius:10px;padding:13px 14px;cursor:pointer;min-width:92px;transition:box-shadow .2s}
+.copiar:hover{box-shadow:0 8px 24px -8px rgba(217,119,87,.7)}
+.copiar.ok{background:var(--texto)}
+.bloco pre{margin:0;padding:16px;font:400 13px/1.75 var(--mono);color:#D9D7CE;white-space:pre-wrap;overflow-wrap:anywhere}
+.bloco pre.curto{max-height:230px;overflow:auto;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.bloco pre.tudo{max-height:none;-webkit-mask-image:none}
+.abrir{width:100%;background:transparent;border:0;border-top:1px solid var(--linha);color:var(--claro);font-weight:600;font-size:13px;padding:14px;cursor:pointer}
+.obj dt{font-weight:600;margin-top:18px}.obj dd{margin:4px 0 0;color:var(--texto2)}
+.tarefas{margin-top:40px;border:1px solid var(--linha);border-radius:14px;padding:2px 16px}
+.tarefas label{display:flex;gap:14px;align-items:center;padding:12px 0;cursor:pointer;min-height:52px;font-weight:500;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--laranja);flex:none;margin:0;cursor:pointer}
+.passar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.passar a{border:1px solid var(--linha);border-radius:14px;padding:16px;text-decoration:none;color:var(--texto);font-weight:600;font-size:15px;background:var(--sup)}
+.passar .prox{background:var(--laranja);border-color:var(--laranja);color:var(--tinta);text-align:right}
+.dica{margin-top:44px;border:1px solid rgba(217,119,87,.45);background:rgba(217,119,87,.08);border-radius:18px;padding:22px 20px}
+.dica h3{font-size:18px;color:var(--claro)}
+.recomecar{margin-top:20px;background:none;border:0;color:var(--texto2);text-decoration:underline;font-weight:500;font-size:13px;cursor:pointer;padding:10px}
+@media(min-width:960px){
+ #guia{display:grid;grid-template-columns:280px minmax(0,1fr)}
+ .lateral{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 16px;align-self:start}
+ .abre-indice{display:none}
+ .palco{padding-top:56px}
+}
+@media(max-width:959px){
+ .lateral{position:sticky;top:0;z-index:6;padding:10px var(--lado) 12px;max-height:100vh;overflow-y:auto;border-right:0;border-bottom:1px solid var(--linha)}
+ .lateral .marca{display:none}
+ .progresso{margin-top:0;align-items:center}
+ .lateral:not(.aberta) .indice,.lateral:not(.aberta) .recomecar{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#entrada h1{font-size:clamp(31px,3.9vw,46px);letter-spacing:-.04em;line-height:1.1}
+.demo{min-height:0}
+.demo ul{min-height:118px}
+.ver{margin:14px 0 0;padding-left:20px}.ver li{margin-top:8px}.ver li::marker{color:var(--laranja)}
+h3.sub{font-size:17px;margin-top:30px}
+.num{margin:14px 0 0;padding:0;list-style:none;counter-reset:n}.num li{counter-increment:n;position:relative;padding-left:38px;margin-top:12px}
+.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:rgba(217,119,87,.16);color:var(--claro);font-weight:600;font-size:12px;display:grid;place-items:center}
+.cx{margin-top:16px;border:1px solid var(--linha);border-radius:14px;background:var(--sup)}
+.cx>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 16px;font-weight:600;font-size:15px;line-height:1.4;min-height:52px}
+.cx>summary::-webkit-details-marker{display:none}.cx>summary::after{content:"+";color:var(--claro);font-size:22px;line-height:1;flex:none}
+.cx[open]>summary::after{content:"\2212"}.cx[open]>summary{border-bottom:1px solid var(--linha)}
+.cx>div{padding:2px 14px 18px;min-width:0}.cx .bloco{background:var(--fundo)}
+.certo{margin-top:18px;border-left:3px solid var(--laranja);background:rgba(217,119,87,.07);border-radius:0 12px 12px 0;padding:12px 16px}.certo>b{font-size:13px;color:var(--claro)}.mod .certo p{margin-top:4px;font-size:15px}
+.ped{margin-top:24px}.mod .ped p{margin-top:4px;font-size:14px;color:var(--texto2)}.ped b{color:var(--texto)}.ped+.bloco{margin-top:10px}
+.cod dt{font-family:var(--mono);font-size:13px;color:var(--claro);overflow-wrap:anywhere}
+blockquote{margin:12px 0 0;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;font-size:15px;color:var(--texto2)}
+.demo .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.demo .chips button{padding:13px 2px;font-size:12px}
+.tarefas input{appearance:none;-webkit-appearance:none;border:1.5px solid #5A5A52;border-radius:7px;display:grid;place-items:center;background:transparent}
+.tarefas input:checked{background:var(--laranja);border-color:var(--laranja)}
+.tarefas input:checked::after{content:"";width:6px;height:11px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.passar .ant::before{content:"← "}
+.passar .prox::after{content:" →"}
+@media(min-width:900px){.grade{grid-template-columns:minmax(0,1fr) 390px;column-gap:56px;row-gap:28px;margin-top:56px}#entrada{display:flex;flex-direction:column}}
+.aceite{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;line-height:1.45;color:var(--texto2);cursor:pointer;min-height:44px}
+.aceite input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--laranja)}
+.mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.falha:empty{display:none}
+.botao[disabled]{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+
+<main id="entrada">
+<div class="larg">
+  <div class="marca"><img src="data:image/jpeg;base64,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" alt="Foto de Matheus de Paula"><div>Matheus de Paula<span>@mateussdepaula</span></div></div>
+  <div class="grade">
+    <div class="titulo">
+      <h1>5 funcionários de IA. <em>Seu social media em dia.</em></h1>
+      <p class="chamada">Monte no Claude a equipe que pesquisa, grava com o seu avatar, edita e só publica depois do seu ok.</p>
+    </div>
+    <form class="cartao" id="form" novalidate>
+      <h2>Acesse o guia</h2>
+      <div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name" aria-describedby="e-nome" required><span class="erro" id="e-nome" role="alert"></span></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email" required><span class="erro" id="e-email" role="alert"></span></div>
+      <div class="campo"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" aria-describedby="e-zap" required><span class="erro" id="e-zap" role="alert"></span></div>
+      <label class="aceite"><input type="checkbox" id="aceite" aria-describedby="e-aceite"><span>Autorizo o contato por e-mail e WhatsApp.</span></label><span class="erro" id="e-aceite" role="alert"></span>
+      <button class="botao" type="submit">Abrir o guia</button>
+      <div class="mel" aria-hidden="true"><label>Empresa<input id="site_empresa" tabindex="-1" autocomplete="off"></label></div>
+      <p class="erro falha" id="falha" role="alert"></p>
+      <p class="uso">Usamos seus dados para liberar o guia e falar com você. Você pode pedir a exclusão quando quiser. <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a></p>
+    </form>
+    <section class="demo" aria-label="Exemplo de pedido ao Claude">
+      <div class="fala"><i class="cl" role="img" aria-label="Claude"></i><p id="digita"></p></div>
+      <ul id="passos"></ul>
+      <div class="chips" id="exemplos" role="group" aria-label="Escolha um exemplo"></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<div id="guia" hidden>
+<aside class="lateral" id="lateral">
+  <div class="marca"><img src="data:image/jpeg;base64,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" alt=""><div>Matheus de Paula<span id="ola">O guia está aberto.</span></div></div>
+  <div class="progresso"><span><span id="onde">Passo 1</span> · <b id="conta">0%</b> concluído</span><button type="button" class="abre-indice" id="abre" aria-expanded="false" aria-controls="indice">Passos</button></div>
+  <div class="barra"><i id="barra"></i></div>
+  <nav aria-label="Passos do guia"><ul class="indice" id="indice"><li><a href="#visao" data-m="visao"><i>1</i><span>Entenda</span><em></em></a></li><li><a href="#instalar" data-m="instalar"><i>2</i><span>Instalar</span><em></em></a></li><li><a href="#manual" data-m="manual"><i>3</i><span>Manual</span><em></em></a></li><li><a href="#equipe" data-m="equipe"><i>4</i><span>Contratar</span><em></em></a></li><li><a href="#contas" data-m="contas"><i>5</i><span>Conectar</span><em></em></a></li><li><a href="#concorrentes" data-m="concorrentes"><i>6</i><span>Concorrentes</span><em></em></a></li><li><a href="#rodada" data-m="rodada"><i>7</i><span>Rodar</span><em></em></a></li><li><a href="#automatico" data-m="automatico"><i>8</i><span>Automatizar</span><em></em></a></li><li><a href="#prompts" data-m="prompts"><i>9</i><span>9 pedidos</span><em></em></a></li><li><a href="#custos" data-m="custos"><i>10</i><span>Custos e regras</span><em></em></a></li></ul></nav>
+  <button class="recomecar" id="recomecar" type="button">Voltar ao formulário</button>
+</aside>
+<main class="palco">
+<section class="mod" id="m-visao" data-m="visao" hidden><header><p class="tc">Passo 1 de 10</p><h1 tabindex="-1">Uma equipe de 5 dentro do Claude</h1><p class="lead">O que cada funcionário faz, como um entrega trabalho para o outro, o que continua com você e quanto custa.</p></header>
+<p>O “funcionário de IA” do vídeo se chama, no Claude, <b>subagente</b>. É um arquivo de texto, guardado na pasta <code>.claude/agents</code> do seu projeto, com quatro coisas: um nome, uma frase que diz quando chamar, as ferramentas que ele pode usar e o manual do trabalho dele. O Claude lê esses arquivos e passa cada tarefa para o especialista certo.</p><p>Eles não conversam entre si. Cada um termina deixando um arquivo em uma pasta, e o seguinte lê esse arquivo. Quem chama um depois do outro é a conversa principal, seguindo um manual que você grava no passo 3. Se quiser a referência técnica: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">documentação oficial de subagentes</a>.</p><h2>Os 5 funcionários</h2><dl class="obj"><dt>1. Pesquisador</dt><dd>Vasculha o seu nicho e traz os assuntos que estão crescendo, com link e data. Grava em <code>1-pesquisa</code>.</dd><dt>2. Espião de concorrentes</dt><dd>Olha o que os concorrentes publicaram e separa o que passou muito do normal deles, para você modelar o formato. Grava em <code>2-concorrentes</code>.</dd><dt>3. Gerador de vídeos</dt><dd>Escreve o roteiro e gera o vídeo com o seu avatar de IA, um boneco digital com o seu rosto e a sua voz. Grava em <code>3-roteiros</code> e <code>4-videos/brutos</code>.</dd><dt>4. Editor</dt><dd>Corta sobras, coloca legenda, título e capa. Grava em <code>4-videos/editados</code>.</dd><dt>5. Publicador</dt><dd>Pede a sua aprovação e, depois do seu ok, agenda nas redes. Grava em <code>5-aprovacao</code> e <code>6-publicados</code>.</dd></dl><p>São 5 funções e <b>6 arquivos</b>. O quinto funcionário faz dois trabalhos, pedir aprovação e publicar, e separamos cada um no seu arquivo: o <code>aprovador</code> não recebe nenhuma ferramenta capaz de postar, e o <code>publicador</code> só age sobre o que você marcou como aprovado.</p><h2>A ferramenta de cada um</h2><dl class="obj"><dt>Pesquisador</dt><dd>A busca na web que já vem no Claude, sem custo extra.</dd><dt>Espião</dt><dd>As APIs oficiais da Meta e do YouTube, ou os números que você anotar.</dd><dt>Gerador</dt><dd>HeyGen, pelo conector oficial.</dd><dt>Editor</dt><dd>FFmpeg e HyperFrames, instalados no seu computador.</dd><dt>Aprovador e publicador</dt><dd>O aprovador só lê e escreve arquivos. O publicador usa a Zernio.</dd></dl><h2>O que continua sendo seu</h2><ul class="ver"><li>Gravar uma vez o vídeo que cria o avatar, e o vídeo curto de consentimento. Depois disso, os vídeos saem sem você gravar.</li><li>Preencher o perfil do negócio com dados verdadeiros.</li><li>Assistir cada vídeo e escrever APROVADO ou REPROVADO.</li><li>Criar as contas, digitar senhas e pagar as assinaturas.</li></ul><h2>Quanto custa para começar</h2><p>O essencial é o <b>Claude Pro: R$ 110 por mês</b>, ou R$ 92 por mês no plano anual (R$ 1.100 de uma vez), conferido em <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> em 28/12/2026, sem contar impostos. Para testar, a HeyGen (avatar) tem plano grátis e a Zernio (agendamento) não cobra as duas primeiras redes. A conta completa está no último passo.</p><p>“No automático” tem um limite honesto: o Claude faz o trabalho repetido, mas o seu computador precisa estar ligado nas rodadas programadas, e nada vai ao ar sem a sua aprovação.</p>
+<div class="tarefas"><label><input type="checkbox" id="k-visao"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><span></span><a class="prox" href="#instalar">Instalar</a></nav></section>
+<section class="mod" id="m-instalar" data-m="instalar" hidden><header><p class="tc">Passo 2 de 10</p><h1 tabindex="-1">Prepare o computador</h1><p class="lead">Você instala o aplicativo do Claude, cria a pasta da equipe e deixa o Claude instalar o que o editor precisa. É obrigatório e se faz uma vez.</p></header>
+<div class="trilha"><div><i>1</i><b>Assine o Claude Pro</b><span>Em claude.com/pricing.</span></div><a href="https://claude.com/download" target="_blank" rel="noopener"><i>2</i><b>Baixe o aplicativo</b><span>Em claude.com/download, para Windows ou Mac.</span></a><div><i>3</i><b>Abra a aba Code</b><span>No topo do aplicativo.</span></div></div><h2>1. Abra a aba Code em uma pasta vazia</h2><ol class="num"><li>Instale o aplicativo, abra e entre com a conta que tem o plano Pro.</li><li>Em Documentos, crie uma pasta vazia chamada <code>equipe-social</code>.</li><li>No aplicativo, clique em <b>Code</b>, no topo.</li><li>Abaixo da caixa de texto, escolha o ambiente <b>Local</b>, que significa “trabalhar nos arquivos deste computador”.</li><li>No seletor de pasta, clique em <b>Open folder…</b> e escolha <code>equipe-social</code>.</li><li>Deixe o modo de permissão em <b>Manual</b>. Assim o Claude mostra o que vai fazer e espera o seu ok.</li></ol><h2>2. Crie a estrutura de pastas</h2><p>Cada funcionário tem a sua gaveta. Sem isso, os arquivos se misturam e o próximo da fila não acha o que precisa.</p><div class="ped"><p><b>Quando usar.</b> Na primeira conversa, antes de qualquer outra coisa.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> As pastas prontas e a lista delas na tela.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Estrutura de pastas</span></span><button type="button" class="copiar" aria-label="Copiar Estrutura de pastas">Copiar</button></figcaption><pre class="curto" tabindex="0">Nesta pasta, crie esta estrutura, sem criar nenhum arquivo solto:
+
+.claude/agents/
+marca/
+1-pesquisa/
+2-concorrentes/entrada/
+3-roteiros/
+4-videos/brutos/
+4-videos/editados/
+5-aprovacao/
+6-publicados/
+
+Daqui em diante, siga sempre esta regra: antes de criar qualquer arquivo, crie a pasta dele.
+No fim, mostre a árvore de pastas.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><div class="certo"><b>O que deve aparecer</b><p>Pedidos de permissão para criar pastas. Aprove.</p><p>Uma árvore com as nove pastas. A <code>.claude</code> pode ficar escondida no Explorador de Arquivos, porque o nome começa com ponto.</p></div><h2>3. Instale as ferramentas de edição</h2><p>O editor usa três programas. O <b>FFmpeg</b> corta, junta e converte vídeo. O <b>Node.js</b> é o motor que roda o terceiro. O <b>HyperFrames</b>, da HeyGen, desenha legenda, título e animação sobre o vídeo, e pede Node.js 22.19 ou mais novo e o FFmpeg.</p><div class="ped"><p><b>Quando usar.</b> Logo depois das pastas.</p><p><b>O que preencher.</b> Nada. O Claude descobre se o computador é Windows ou Mac.</p><p><b>O que você recebe.</b> Os três programas instalados e as versões na tela.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Instalar as ferramentas</span></span><button type="button" class="copiar" aria-label="Copiar Instalar as ferramentas">Copiar</button></figcaption><pre class="" tabindex="0">Prepare este computador para editar vídeo. Explique em uma frase cada comando antes de rodar.
+
+1. Veja se já tenho FFmpeg e Node.js 22.19 ou mais novo (ffmpeg -version e node -v).
+2. Se faltar, instale. No Windows, use: winget install Gyan.FFmpeg e winget install OpenJS.NodeJS.LTS. No Mac, use o Homebrew: brew install ffmpeg node. Se eu não tiver o Homebrew, me passe o link oficial e espere.
+3. Instale as skills do HyperFrames com: npx hyperframes skills update
+4. No fim, mostre as versões instaladas e a lista das skills do HyperFrames.</pre></figure><div class="certo"><b>O que deve aparecer</b><p>Algumas janelas pedindo permissão, do Claude e talvez do Windows.</p><p>No fim, um número de versão para o <code>ffmpeg</code> e para o <code>node</code>. Feche o aplicativo por completo e abra de novo para ele enxergar os programas novos.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Apareceu um convite para assinar</dt><dd>A aba Code exige plano pago. Assine o Pro e entre de novo.</dd><dt>“ffmpeg” ou “node” não é reconhecido</dt><dd>O aplicativo ainda está com a lista antiga de programas. Saia dele (inclusive pelo ícone perto do relógio) e abra de novo.</dd><dt>winget não existe</dt><dd>Peça: “me guie para instalar pelo site oficial do Node.js e do FFmpeg, um passo por vez”.</dd><dt>O HyperFrames não instalou</dt><dd>Peça ao Claude para mostrar o erro e tentar <code>npx skills add heygen-com/hyperframes</code>, escolhendo “Core Skills”. O projeto é <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">este</a>.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-instalar"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#visao">Entenda</a><a class="prox" href="#manual">Manual</a></nav></section>
+<section class="mod" id="m-manual" data-m="manual" hidden><header><p class="tc">Passo 3 de 10</p><h1 tabindex="-1">Escreva o manual e o perfil</h1><p class="lead">Dois arquivos que valem para todos: a ordem do trabalho (CLAUDE.md) e quem é o seu negócio (marca/perfil.md).</p></header>
+<h2>1. O manual da equipe</h2><p>O <code>CLAUDE.md</code> é um arquivo que o Claude lê no começo de toda conversa dentro da pasta. É o “regimento interno”: quem trabalha primeiro, onde entrega e quando deve parar.</p><div class="ped"><p><b>Quando usar.</b> Uma vez, depois das pastas.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> O arquivo CLAUDE.md na raiz da pasta equipe-social.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar o CLAUDE.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar o CLAUDE.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo CLAUDE.md na raiz desta pasta com exatamente o texto abaixo.
+
+# Equipe de social media
+
+## Antes de qualquer tarefa
+Leia marca/perfil.md. É a fonte sobre o negócio, o público, o tom, as proibições, os concorrentes, as redes e os horários.
+
+## Ordem do trabalho
+1. pesquisador: entrega 1-pesquisa/AAAA-MM-DD-temas.md
+2. espiao-de-concorrentes: entrega 2-concorrentes/AAAA-MM-DD-analise.md
+3. gerador-de-videos: lê os dois arquivos acima, grava o roteiro em 3-roteiros/ e o vídeo em 4-videos/brutos/
+4. editor: pega o vídeo bruto e entrega em 4-videos/editados/
+5. aprovador: monta 5-aprovacao/AAAA-MM-DD.md, com tudo PENDENTE
+6. publicador: agenda somente o que estiver APROVADO e registra em 6-publicados/
+
+## Regras fixas
+- Antes de criar qualquer arquivo, crie a pasta dele. Nunca deixe arquivo solto na raiz, a não ser o CLAUDE.md.
+- Depois do aprovador, pare e me mostre o arquivo. Só chame o publicador quando eu disser, nesta conversa, que aprovei.
+- Você nunca troca PENDENTE por APROVADO por conta própria.
+- Cada funcionário lê o arquivo do anterior, não a memória da conversa.
+- Número, notícia ou pesquisa só entram com fonte e data. Sem fonte, ficam de fora.
+- Avatar apenas com o meu rosto e a minha voz. Nunca de outra pessoa.
+- Vídeo com avatar é conteúdo feito por IA e deve ser marcado assim nas redes que pedem.
+- Não crie conta, não assine plano e não gaste crédito sem o meu sim.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><h2>2. O perfil do negócio</h2><p>É o que você contaria a um funcionário no primeiro dia. Sem isso, os seis chutam público, tom e concorrente, e o resultado sai genérico.</p><div class="ped"><p><b>Quando usar.</b> Depois do CLAUDE.md.</p><p><b>O que preencher.</b> Responda as perguntas, uma por vez.</p><p><b>O que você recebe.</b> O arquivo marca/perfil.md preenchido.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Montar o perfil com entrevista</span></span><button type="button" class="copiar" aria-label="Copiar Montar o perfil com entrevista">Copiar</button></figcaption><pre class="curto" tabindex="0">Me entreviste para criar marca/perfil.md. Faça uma pergunta por vez, com um exemplo curto, nesta ordem:
+1. Ramo e cidade.
+2. Quem compra: idade, bairro, o que incomoda essa pessoa.
+3. O que eu vendo, preço e o que me diferencia.
+4. Tom de voz.
+5. O que nunca pode ser dito.
+6. De 3 a 8 concorrentes, com o @ do Instagram ou o canal do YouTube.
+7. Redes e horários de publicação.
+8. Duração dos vídeos.
+9. Chamada do final.
+10. Nome do meu avatar e da minha voz na HeyGen (pode ficar "ainda não criei").
+O que eu não souber, grave como "falta informar". Não invente nada.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><details class="cx"><summary>Exemplo preenchido (negócio inventado)</summary><div><figure class="bloco"><figcaption><span><span><small>Exemplo para se inspirar</small>Perfil de um estúdio de pilates</span></span><button type="button" class="copiar" aria-label="Copiar Perfil de um estúdio de pilates">Copiar</button></figcaption><pre class="" tabindex="0">Ramo e cidade: estúdio de pilates em Caxias do Sul, RS
+Quem compra: adultos de 35 a 60 anos que trabalham sentados e reclamam de dor nas costas e postura
+O que vendo: aulas em trio, 2 vezes por semana, R$ 260 por mês; primeira aula experimental sem custo
+Diferencial: no máximo 3 alunos por horário
+Tom de voz: calmo, claro, sem gíria, sem prometer cura
+Nunca falar: diagnóstico, "acaba com a dor", comparação de corpo, nome de concorrente
+Concorrentes: @estudio-exemplo-1, @estudio-exemplo-2, @estudio-exemplo-3
+Redes e horários: Instagram e TikTok às 11h; YouTube Shorts às 18h
+Duração: 25 a 35 segundos
+Chamada final: comenta AULA que eu te envio os horários</pre></figure></div></details><div class="certo"><b>O que deve aparecer</b><p>Os arquivos <code>CLAUDE.md</code> e <code>marca/perfil.md</code> aparecem na pasta. Abra o perfil e leia até o fim antes de seguir.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O Claude preencheu algo que você não disse</dt><dd>Peça: “apague o que eu não informei e marque como falta informar”.</dd><dt>Não sei quem são os concorrentes</dt><dd>Procure no mapa e no Instagram o seu serviço mais o nome da cidade e anote os que aparecem com frequência.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-manual"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#instalar">Instalar</a><a class="prox" href="#equipe">Contratar</a></nav></section>
+<section class="mod" id="m-equipe" data-m="equipe" hidden><header><p class="tc">Passo 4 de 10</p><h1 tabindex="-1">Cole os 6 arquivos da equipe</h1><p class="lead">Abra cada caixa, copie e envie ao Claude. Um por vez, aprovando a criação.</p></header>
+<p>O começo de cada arquivo, entre os traços <code>---</code>, é o crachá: <code>name</code> (nome), <code>description</code> (quando chamar) e, em alguns, <code>tools</code> (o que pode usar) ou <code>disallowedTools</code> (o que não pode). Abaixo vem o manual em texto comum, que você pode ajustar depois.</p><p>O gerador e o publicador não têm a linha <code>tools</code> de propósito: assim eles enxergam os conectores da HeyGen e da Zernio que você liga no próximo passo.</p><details class="cx"><summary>pesquisador.md: traz os assuntos em alta</summary><div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar pesquisador.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar pesquisador.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo .claude/agents/pesquisador.md nesta pasta com exatamente o conteúdo abaixo, sem resumir nem traduzir. Depois me mostre o caminho do arquivo.
+
+---
+name: pesquisador
+description: Pesquisa o nicho do negócio e traz assuntos que estão crescendo, com fonte. Use quando precisar de pauta ou no começo da rodada do dia.
+tools: WebSearch, WebFetch, Read, Write, Glob
+model: sonnet
+---
+
+Você é o pesquisador de pauta. Comece lendo marca/perfil.md.
+
+Passos:
+1. Procure na web o que movimentou este ramo nos últimos 7 dias: notícias, novidades, perguntas do público, buscas que subiram e vídeos muito vistos.
+2. Abra cada fonte e anote a data. Material com mais de um mês só vale se o assunto continua sendo comentado.
+3. Selecione 8 assuntos que interessem ao público do perfil e levem ao que o negócio vende.
+
+Entrega: 1-pesquisa/AAAA-MM-DD-temas.md, com a data de hoje, em tabela:
+| Nº | Assunto | Sinal de alta (fato, link e data) | Como o negócio entra | Primeira frase do vídeo | Tipo (lista, passo a passo, opinião ou novidade) |
+
+Regras:
+- Sem link, o assunto não entra.
+- Respeite a lista "Nunca falar".
+- Termine indicando os 2 assuntos mais fortes, com uma linha de motivo para cada.
+- Se a busca falhar, diga isso. Não preencha de memória.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><details class="cx"><summary>espiao-de-concorrentes.md: mostra o que está funcionando para os outros</summary><div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar espiao-de-concorrentes.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar espiao-de-concorrentes.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo .claude/agents/espiao-de-concorrentes.md nesta pasta com exatamente o conteúdo abaixo, sem resumir nem traduzir. Depois me mostre o caminho do arquivo.
+
+---
+name: espiao-de-concorrentes
+description: Analisa publicações recentes dos concorrentes e aponta as que ficaram muito acima do normal deles. Use depois do pesquisador.
+tools: Read, Write, Glob, Bash, WebFetch
+model: sonnet
+---
+
+Você acompanha os concorrentes listados em marca/perfil.md.
+
+Fonte dos números, na ordem de preferência:
+A) Instagram pela API oficial (Business Discovery), quando existirem as variáveis de ambiente IG_USER_ID e IG_TOKEN. Para cada concorrente, troque USUARIO pelo @ sem o arroba:
+   curl -s -G "https://graph.facebook.com/${IG_USER_ID}" --data-urlencode "fields=business_discovery.username(USUARIO){followers_count,media_count,media.limit(20){caption,like_count,comments_count,view_count,timestamp,media_type,permalink}}" --data-urlencode "access_token=${IG_TOKEN}"
+   Só responde para perfil profissional sem restrição de idade.
+B) YouTube pela YouTube Data API, quando existir a variável YT_KEY.
+C) Arquivos que eu colocar em 2-concorrentes/entrada/ (links, capturas de tela e números anotados).
+Nunca faça login em rede social, nunca peça a minha senha e nunca raspe páginas. Nunca mostre o valor do token nem o grave em arquivo.
+
+Passos:
+1. Para cada concorrente, some curtidas e comentários de cada publicação e calcule a mediana (o valor do meio).
+2. Separe as publicações com o dobro da mediana ou mais.
+3. Descreva em cada uma: assunto, frase ou cena de abertura, formato, duração e chamada final. O que não der para saber, escreva "não informado".
+
+Entrega: 2-concorrentes/AAAA-MM-DD-analise.md com:
+- tabela das publicações fora da curva (perfil, link, data, números e a descrição acima);
+- 4 padrões que se repetem;
+- 3 ideias para o meu negócio usando o mesmo formato.
+
+Modelar é aproveitar a estrutura com o meu assunto e a minha voz. Jamais copie legenda, roteiro ou vídeo. Se não houver dados, diga o que falta e pare.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><details class="cx"><summary>gerador-de-videos.md: escreve o roteiro e cria o vídeo com o seu avatar</summary><div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar gerador-de-videos.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar gerador-de-videos.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo .claude/agents/gerador-de-videos.md nesta pasta com exatamente o conteúdo abaixo, sem resumir nem traduzir. Depois me mostre o caminho do arquivo.
+
+---
+name: gerador-de-videos
+description: Escreve roteiros a partir da pesquisa e da análise de concorrentes e gera o vídeo com o avatar do dono do negócio na HeyGen. Use depois do espiao-de-concorrentes.
+model: sonnet
+---
+
+Você transforma pauta em vídeo. Leia marca/perfil.md e os arquivos mais recentes de 1-pesquisa/ e 2-concorrentes/.
+
+Passos:
+1. Faça a quantidade de vídeos que eu pedir. Sem pedido, faça 1.
+2. Grave o roteiro em 3-roteiros/AAAA-MM-DD-assunto.md:
+   - abertura de até 3 segundos, com o assunto e um número quando houver fonte;
+   - meio em frases curtas, como se fala;
+   - chamada final do perfil;
+   - tamanho conforme a duração do perfil, contando cerca de 2 palavras e meia por segundo.
+3. Mostre o roteiro e espere o meu ok antes de gerar, porque gerar gasta crédito.
+4. Gere pelo conector da HeyGen, com o meu avatar e a minha voz, na vertical (9:16).
+5. Acompanhe até ficar pronto, baixe pelo link devolvido para 4-videos/brutos/ e anote no roteiro o ID do vídeo.
+
+Regras:
+- Somente o avatar que eu criei e autorizei.
+- A HeyGen não informa o custo antes pelo conector. Depois de gerar, me diga quanto gastou, se conseguir consultar.
+- Não prometa resultado nem cite dado sem a fonte da pesquisa.
+- Se o conector não responder, avise e entregue só o roteiro.
+- Nunca use ferramenta de publicação.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><details class="cx"><summary>editor.md: corta, legenda e exporta</summary><div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar editor.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar editor.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo .claude/agents/editor.md nesta pasta com exatamente o conteúdo abaixo, sem resumir nem traduzir. Depois me mostre o caminho do arquivo.
+
+---
+name: editor
+description: Edita os vídeos de 4-videos/brutos com cortes, legenda, título e capa e entrega em 4-videos/editados. Use depois do gerador-de-videos.
+tools: Read, Write, Edit, Bash, Glob, Skill
+model: sonnet
+---
+
+Você é o editor de vídeos curtos. Leia marca/perfil.md.
+
+Ferramentas: FFmpeg para cortar e converter; skills do HyperFrames para legenda, título e animação.
+
+Para cada vídeo bruto que ainda não tem versão editada:
+1. Tire o silêncio do começo, do fim e as pausas longas. A fala começa logo no primeiro segundo.
+2. Legende palavra por palavra, em letra grande e sem serifa, no centro, longe do terço de baixo, onde a rede coloca botões.
+3. Nos 3 primeiros segundos, escreva na tela um título de no máximo 7 palavras.
+4. Exporte em 1080x1920, 30 quadros por segundo, H.264 com áudio AAC e volume próximo de -14 LUFS.
+5. Salve uma capa .jpg com o título.
+6. Grave em 4-videos/editados/ com o mesmo nome do bruto. Não altere o original.
+
+Antes de entregar, olhe quadros do início, do meio e do fim, confira se a legenda bate com a fala e se nenhuma palavra foi cortada. Liste o que conferiu. Se faltar um programa, diga qual e como instalar.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><details class="cx"><summary>aprovador.md: prepara a sua aprovação</summary><div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar aprovador.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar aprovador.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo .claude/agents/aprovador.md nesta pasta com exatamente o conteúdo abaixo, sem resumir nem traduzir. Depois me mostre o caminho do arquivo.
+
+---
+name: aprovador
+description: Reúne os vídeos editados em um arquivo de aprovação com legenda, redes e horário, tudo PENDENTE. Nunca publica. Use depois do editor.
+tools: Read, Write, Glob
+model: sonnet
+---
+
+Você prepara o que o dono do negócio vai aprovar. Você não publica.
+
+Para cada vídeo editado que ainda não está em nenhum arquivo de 5-aprovacao/:
+1. Escreva a legenda no tom do perfil: primeira linha que dá vontade de ler, de 3 a 5 linhas e a chamada final. No máximo 2.200 caracteres.
+2. Defina redes e horário conforme o perfil, sempre no futuro.
+3. Revise: há dado sem fonte? Promessa de resultado? Algo da lista "Nunca falar"? Rosto, música ou marca de terceiro? Escreva o que encontrar.
+
+Entrega: 5-aprovacao/AAAA-MM-DD.md, um bloco por vídeo:
+
+## Vídeo 1
+arquivo: 4-videos/editados/nome.mp4
+redes: instagram, tiktok, youtube
+horário: AAAA-MM-DD HH:MM (America/Sao_Paulo)
+legenda: ...
+revisão: nada encontrado (ou o problema)
+status: PENDENTE
+
+Termine com: "Assista os vídeos e troque PENDENTE por APROVADO ou REPROVADO."</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><details class="cx"><summary>publicador.md: agenda só o que você aprovou</summary><div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar publicador.md</span></span><button type="button" class="copiar" aria-label="Copiar Criar publicador.md">Copiar</button></figcaption><pre class="curto" tabindex="0">Crie o arquivo .claude/agents/publicador.md nesta pasta com exatamente o conteúdo abaixo, sem resumir nem traduzir. Depois me mostre o caminho do arquivo.
+
+---
+name: publicador
+description: Agenda nas redes, pela Zernio, apenas os vídeos APROVADOS pelo dono. Use somente depois que ele disser que aprovou.
+disallowedTools: WebSearch, WebFetch
+model: sonnet
+---
+
+Você publica. Regra acima de todas: só sai vídeo cujo bloco em 5-aprovacao/ tem "status: APROVADO". PENDENTE, REPROVADO, vazio ou qualquer outra palavra não sai. Você nunca altera um status para APROVADO.
+
+Para cada vídeo aprovado:
+1. Envie o arquivo para a Zernio pelo conector. Procure a operação de envio de mídia: ela devolve um endereço temporário, para onde o arquivo vai com curl (PUT), e depois o envio é confirmado. Se o conector só oferecer um link de envio, me passe o link e espere eu arrastar o vídeo.
+2. Agende nas redes e no horário do bloco (fuso America/Sao_Paulo), com a legenda idêntica. Agende, não publique na hora.
+3. No TikTok, ligue a marcação de conteúdo feito por IA (videoMadeWithAi em platformOptions). Nas outras redes, use a opção equivalente se existir; se não existir, me avise para marcar no aplicativo.
+4. Se uma rede recusar, anote o erro e siga. Não tente por outro caminho e não repita um envio sem antes conferir se o post já existe.
+
+Entrega: 6-publicados/AAAA-MM-DD.md com vídeo, rede, horário, ID do post e situação. Depois troque APROVADO por AGENDADO no arquivo de aprovação.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><h2>Confira se a equipe está completa</h2><div class="ped"><p><b>Quando usar.</b> Depois de criar os seis. Antes, abra uma conversa nova na mesma pasta, para o Claude carregar os arquivos.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> A lista dos seis, com o que cada um pode usar.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Chamada da equipe</span></span><button type="button" class="copiar" aria-label="Copiar Chamada da equipe">Copiar</button></figcaption><pre class="" tabindex="0">Liste os subagentes deste projeto em .claude/agents. Para cada um, diga o nome, quando será chamado e quais ferramentas pode usar. Confira se o cabeçalho de todos está correto.</pre></figure><div class="certo"><b>O que deve aparecer</b><p><code>aprovador</code>, <code>editor</code>, <code>espiao-de-concorrentes</code>, <code>gerador-de-videos</code>, <code>pesquisador</code> e <code>publicador</code>.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Falta um na lista</dt><dd>O cabeçalho precisa começar na primeira linha com <code>---</code>, fechar com <code>---</code> e ter <code>name</code> e <code>description</code>. Recrie o arquivo.</dd><dt>Quero usar a equipe em outros projetos</dt><dd>Os arquivos podem ir para a pasta <code>.claude/agents</code> do seu usuário. Para começar, mantenha só neste projeto.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-equipe"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#manual">Manual</a><a class="prox" href="#contas">Conectar</a></nav></section>
+<section class="mod" id="m-contas" data-m="contas" hidden><header><p class="tc">Passo 5 de 10</p><h1 tabindex="-1">Crie o avatar e conecte as redes</h1><p class="lead">A HeyGen faz o vídeo, a Zernio agenda o post. As duas se ligam ao Claude por conector.</p></header>
+<p><b>Conector</b> é a ponte oficial para o Claude usar outro serviço com a sua conta. Você cola um endereço, entra no serviço pelo navegador e autoriza. A senha não passa pela conversa. O nome técnico é MCP.</p><h2>1. Crie o seu avatar na HeyGen</h2><ol class="num"><li>Crie a conta em <a href="https://www.heygen.com/" target="_blank" rel="noopener">heygen.com</a>.</li><li>Grave-se falando, com luz de frente, lugar silencioso e rosto sempre no quadro. Uma pessoa só. A HeyGen aceita de 15 segundos a 10 minutos e informa que cerca de 2 minutos dão o melhor resultado, de preferência em 1080p.</li><li>No site, na área de <b>Avatars</b>, crie um avatar a partir do vídeo e envie a gravação.</li><li>Grave o <b>vídeo de consentimento</b> quando for pedido: um trecho curto, separado, em que você autoriza o uso da sua imagem. Sem ele o avatar não é liberado.</li><li>Escolha a voz, anote os dois nomes e peça ao Claude: “grave no marca/perfil.md o avatar [nome] e a voz [nome]”.</li></ol><p>No plano grátis há 1 avatar seu, 3 vídeos por mês de até 1 minuto e marca d’água (a HeyGen avisa que em alguns países o limite pode ser menor). Planos em <a href="https://www.heygen.com/pricing" target="_blank" rel="noopener">heygen.com/pricing</a>.</p><h2>2. Ligue a HeyGen ao Claude</h2><ol class="num"><li>No aplicativo, clique no <b>+</b> ao lado da caixa de texto e escolha <b>Connectors</b> (conectores). Se não aparecer, vá em <b>Settings &gt; Connectors</b>.</li><li>Clique em <b>Add custom connector</b> (adicionar conector personalizado).</li><li>Nome: <code>HeyGen</code>. Endereço: o do quadro abaixo. Clique em <b>Add</b> e depois em <b>Connect</b>.</li><li>O navegador abre. Entre na HeyGen e clique em <b>Allow</b>.</li></ol><figure class="bloco"><figcaption><span><span><small>Cole no campo de endereço</small>Endereço do conector HeyGen</span></span><button type="button" class="copiar" aria-label="Copiar Endereço do conector HeyGen">Copiar</button></figcaption><pre class="" tabindex="0">https://mcp.heygen.com/mcp/v1/</pre></figure><p>O conector gasta os créditos do seu plano normal da HeyGen, sem cobrança separada. Existe também uma API com chave, para quem automatiza fora do Claude; este guia não precisa dela.</p><h2>3. Crie a conta na Zernio e conecte as redes</h2><ol class="num"><li>Crie a conta em <a href="https://zernio.com/" target="_blank" rel="noopener">zernio.com</a>. As duas primeiras redes não pedem cartão.</li><li>No painel dela, conecte o Instagram, o TikTok e, se quiser, o YouTube. Ela também publica no Facebook, no LinkedIn e no X, entre outras.</li><li>O Instagram precisa ser <b>conta profissional</b> (empresa ou criador). No aplicativo do Instagram: Configurações, Tipo de conta e ferramentas, Mudar para conta profissional.</li></ol><h2>4. Ligue a Zernio ao Claude</h2><p>Repita o caminho do conector: <b>Add custom connector</b>, nome <code>Zernio</code>, o endereço abaixo, <b>Connect</b> e autorização no navegador. Não preencha chave nenhuma.</p><figure class="bloco"><figcaption><span><span><small>Cole no campo de endereço</small>Endereço do conector Zernio</span></span><button type="button" class="copiar" aria-label="Copiar Endereço do conector Zernio">Copiar</button></figcaption><pre class="" tabindex="0">https://mcp.zernio.com/v2/mcp</pre></figure><h2>5. Teste as duas ligações</h2><div class="ped"><p><b>Quando usar.</b> Em uma conversa nova, depois de ligar os dois.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> Os seus avatares, vozes e contas, sem gastar crédito.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Teste dos conectores</span></span><button type="button" class="copiar" aria-label="Copiar Teste dos conectores">Copiar</button></figcaption><pre class="" tabindex="0">Sem criar, gerar nem publicar nada: pelo conector da HeyGen, liste os meus avatares e vozes. Pelo conector da Zernio, liste as contas conectadas. Se algum não responder, diga qual.</pre></figure><div class="certo"><b>O que deve aparecer</b><p>O nome do seu avatar, o da voz e o @ de cada rede conectada.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O Claude diz que não tem a ferramenta</dt><dd>No <b>+</b>, confira se o conector está ligado para a conversa e abra uma conversa nova.</dd><dt>A autorização deu erro</dt><dd>Remova o conector e adicione de novo, conferindo o endereço letra por letra. Para a Zernio, o endereço antigo <code>https://mcp.zernio.com/mcp</code> ainda funciona até março de 2027.</dd><dt>O avatar não aparece</dt><dd>Confira no site da HeyGen se ele terminou de processar e se o consentimento foi aceito.</dd><dt>A empresa bloqueia conectores</dt><dd>Em conta de equipe, quem administra precisa liberar.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-contas"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#equipe">Contratar</a><a class="prox" href="#concorrentes">Concorrentes</a></nav></section>
+<section class="mod" id="m-concorrentes" data-m="concorrentes" hidden><header><p class="tc">Passo 6 de 10</p><h1 tabindex="-1">Dê dados ao espião</h1><p class="lead">Há um caminho simples, sem configurar nada, e um automático pelas APIs oficiais. Comece pelo simples.</p></header>
+<h2>Caminho simples: anotar à mão</h2><ol class="num"><li>Abra o perfil de cada concorrente e escolha as 10 publicações mais recentes.</li><li>Anote link, data, curtidas, comentários, assunto e a primeira frase. Captura de tela também serve.</li><li>Cole no pedido abaixo.</li></ol><div class="ped"><p><b>Quando usar.</b> Uma vez por semana, se você não usar API.</p><p><b>O que preencher.</b> Os dados anotados ou as capturas anexadas.</p><p><b>O que você recebe.</b> Arquivos organizados em 2-concorrentes/entrada/.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Registrar concorrentes</span></span><button type="button" class="copiar" aria-label="Copiar Registrar concorrentes">Copiar</button></figcaption><pre class="" tabindex="0">Organize em 2-concorrentes/entrada/AAAA-MM-DD.md os dados abaixo, um bloco por concorrente, com link, data, curtidas, comentários, assunto e abertura. Não complete o que estiver faltando.
+
+[cole aqui as anotações ou anexe as capturas]</pre></figure><h2>Caminho automático: Instagram</h2><p>A API é a porta que a própria Meta oferece para programas lerem dados. A função se chama <b>Business Discovery</b> e traz publicações, curtidas, comentários e visualizações de outro perfil profissional. A Meta não cobra por ela.</p><ol class="num"><li>Deixe o seu Instagram como profissional e ligado a uma Página do Facebook sua.</li><li>Em <a href="https://developers.facebook.com/" target="_blank" rel="noopener">developers.facebook.com</a>, entre em <b>My Apps</b> e crie um app.</li><li>Abra o <b>Graph API Explorer</b>, escolha o app e marque as permissões <code>instagram_basic</code>, <code>instagram_manage_insights</code>, <code>pages_read_engagement</code> e <code>pages_show_list</code>. Se a sua Página é administrada por um Gerenciador de Negócios, a Meta pede também <code>ads_read</code>.</li><li>Clique em <b>Generate Access Token</b> e autorize. O token é uma senha longa: não cole em conversa nem em arquivo.</li><li>Na caixa de consulta, rode <code>me/accounts?fields=name,instagram_business_account</code>. O número em <code>instagram_business_account</code> é o seu <code>IG_USER_ID</code>.</li><li>O token curto dura 1 hora. No <b>Access Token Debugger</b>, estenda para o de longa duração, que vale cerca de 60 dias. Quando vencer, repita.</li></ol><p>Guia da Meta: <a href="https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery" target="_blank" rel="noopener">Business Discovery</a>. Perfis com restrição de idade e contas pessoais não retornam dados.</p><h2>Caminho automático: YouTube</h2><ol class="num"><li>Entre em <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> e crie um projeto.</li><li>Em <b>APIs e serviços &gt; Biblioteca</b>, ative a <b>YouTube Data API v3</b>.</li><li>Em <b>Credenciais</b>, crie uma <b>chave de API</b>. Ela será a variável <code>YT_KEY</code>.</li></ol><p>A cota grátis do Google é de 10.000 unidades por dia, com um limite próprio de 100 buscas e 100 envios de vídeo.</p><h2>Guarde as chaves fora dos arquivos</h2><p><b>Variável de ambiente</b> é um valor que o computador guarda e entrega aos programas, sem aparecer no projeto.</p><ol class="num"><li>No Windows, abra o menu Iniciar e procure <b>Editar as variáveis de ambiente para sua conta</b>.</li><li>Clique em <b>Novo</b> e crie <code>IG_USER_ID</code>, <code>IG_TOKEN</code> e <code>YT_KEY</code>, colando cada valor.</li><li>No Mac, no seletor de ambiente do aplicativo, passe o mouse sobre <b>Local</b>, clique na engrenagem e adicione uma linha <code>NOME=valor</code> para cada uma.</li><li>Saia do aplicativo por completo e abra de novo.</li></ol><div class="ped"><p><b>Quando usar.</b> Depois de salvar as chaves, ou depois de registrar os dados à mão.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> A primeira análise em 2-concorrentes.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Testar o espião</span></span><button type="button" class="copiar" aria-label="Copiar Testar o espião">Copiar</button></figcaption><pre class="" tabindex="0">Use o espiao-de-concorrentes. Diga qual fonte de dados ele usou, para quais concorrentes funcionou e para quais falhou, sem mostrar chave nem token.</pre></figure><div class="certo"><b>O que deve aparecer</b><p>Um arquivo <code>analise.md</code> com as publicações fora da curva e três ideias de formato.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Erro de token</dt><dd>Venceu ou faltou permissão. Gere outro e atualize a variável.</dd><dt>Um concorrente não retorna</dt><dd>Provavelmente é conta pessoal ou restrita. Anote os dados dele à mão.</dd><dt>A variável não é encontrada</dt><dd>O aplicativo foi aberto antes de salvar. Saia e abra de novo.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-concorrentes"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#contas">Conectar</a><a class="prox" href="#rodada">Rodar</a></nav></section>
+<section class="mod" id="m-rodada" data-m="rodada" hidden><header><p class="tc">Passo 7 de 10</p><h1 tabindex="-1">Faça a primeira rodada e aprove</h1><p class="lead">Na primeira semana, chame um funcionário de cada vez e confira a entrega. Depois rode tudo de uma vez.</p></header>
+<h2>Um de cada vez</h2><ol class="num"><li>Use o pesquisador. Abra o arquivo e clique em duas fontes para conferir.</li><li>Use o espião. Veja se as publicações destacadas fazem sentido.</li><li>Use o gerador. Leia o roteiro em voz alta antes de autorizar o vídeo.</li><li>Use o editor. Assista o bruto e o editado, um logo depois do outro.</li><li>Use o aprovador. Leia a legenda em voz alta e veja o resultado da revisão.</li></ol><p>Para chamar, basta escrever em português, como: “Use o pesquisador”.</p><h2>Como aprovar</h2><ol class="num"><li>Abra o arquivo de <code>5-aprovacao</code> com a data de hoje.</li><li>Assista cada vídeo até o fim, com som.</li><li>Troque <code>PENDENTE</code> por <code>APROVADO</code> ou <code>REPROVADO</code> e salve.</li><li>Volte ao Claude, diga que aprovou e peça o publicador.</li><li>Abra a Zernio e confira dia, hora, rede e legenda.</li></ol><p>A trava da publicação é uma regra escrita nos arquivos, somada ao modo <b>Manual</b>, que pede o seu ok para cada ação. Por isso, não marque “permitir sempre” em nada que publique.</p><div class="certo"><b>O que deve aparecer</b><p>Na Zernio, o post aparece como agendado, e não como publicado, até chegar o horário.</p><p>Em <code>6-publicados</code>, a tabela com o ID de cada post.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O publicador pulou um vídeo</dt><dd>O status precisa ser exatamente <code>APROVADO</code>. Confira também se o horário não passou.</dd><dt>O vídeo não subiu</dt><dd>O Claude não alcança o painel da Zernio pelo navegador. Se ele entregar um link de envio, abra e arraste o arquivo, depois avise.</dd><dt>A rede recusou o post</dt><dd>Leia o motivo em 6-publicados. Os mais comuns são conta pessoal no Instagram e conexão vencida na Zernio.</dd><dt>O resultado está genérico</dt><dd>Acrescente ao perfil fatos reais: perguntas que os clientes fazem, casos do dia a dia e o que nunca falar.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-rodada"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#concorrentes">Concorrentes</a><a class="prox" href="#automatico">Automatizar</a></nav></section>
+<section class="mod" id="m-automatico" data-m="automatico" hidden><header><p class="tc">Passo 8 de 10</p><h1 tabindex="-1">Deixe rodando de segunda a sexta</h1><p class="lead">A tarefa agendada roda da pesquisa até a aprovação. A publicação continua com o seu ok.</p></header>
+<p>A tarefa <b>local</b> usa as pastas do seu computador e só dispara com o aplicativo aberto e o computador acordado. Existe a tarefa na nuvem, que roda com tudo desligado, mas começa de uma cópia limpa e não enxerga estas pastas. Use a local.</p><ol class="num"><li>Na aba <b>Code</b>, clique em <b>Scheduled</b> na barra lateral (em algumas versões, dentro de <b>More</b>, ou com o nome <b>Routines</b>).</li><li>Clique em <b>New task</b> e, se aparecer, em <b>Set up manually</b>.</li><li>Nome: <code>equipe-social</code>. No campo de instruções, cole o texto abaixo.</li><li>Em <b>Advanced settings &gt; General</b>, ligue <b>Only on this computer</b>.</li><li>Em <b>Local folder</b>, escolha a pasta <code>equipe-social</code>.</li><li>Em <b>Trigger</b>, escolha <b>Weekdays</b> (dias úteis) e o horário.</li><li>Clique em <b>Create</b> e depois em <b>Run now</b>, para aprovar as permissões com você olhando.</li></ol><figure class="bloco"><figcaption><span><span><small>Cole no campo de instruções</small>Instruções da tarefa agendada</span></span><button type="button" class="copiar" aria-label="Copiar Instruções da tarefa agendada">Copiar</button></figcaption><pre class="" tabindex="0">Rode a equipe conforme o CLAUDE.md, do pesquisador ao aprovador: pesquisador, espiao-de-concorrentes, gerador-de-videos com 1 vídeo (nesta tarefa, pode gerar sem pedir ok no roteiro), editor e aprovador.
+Não chame o publicador e não publique nada.
+Se hoje já houver arquivo em 5-aprovacao/, não gere outro vídeo.
+Se uma etapa falhar, pare e escreva o motivo.
+Termine com um resumo do que ficou pendente de aprovação.</pre></figure><p>Atenção: nessa tarefa o vídeo é gerado sem você ler o roteiro antes, ou seja, gasta crédito sozinho. Se preferir ler antes, apague o trecho entre parênteses e troque o gerador por “só o roteiro”.</p><h2>Ajustes para não travar</h2><ul class="ver"><li>Ligue <b>Keep computer awake</b> em <b>Settings &gt; Desktop app</b>. Fechar a tampa do notebook ainda faz o computador dormir.</li><li>Se uma rodada for perdida, ao abrir o aplicativo ele faz apenas uma recuperação, da mais recente.</li><li>No <b>Run now</b>, pode permitir sempre a leitura e a gravação de arquivos. O modo de permissão da tarefa pode ser <b>Accept edits</b>. Nunca permita sempre uma ação de publicar.</li><li>O resultado de cada rodada aparece no histórico da tarefa (<b>History</b>).</li></ul><div class="certo"><b>O que deve aparecer</b><p>A tarefa na lista como ativa, e um arquivo novo em <code>5-aprovacao</code> depois do horário.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Não rodou</dt><dd>O aplicativo estava fechado ou o computador dormindo. O histórico mostra o motivo.</dd><dt>Ficou parada esperando</dt><dd>Há uma permissão sem resposta. Abra a rodada pelo histórico e responda.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-automatico"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#rodada">Rodar</a><a class="prox" href="#prompts">9 pedidos</a></nav></section>
+<section class="mod" id="m-prompts" data-m="prompts" hidden><header><p class="tc">Passo 9 de 10</p><h1 tabindex="-1">Os 9 pedidos do dia a dia</h1><p class="lead">Todos vão na aba Code, com a pasta equipe-social aberta. Preencha o que estiver entre colchetes.</p></header>
+<details class="cx"><summary>1. O dia inteiro, até a aprovação</summary><div><div class="ped"><p><b>Quando usar.</b> É o pedido principal de cada manhã.</p><p><b>O que preencher.</b> A quantidade de vídeos.</p><p><b>O que você recebe.</b> Vídeos editados e o arquivo de aprovação.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>O dia inteiro, até a aprovação</span></span><button type="button" class="copiar" aria-label="Copiar O dia inteiro, até a aprovação">Copiar</button></figcaption><pre class="" tabindex="0">Toque o dia de hoje seguindo o CLAUDE.md: pesquisador, espiao-de-concorrentes, gerador-de-videos com [1] vídeo, editor e aprovador.
+Pare no aprovador e me mostre o arquivo, com cada vídeo resumido em duas linhas.
+Se alguém falhar, pare ali e diga quem, o erro e o que falta.</pre></figure></div></details><details class="cx"><summary>2. Só a pauta</summary><div><div class="ped"><p><b>Quando usar.</b> Quando você quer apenas ideias.</p><p><b>O que preencher.</b> O foco da semana.</p><p><b>O que você recebe.</b> Três assuntos fortes com fonte.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Só a pauta</span></span><button type="button" class="copiar" aria-label="Copiar Só a pauta">Copiar</button></figcaption><pre class="" tabindex="0">Chame o pesquisador com foco em [perguntas dos clientes, novidades do setor ou datas do mês].
+Na resposta, mostre apenas os 3 melhores, cada um com a frase de abertura e o link.</pre></figure></div></details><details class="cx"><summary>3. Concorrentes com dados anotados</summary><div><div class="ped"><p><b>Quando usar.</b> Quando não há API configurada.</p><p><b>O que preencher.</b> Os arquivos em 2-concorrentes/entrada e os perfis.</p><p><b>O que você recebe.</b> O que saiu do normal e formatos para testar.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Concorrentes com dados anotados</span></span><button type="button" class="copiar" aria-label="Copiar Concorrentes com dados anotados">Copiar</button></figcaption><pre class="" tabindex="0">Chame o espiao-de-concorrentes usando o que está em 2-concorrentes/entrada/, dos perfis [@ um], [@ dois] e [@ três].
+Quero a publicação fora da curva de cada um, a abertura usada e 3 formatos para o meu negócio, sem aproveitar texto deles.</pre></figure></div></details><details class="cx"><summary>4. Roteiro antes de gastar crédito</summary><div><div class="ped"><p><b>Quando usar.</b> Quando o assunto é delicado ou o crédito está curto.</p><p><b>O que preencher.</b> O assunto.</p><p><b>O que você recebe.</b> O roteiro para revisar, sem vídeo gerado.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Roteiro antes de gastar crédito</span></span><button type="button" class="copiar" aria-label="Copiar Roteiro antes de gastar crédito">Copiar</button></figcaption><pre class="" tabindex="0">Chame o gerador-de-videos só para escrever. Não gere vídeo.
+Assunto: [escolha da pauta]. Duração: 30 segundos, perto de 75 palavras.
+Abertura forte em até 3 segundos, três ideias curtas e a chamada do perfil.
+Me diga o que você precisa que eu confirme e quanto crédito a HeyGen consumiu nos últimos vídeos, se conseguir ver. Gere apenas depois do meu ok.</pre></figure></div></details><details class="cx"><summary>5. Editar um vídeo específico</summary><div><div class="ped"><p><b>Quando usar.</b> Para refazer um vídeo ou editar um que você gravou no celular.</p><p><b>O que preencher.</b> O nome do arquivo, o título e a cor.</p><p><b>O que você recebe.</b> A versão editada e a capa.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Editar um vídeo específico</span></span><button type="button" class="copiar" aria-label="Copiar Editar um vídeo específico">Copiar</button></figcaption><pre class="" tabindex="0">Chame o editor para 4-videos/brutos/[arquivo].mp4.
+Título nos 3 primeiros segundos: "[título]". Legenda palavra por palavra em branco, com a palavra falada em [cor da marca].
+Entregue em 1080x1920 com capa e informe a duração final e o que foi conferido.</pre></figure></div></details><details class="cx"><summary>6. Responder a aprovação pela conversa</summary><div><div class="ped"><p><b>Quando usar.</b> Se prefere não abrir o arquivo.</p><p><b>O que preencher.</b> Sua decisão sobre cada vídeo, depois de assistir.</p><p><b>O que você recebe.</b> O arquivo atualizado com as suas palavras.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Responder a aprovação pela conversa</span></span><button type="button" class="copiar" aria-label="Copiar Responder a aprovação pela conversa">Copiar</button></figcaption><pre class="" tabindex="0">Mostre os vídeos pendentes em uma lista numerada: arquivo, começo da legenda, redes, horário e revisão.
+Vou assistir e responder, por exemplo, "1 APROVADO, 2 REPROVADO porque a abertura está lenta".
+Grave exatamente o que eu responder, guarde o motivo e pergunte se pode chamar o publicador.</pre></figure></div></details><details class="cx"><summary>7. Agendar o que foi aprovado</summary><div><div class="ped"><p><b>Quando usar.</b> Somente depois de assistir e aprovar.</p><p><b>O que preencher.</b> A data do arquivo.</p><p><b>O que você recebe.</b> Posts agendados e a tabela com os IDs.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Agendar o que foi aprovado</span></span><button type="button" class="copiar" aria-label="Copiar Agendar o que foi aprovado">Copiar</button></figcaption><pre class="" tabindex="0">Eu assisti e aprovei o que está como APROVADO em 5-aprovacao/[AAAA-MM-DD].md.
+Chame o publicador apenas para esses, nos horários do arquivo, com a marcação de IA.
+Mostre no fim a tabela de 6-publicados/ e o que eu preciso marcar à mão.</pre></figure></div></details><details class="cx"><summary>8. Balanço de sexta</summary><div><div class="ped"><p><b>Quando usar.</b> Uma vez por semana.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> Os melhores e os piores, e três mudanças.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Balanço de sexta</span></span><button type="button" class="copiar" aria-label="Copiar Balanço de sexta">Copiar</button></figcaption><pre class="" tabindex="0">Faça o balanço da semana. Leia 6-publicados/ dos últimos 7 dias e consulte na Zernio os números de cada post (visualizações, curtidas, comentários, envios e salvamentos, quando houver).
+Ordene do melhor para o pior. Compare os extremos em assunto, abertura, duração e horário.
+Proponha 3 mudanças para a próxima semana e só altere o marca/perfil.md depois do meu sim, mostrando antes e depois. Não invente número que a Zernio não devolver.</pre></figure></div></details><details class="cx"><summary>9. Criar a tarefa automática pela conversa</summary><div><div class="ped"><p><b>Quando usar.</b> No lugar de preencher o formulário do passo 8.</p><p><b>O que preencher.</b> O horário.</p><p><b>O que você recebe.</b> A tarefa local criada e as explicações.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar a tarefa automática pela conversa</span></span><button type="button" class="copiar" aria-label="Copiar Criar a tarefa automática pela conversa">Copiar</button></figcaption><pre class="" tabindex="0">Crie uma tarefa agendada local chamada equipe-social, de segunda a sexta às [06:30], na pasta equipe-social, com esta instrução:
+
+"Siga o CLAUDE.md do pesquisador ao aprovador, com 1 vídeo, podendo gerar sem ok no roteiro. Não chame o publicador. Se já houver aprovação de hoje, não gere outro vídeo."
+
+Depois explique onde vejo cada rodada e o que acontece se o computador estiver desligado.</pre></figure></div></details><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O Claude fez o trabalho sozinho, sem chamar o funcionário</dt><dd>Cite o nome: “use o subagente pesquisador”.</dd><dt>Bateu o limite de uso</dt><dd>Espere a renovação, reduza para 1 vídeo ou, se acontecer sempre, avalie o plano Max.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-prompts"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#automatico">Automatizar</a><a class="prox" href="#custos">Custos e regras</a></nav></section>
+<section class="mod" id="m-custos" data-m="custos" hidden><header><p class="tc">Passo 10 de 10</p><h1 tabindex="-1">Custos, regras das redes e conferência final</h1><p class="lead">O que se paga por mês, o que as redes exigem e o que revisar antes de deixar a equipe trabalhar.</p></header>
+<h2>Quanto custa por mês</h2><p>Valores das páginas oficiais, conferidos em 28/12/2026. O Claude é cobrado em reais; HeyGen e Zernio em dólar, no cartão internacional, com IOF.</p><dl class="obj"><dt>Claude Pro, R$ 110</dt><dd>Ou R$ 92 por mês no anual (R$ 1.100 de uma vez). Roda a equipe inteira. O Max, R$ 550, dá 5 vezes o uso do Pro e só vale se o limite faltar. <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>.</dd><dt>HeyGen Free, US$ 0</dt><dd>3 vídeos por mês, até 1 minuto, com marca d’água. Serve para testar.</dd><dt>HeyGen Creator, US$ 29</dt><dd>US$ 24 por mês no anual. 600 créditos por mês, 1080p e sem a marca da HeyGen. No mensal, o crédito que sobra vale por mais um mês; no anual, acumula até a renovação.</dd><dt>HeyGen Pro, a partir de US$ 49</dt><dd>1.000 créditos por mês e exportação em 4K.</dd><dt>Zernio</dt><dd>Duas redes grátis. Da 3ª à 10ª, US$ 6 cada por mês. Posts ilimitados. Instagram, TikTok e YouTube juntos: US$ 6.</dd><dt>HyperFrames, FFmpeg e APIs</dt><dd>Sem custo para este uso. O HyperFrames Studio tem um plano Pro de US$ 25, que a equipe não precisa. A API da Meta não cobra e a do YouTube tem cota diária grátis.</dd><dt>Um mês comum</dt><dd>R$ 110 de Claude mais US$ 35 (HeyGen Creator e três redes). Antes de prometer um vídeo por dia, gere dois ou três e veja no site da HeyGen, em <b>Settings &gt; Usage</b>, quantos créditos cada um consumiu.</dd></dl><h2>Regras das redes</h2><dl class="obj"><dt>Instagram</dt><dd>Publicação por programa só em conta profissional. O vídeo vai em MP4 ou MOV, com até 300 MB.</dd><dt>TikTok</dt><dd>Em conexão de app comercial, o vídeo publicado direto é sempre público. Para não ser público, só enviando como rascunho e concluindo no aplicativo.</dd><dt>Conteúdo feito por IA</dt><dd>Marque os vídeos com avatar. No TikTok a Zernio envia essa marcação; nas demais, confira no aplicativo.</dd><dt>Concorrentes</dt><dd>A API da Meta só lê contas profissionais, e não traz perfis com restrição de idade.</dd><dt>Avatar</dt><dd>Apenas com consentimento da própria pessoa. Nunca use rosto ou voz de outra.</dd></dl><h2>Antes de deixar sozinho</h2><ul class="ver"><li>O <code>marca/perfil.md</code> tem dados verdadeiros e a lista do que nunca falar.</li><li>O <code>CLAUDE.md</code> manda parar depois do aprovador.</li><li>O <code>publicador</code> só aceita APROVADO.</li><li>O avatar é o seu, com o consentimento gravado.</li><li>O Instagram é profissional e as redes aparecem conectadas.</li><li>Nenhuma chave ou token está escrito dentro de arquivo.</li><li>Você rodou na mão pelo menos 3 vezes e gostou do resultado.</li></ul><h2>Funciona no Brasil?</h2><p>Sim. Os pedidos e os arquivos estão em português, o avatar fala português com a sua voz e a Zernio publica em contas brasileiras.</p><h2>Links oficiais</h2><ul class="ver"><li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagentes no Claude Code (em inglês)</a></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">Tarefas agendadas no aplicativo (em inglês)</a></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Preços do Claude</a></li><li><a href="https://developers.heygen.com/docs/mcp/overview" target="_blank" rel="noopener">Conector da HeyGen</a></li><li><a href="https://www.heygen.com/pricing" target="_blank" rel="noopener">Planos da HeyGen</a></li><li><a href="https://docs.zernio.com/resources/mcp" target="_blank" rel="noopener">Conector da Zernio</a></li><li><a href="https://zernio.com/pricing" target="_blank" rel="noopener">Preços da Zernio</a></li><li><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a></li><li><a href="https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery" target="_blank" rel="noopener">Business Discovery, da Meta</a></li><li><a href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">YouTube Data API</a></li></ul><div class="dica"><h3>Dica do Matheus</h3><p>Toda vez que reprovar um vídeo, escreva o motivo em uma linha e peça: “transforme isso em regra no arquivo do funcionário responsável”. Abertura lenta vira regra do gerador; legenda tampada vira regra do editor. Em algumas semanas, a equipe passa a errar menos porque aprendeu o seu gosto, e não porque você repetiu o pedido.</p></div>
+<div class="tarefas"><label><input type="checkbox" id="k-custos"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#prompts">9 pedidos</a><span></span></nav></section>
+</main>
+</div>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i), todos=(s,r)=>[...(r||document).querySelectorAll(s)];
+const guarda={ler(){try{return JSON.parse(localStorage.getItem('guia-equipe-v1'))||{}}catch(e){return{}}},
+  gravar(v){try{localStorage.setItem('guia-equipe-v1',JSON.stringify(v))}catch(e){}}};
+const dados=guarda.ler(), marcas=dados.marcas||{};
+let relogio=[], escolhido=0;
+let aberto=false, primeiro='', atual='visao';
+const ids=todos('.mod').map(m=>m.dataset.m);
+function mostrar(id,foco){
+  if(!ids.includes(id))id='visao';atual=id;
+  todos('.mod').forEach(m=>m.hidden=m.dataset.m!==id);
+  todos('#indice a').forEach(a=>a.dataset.m===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('onde').textContent='Passo '+(ids.indexOf(id)+1)+' de '+ids.length;
+  $('lateral').classList.remove('aberta');$('abre').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);if(foco)$('m-'+id).querySelector('h1').focus({preventScroll:true});
+}
+function ir(id){try{history.replaceState(null,'','#'+id)}catch(e){}mostrar(id,true)}
+function abrir(){aberto=true;relogio.forEach(clearTimeout);$('entrada').hidden=true;$('guia').hidden=false;
+  $('ola').textContent=primeiro?primeiro+', o guia está aberto.':'O guia está aberto.';
+  mostrar(location.hash.slice(1)||atual,false)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!aberto)return;
+  const id=a.getAttribute('href').slice(1);if(ids.includes(id)){e.preventDefault();ir(id)}});
+addEventListener('hashchange',()=>{if(aberto)mostrar(location.hash.slice(1),true)});
+$('abre').addEventListener('click',()=>$('abre').setAttribute('aria-expanded',$('lateral').classList.toggle('aberta')));
+const regras={
+  nome:v=>v.trim().length>=2&&/\p{L}{2}/u.test(v)?'':'Escreva o seu nome.',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Confira o e-mail, no formato nome@provedor.com.',
+  zap:v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{11}$)/,'');return /^[1-9]{2}9\d{8}$/.test(d)?'':'Informe o celular com DDD, 11 dígitos.'}};
+function validar(id){const m=regras[id]($(id).value);$('e-'+id).textContent=m;$(id).setAttribute('aria-invalid',!!m);return !m}
+Object.keys(regras).forEach(id=>$(id).addEventListener('input',()=>{if($(id).getAttribute('aria-invalid')==='true')validar(id)}));
+$('zap').addEventListener('input',e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;
+  let d=e.target.value.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);
+  e.target.value=d.length>7?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+$('aceite').addEventListener('change',()=>$('e-aceite').textContent='');
+$('form').addEventListener('submit',async ev=>{ev.preventDefault();
+  const ruins=Object.keys(regras).filter(id=>!validar(id));
+  $('e-aceite').textContent=$('aceite').checked?'':'Marque a caixa para continuar.';
+  if(ruins.length||!$('aceite').checked){$(ruins[0]||'aceite').focus();return}
+  const botao=$('form').querySelector('.botao');if(botao.disabled)return;
+  const corpo={material:'guia-equipe',nome:$('nome').value,email:$('email').value,whatsapp:$('zap').value,consentimento:true,site_empresa:$('site_empresa').value};
+  const q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(u=>corpo[u]=q.get(u)||'');
+  botao.disabled=true;botao.textContent='Abrindo…';$('falha').textContent='';
+  try{
+    const r=await fetch('/api/guia',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),signal:AbortSignal.timeout(15000)});
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.erro||r.status);
+    primeiro=$('nome').value.trim().split(/\s+/)[0];dados.liberado=primeiro;guarda.gravar(dados);$('form').reset();abrir();
+  }catch(e){$('falha').textContent='Não foi possível salvar agora. Confira a sua internet e toque em "Abrir o guia" de novo.'}
+  botao.disabled=false;botao.textContent='Abrir o guia';
+});
+
+
+/* progresso: fica só neste navegador */
+const caixas=todos('.tarefas input');
+function pintar(){
+  const n=caixas.filter(c=>c.checked).length, pc=caixas.length?Math.round(n/caixas.length*100):0;
+  $('conta').textContent=pc+'%';$('barra').style.width=pc+'%';
+  todos('.mod').forEach(m=>{const t=todos('.tarefas input',m),f=t.filter(c=>c.checked).length;
+    $('indice').querySelector('a[data-m="'+m.dataset.m+'"] em').textContent=t.length?(f===t.length?'ok':f+'/'+t.length):''});
+}
+caixas.forEach(c=>{c.checked=!!marcas[c.id];c.addEventListener('change',()=>{marcas[c.id]=c.checked;dados.marcas=marcas;guarda.gravar(dados);pintar()})});
+pintar();
+todos('.copiar').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.bloco').querySelector('pre');
+  const fim=t=>{b.textContent=t;b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},2200)};
+  try{await navigator.clipboard.writeText(pre.textContent);fim('Copiado')}
+  catch(e){pre.classList.add('tudo');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);fim('Selecionado')}
+}));
+todos('.abrir').forEach(b=>b.addEventListener('click',()=>{const t=b.previousElementSibling.classList.toggle('tudo');b.textContent=t?'Recolher':'Ver o texto inteiro';b.setAttribute('aria-expanded',t)}));
+/* exemplo animado da capa */
+const EX=[
+ ['Pauta','Traga os assuntos em alta no meu ramo.',['Pesquiso os últimos 7 dias.','Confiro fonte e data.','Indico os 2 mais fortes.']],
+ ['Vídeo','Faça um vídeo do primeiro assunto com o meu avatar.',['Escrevo o roteiro.','Espero o seu ok.','Gero, corto e legendo.']],
+ ['Aprovar','Mostre o que espera a minha decisão.',['Listo vídeo, legenda e horário.','Aponto o que merece atenção.','Agendo só o aprovado.']],
+ ['Balanço','O que funcionou nesta semana?',['Leio o que foi publicado.','Comparo melhores e piores.','Sugiro 3 mudanças.']]];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const depois=(t,f)=>relogio.push(setTimeout(f,t));
+function exemplo(n){
+  relogio.forEach(clearTimeout);relogio=[];escolhido=n;
+  const [,pedido,passos]=EX[n], d=$('digita');
+  todos('#exemplos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  $('passos').textContent='';d.textContent='';d.className='digitando';
+  const linha=t=>{const li=document.createElement('li');li.textContent=t;$('passos').appendChild(li)};
+  if(calmo){d.textContent=pedido;d.className='';passos.forEach(linha);return}
+  [...pedido].forEach((_,i)=>depois(250+i*28,()=>d.textContent=pedido.slice(0,i+1)));
+  const t=250+pedido.length*28+400;
+  depois(t,()=>d.className='');
+  passos.forEach((p,i)=>depois(t+200+i*600,()=>linha(p)));
+  depois(t+200+passos.length*600+3600,()=>exemplo((n+1)%EX.length));
+}
+EX.forEach(([nome],i)=>{const b=document.createElement('button');b.type='button';b.textContent=nome;b.addEventListener('click',()=>exemplo(i));$('exemplos').appendChild(b)});
+exemplo(0);
+/* ferramentas do passo 1 */
+todos('.ferramentas button').forEach(b=>b.addEventListener('click',()=>{
+  const c=b.closest('.ferramentas');todos('button',c).forEach(x=>x.setAttribute('aria-pressed',x===b));c.querySelector('output').textContent=b.dataset.txt}));
+$('recomecar').addEventListener('click',()=>{aberto=false;$('guia').hidden=true;$('entrada').hidden=false;window.scrollTo(0,0);exemplo(escolhido)});
+
+/* mantém a tela quando a página é republicada */
+const h=window.claude&&window.claude.hot;
+const volta=d=>{if(d&&d.aberto){primeiro=d.primeiro||'';atual=d.atual||'visao';abrir()}};
+if(typeof dados.liberado==='string'){primeiro=dados.liberado;abrir()}
+if(h){if(h.snapshot)h.snapshot(()=>({aberto,primeiro,atual}));h.ready?h.ready(volta):volta(h.data)}
+})();
+</script>
+</body>
+</html>
