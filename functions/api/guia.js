@@ -11,6 +11,7 @@ const PREFIXO = 'g:';
 // Material novo: uma linha aqui (endereço da página → nome no painel) e a página
 // manda esse mesmo endereço no campo "material" do formulário.
 const MATERIAIS = {
+  'guia-editar-video': 'Editar vídeos com Claude',
   'guia-ferramentas': '8 ferramentas de vídeo',
   'guia-criar-com-ia': '15 coisas com IA',
   'guia-vagas': 'IA que caça vaga',

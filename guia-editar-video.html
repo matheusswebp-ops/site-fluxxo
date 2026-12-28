@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia do Matheus: editar vídeos com o Claude</title>
+<meta name="claude:search" content="Guia para editar os próprios vídeos com o Claude Code em 11 passos, aberto depois de um formulário. Traz a instalação, as quatro pastas, as ferramentas, o arquivo estilo.md, os pedidos prontos para copiar e a criação da skill. Visual escuro com laranja.">
+<meta name="description" content="Como editar seus vídeos com o Claude Code, em 11 passos, com os pedidos prontos para copiar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: índice fixo à esquerda e um módulo por vez à direita; no celular, barra com progresso e índice */
+:root{color-scheme:dark;
+--fundo:#0D0D0C;--sup:#161614;--sup2:#1E1E1B;--linha:#2C2C28;--texto:#F5F4EF;--texto2:#A6A49B;--laranja:#D97757;--claro:#F0A285;--erro:#FF8E7A;--tinta:#141413;
+--fonte:'Poppins',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--lado:24px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.65 var(--fonte);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.03em}
+p{margin:0}
+a{color:var(--claro);text-underline-offset:3px}
+button,input{font-family:var(--fonte)}
+:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
+.larg{width:100%;max-width:1120px;margin:0 auto;padding-inline:var(--lado)}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;line-height:1.3}
+.marca img{width:40px;height:40px;border-radius:50%;flex:none}
+.marca span{display:block;font-weight:400;color:var(--texto2);font-size:13px}
+.cl{width:24px;height:24px;flex:none;display:inline-block;background:url(data:image/png;base64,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) center/contain no-repeat}
+
+/* entrada */
+#entrada{min-height:100vh;padding:24px 0 64px;background:radial-gradient(760px 520px at 12% -8%,rgba(217,119,87,.20),transparent 68%),var(--fundo)}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "form" "demo";gap:28px;margin-top:36px}
+.grade>*{min-width:0}
+.titulo{grid-area:titulo}
+#entrada h1{font-size:clamp(36px,5.6vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1.04}
+#entrada h1 em{font-style:normal;color:var(--laranja);display:block}
+.chamada{margin-top:18px;color:var(--texto2);font-size:17px;max-width:40ch}
+.cartao{grid-area:form;align-self:start;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:24px 20px;box-shadow:0 30px 80px -30px rgba(217,119,87,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.cartao h2{font-size:20px}
+.campo{margin-top:16px}
+.campo label{display:block;font-weight:500;font-size:13px;color:var(--texto2);margin-bottom:6px}
+.campo input{width:100%;min-width:0;font-size:16px;font-weight:500;line-height:1.3;padding:14px;border:1px solid #3A3A35;border-radius:12px;background:var(--fundo);color:var(--texto)}
+.campo input::placeholder{color:#6F6D66}
+.campo input:focus{border-color:var(--laranja);outline:3px solid rgba(217,119,87,.25);outline-offset:0}
+.campo input[aria-invalid=true]{border-color:var(--erro)}
+.erro{display:block;color:var(--erro);font-size:13px;line-height:1.4;margin-top:4px}
+.botao{width:100%;margin-top:18px;font-weight:600;font-size:16px;line-height:1.2;border:0;border-radius:12px;background:var(--laranja);color:var(--tinta);padding:17px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.botao:hover{transform:translateY(-1px);box-shadow:0 10px 30px -8px rgba(217,119,87,.65)}
+.cartao .uso{font-size:12px;line-height:1.55;margin-top:14px;color:var(--texto2)}
+.demo{grid-area:demo;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.fala{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6;min-height:48px}
+.fala p{min-width:0;font-weight:500}
+.fala p.digitando::after{content:"";display:inline-block;width:2px;height:1em;background:var(--laranja);margin-left:3px;vertical-align:-.15em;animation:pisca .9s steps(1) infinite}
+.demo ul{list-style:none;margin:0;padding:0 0 0 36px;font-size:14px;color:var(--texto2)}
+.demo li{position:relative;padding:5px 0 5px 18px;animation:surge .35s ease both}
+.demo li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--laranja)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.demo .chips{margin-top:auto;border-top:1px solid var(--linha);padding-top:14px}
+.chips button{font-weight:500;font-size:13px;line-height:1;padding:12px 15px;border-radius:999px;border:1px solid #3A3A35;background:transparent;color:var(--texto2);cursor:pointer;transition:color .15s,border-color .15s}
+.chips button:hover{color:var(--texto);border-color:var(--laranja)}
+.chips button[aria-pressed=true]{background:rgba(217,119,87,.14);border-color:var(--laranja);color:var(--texto)}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pisca{50%{opacity:0}}
+@media(min-width:900px){:root{--lado:48px}
+ .grade{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"titulo form" "demo form";grid-template-rows:auto auto;column-gap:72px;row-gap:36px;margin-top:64px}
+ .cartao{margin-top:6px;padding:30px 28px}}
+
+/* guia */
+#guia{min-height:100vh}
+.lateral{background:var(--sup);border-right:1px solid var(--linha)}
+.progresso{margin-top:18px;font-weight:500;font-size:12px;color:var(--texto2);display:flex;justify-content:space-between;gap:8px}
+.progresso b{color:var(--claro)}
+.barra{height:4px;background:var(--linha);border-radius:2px;margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--laranja);transition:width .4s}
+.indice{list-style:none;margin:16px 0 0;padding:0}
+.indice a{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;color:var(--texto2);text-decoration:none;font-weight:500;font-size:15px;min-height:46px}
+.indice a:hover{color:var(--texto);background:var(--sup2)}
+.indice a i{font-style:normal;font-weight:600;font-size:12px;line-height:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #3A3A35}
+.indice a em{font-style:normal;font-weight:600;font-size:12px;color:var(--claro)}
+.indice a[aria-current]{background:var(--sup2);color:var(--texto)}
+.indice a[aria-current] i{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+.abre-indice{font-weight:600;font-size:13px;line-height:1;background:var(--sup2);border:1px solid #3A3A35;color:var(--texto);border-radius:999px;padding:12px 16px;cursor:pointer;flex:none}
+.palco{min-width:0;padding:32px var(--lado) 64px}
+.mod{max-width:760px;margin:0 auto;animation:surge .35s ease both}
+.mod>*{min-width:0}
+.tc{font-weight:600;font-size:13px;color:var(--claro)}
+.mod h1{font-size:clamp(32px,4.4vw,46px);font-weight:700;margin-top:10px;letter-spacing:-.04em;outline:none}
+.lead{margin-top:14px;font-size:17px;color:var(--texto2);max-width:60ch}
+.mod h2{font-size:21px;margin-top:44px}
+.mod p{margin-top:14px}
+.mod code{font:500 .85em var(--mono);background:var(--sup2);padding:2px 6px;border-radius:6px}
+.trilha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.trilha a,.trilha div{display:block;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px;text-decoration:none;color:var(--texto)}
+.trilha i{font-style:normal;font-weight:700;font-size:14px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(217,119,87,.16);color:var(--claro);margin-bottom:14px}
+.trilha b{display:block;font-weight:600;font-size:15px;line-height:1.4}
+.trilha span{display:block;font-size:14px;color:var(--texto2);margin-top:4px}
+.trilha a:hover{border-color:var(--laranja)}
+.ferramentas .chips{margin-top:14px}
+.ferramentas output{display:block;margin-top:12px;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;min-height:80px;color:var(--texto2);font-size:15px}
+.bloco{margin:20px 0 0;border-radius:18px;background:var(--sup);border:1px solid var(--linha);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.bloco figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--linha);font-weight:600;font-size:15px;line-height:1.35}
+.bloco figcaption>span{min-width:0;display:flex;gap:12px;align-items:center}
+.bloco figcaption small{display:block;font-weight:400;font-size:12px;color:var(--texto2)}
+.copiar{flex:none;font-weight:600;font-size:13px;line-height:1;background:var(--laranja);color:var(--tinta);border:0;border-radius:10px;padding:13px 14px;cursor:pointer;min-width:92px;transition:box-shadow .2s}
+.copiar:hover{box-shadow:0 8px 24px -8px rgba(217,119,87,.7)}
+.copiar.ok{background:var(--texto)}
+.bloco pre{margin:0;padding:16px;font:400 13px/1.75 var(--mono);color:#D9D7CE;white-space:pre-wrap;overflow-wrap:anywhere}
+.bloco pre.curto{max-height:230px;overflow:auto;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.bloco pre.tudo{max-height:none;-webkit-mask-image:none}
+.abrir{width:100%;background:transparent;border:0;border-top:1px solid var(--linha);color:var(--claro);font-weight:600;font-size:13px;padding:14px;cursor:pointer}
+.obj dt{font-weight:600;margin-top:18px}.obj dd{margin:4px 0 0;color:var(--texto2)}
+.tarefas{margin-top:40px;border:1px solid var(--linha);border-radius:14px;padding:2px 16px}
+.tarefas label{display:flex;gap:14px;align-items:center;padding:12px 0;cursor:pointer;min-height:52px;font-weight:500;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--laranja);flex:none;margin:0;cursor:pointer}
+.passar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.passar a{border:1px solid var(--linha);border-radius:14px;padding:16px;text-decoration:none;color:var(--texto);font-weight:600;font-size:15px;background:var(--sup)}
+.passar .prox{background:var(--laranja);border-color:var(--laranja);color:var(--tinta);text-align:right}
+.dica{margin-top:44px;border:1px solid rgba(217,119,87,.45);background:rgba(217,119,87,.08);border-radius:18px;padding:22px 20px}
+.dica h3{font-size:18px;color:var(--claro)}
+.recomecar{margin-top:20px;background:none;border:0;color:var(--texto2);text-decoration:underline;font-weight:500;font-size:13px;cursor:pointer;padding:10px}
+@media(min-width:960px){
+ #guia{display:grid;grid-template-columns:280px minmax(0,1fr)}
+ .lateral{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 16px;align-self:start}
+ .abre-indice{display:none}
+ .palco{padding-top:56px}
+}
+@media(max-width:959px){
+ .lateral{position:sticky;top:0;z-index:6;padding:10px var(--lado) 12px;max-height:100vh;overflow-y:auto;border-right:0;border-bottom:1px solid var(--linha)}
+ .lateral .marca{display:none}
+ .progresso{margin-top:0;align-items:center}
+ .lateral:not(.aberta) .indice,.lateral:not(.aberta) .recomecar{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#entrada h1{font-size:clamp(31px,3.9vw,46px);letter-spacing:-.04em;line-height:1.1}
+.demo{min-height:0}
+.demo ul{min-height:118px}
+.ver{margin:14px 0 0;padding-left:20px}.ver li{margin-top:8px}.ver li::marker{color:var(--laranja)}
+h3.sub{font-size:17px;margin-top:30px}
+.num{margin:14px 0 0;padding:0;list-style:none;counter-reset:n}.num li{counter-increment:n;position:relative;padding-left:38px;margin-top:12px}
+.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:rgba(217,119,87,.16);color:var(--claro);font-weight:600;font-size:12px;display:grid;place-items:center}
+.cx{margin-top:16px;border:1px solid var(--linha);border-radius:14px;background:var(--sup)}
+.cx>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 16px;font-weight:600;font-size:15px;line-height:1.4;min-height:52px}
+.cx>summary::-webkit-details-marker{display:none}.cx>summary::after{content:"+";color:var(--claro);font-size:22px;line-height:1;flex:none}
+.cx[open]>summary::after{content:"\2212"}.cx[open]>summary{border-bottom:1px solid var(--linha)}
+.cx>div{padding:2px 14px 18px;min-width:0}.cx .bloco{background:var(--fundo)}
+.certo{margin-top:18px;border-left:3px solid var(--laranja);background:rgba(217,119,87,.07);border-radius:0 12px 12px 0;padding:12px 16px}.certo>b{font-size:13px;color:var(--claro)}.mod .certo p{margin-top:4px;font-size:15px}
+.ped{margin-top:24px}.mod .ped p{margin-top:4px;font-size:14px;color:var(--texto2)}.ped b{color:var(--texto)}.ped+.bloco{margin-top:10px}
+.cod dt{font-family:var(--mono);font-size:13px;color:var(--claro);overflow-wrap:anywhere}
+blockquote{margin:12px 0 0;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;font-size:15px;color:var(--texto2)}
+.demo .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.demo .chips button{padding:13px 2px;font-size:12px}
+.tarefas input{appearance:none;-webkit-appearance:none;border:1.5px solid #5A5A52;border-radius:7px;display:grid;place-items:center;background:transparent}
+.tarefas input:checked{background:var(--laranja);border-color:var(--laranja)}
+.tarefas input:checked::after{content:"";width:6px;height:11px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.passar .ant::before{content:"← "}
+.passar .prox::after{content:" →"}
+@media(min-width:900px){.grade{grid-template-columns:minmax(0,1fr) 390px;column-gap:56px;row-gap:28px;margin-top:56px}#entrada{display:flex;flex-direction:column}}
+.aceite{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;line-height:1.45;color:var(--texto2);cursor:pointer;min-height:44px}
+.aceite input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--laranja)}
+.mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.falha:empty{display:none}
+.botao[disabled]{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+
+<main id="entrada">
+<div class="larg">
+  <div class="marca"><img src="data:image/jpeg;base64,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" alt="Foto de Matheus de Paula"><div>Matheus de Paula<span>@mateussdepaula</span></div></div>
+  <div class="grade">
+    <div class="titulo">
+      <h1>Grave como sempre. <em>Deixe a edição com o Claude.</em></h1>
+      <p class="chamada">Os 11 passos do vídeo, explicados do zero, com cada pedido pronto para copiar.</p>
+    </div>
+    <form class="cartao" id="form" novalidate>
+      <h2>Acesse o guia</h2>
+      <div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name" aria-describedby="e-nome" required><span class="erro" id="e-nome" role="alert"></span></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email" required><span class="erro" id="e-email" role="alert"></span></div>
+      <div class="campo"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" aria-describedby="e-zap" required><span class="erro" id="e-zap" role="alert"></span></div>
+      <label class="aceite"><input type="checkbox" id="aceite" aria-describedby="e-aceite"><span>Autorizo o contato por e-mail e WhatsApp.</span></label><span class="erro" id="e-aceite" role="alert"></span>
+      <button class="botao" type="submit">Abrir o guia</button>
+      <div class="mel" aria-hidden="true"><label>Empresa<input id="site_empresa" tabindex="-1" autocomplete="off"></label></div>
+      <p class="erro falha" id="falha" role="alert"></p>
+      <p class="uso">Usamos seus dados para liberar o guia e falar com você. Você pode pedir a exclusão quando quiser. <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a></p>
+    </form>
+    <section class="demo" aria-label="Exemplo de pedido ao Claude">
+      <div class="fala"><i class="cl" role="img" aria-label="Claude"></i><p id="digita"></p></div>
+      <ul id="passos"></ul>
+      <div class="chips" id="exemplos" role="group" aria-label="Escolha um exemplo"></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<div id="guia" hidden>
+<aside class="lateral" id="lateral">
+  <div class="marca"><img src="data:image/jpeg;base64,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" alt=""><div>Matheus de Paula<span id="ola">O guia está aberto.</span></div></div>
+  <div class="progresso"><span><span id="onde">Antes de começar</span> · <b id="conta">0%</b> concluído</span><button type="button" class="abre-indice" id="abre" aria-expanded="false" aria-controls="indice">Passos</button></div>
+  <div class="barra"><i id="barra"></i></div>
+  <nav aria-label="Passos do guia"><ul class="indice" id="indice"><li><a href="#comeco" data-m="comeco"><i>•</i><span>Comece</span><em></em></a></li><li><a href="#app" data-m="app"><i>1</i><span>Instale o app</span><em></em></a></li><li><a href="#pasta" data-m="pasta"><i>2</i><span>Crie a pasta</span><em></em></a></li><li><a href="#subpastas" data-m="subpastas"><i>3</i><span>4 subpastas</span><em></em></a></li><li><a href="#ferramentas" data-m="ferramentas"><i>4</i><span>Ferramentas</span><em></em></a></li><li><a href="#referencias" data-m="referencias"><i>5</i><span>Referências</span><em></em></a></li><li><a href="#identidade" data-m="identidade"><i>6</i><span>Identidade</span><em></em></a></li><li><a href="#estilo" data-m="estilo"><i>7</i><span>estilo.md</span><em></em></a></li><li><a href="#teste" data-m="teste"><i>8</i><span>Primeira edição</span><em></em></a></li><li><a href="#refina" data-m="refina"><i>9</i><span>Refine</span><em></em></a></li><li><a href="#skill" data-m="skill"><i>10</i><span>Skill</span><em></em></a></li><li><a href="#formatos" data-m="formatos"><i>11</i><span>Repita</span><em></em></a></li></ul></nav>
+  <button class="recomecar" id="recomecar" type="button">Voltar ao formulário</button>
+</aside>
+<main class="palco">
+<section class="mod" id="m-comeco" data-m="comeco" hidden><header><p class="tc">Antes de começar</p><h1 tabindex="-1">Antes de começar</h1><p class="lead">O que o Claude faz na edição, o que continua com você, o que é preciso ter e quanto custa.</p></header>
+<p>O Claude Code é a parte do Claude que trabalha com os arquivos do seu computador. Ele não é um aplicativo de edição com linha do tempo. Você escreve o que quer, e ele usa programas gratuitos para cortar, transcrever, legendar, animar e exportar o vídeo.</p><p>O resultado depende de três coisas: a gravação, a clareza do pedido e a sua revisão. O Claude examina o vídeo por quadros soltos e pela transcrição da fala. Ritmo, volume e música você precisa conferir assistindo e ouvindo.</p><h2>O que você precisa</h2><ul class="ver"><li>Computador com Windows ou Mac e espaço livre para vídeos (deixe pelo menos 20 GB de folga).</li><li>Claude em plano pago que inclua o Claude Code.</li><li>Um vídeo curto seu para o primeiro teste, de preferência com menos de um minuto.</li><li>Internet e uma tarde sem pressa para a primeira configuração.</li></ul><h2>Quanto custa</h2><dl class="obj"><dt>Claude Pro</dt><dd>R$ 110 por mês, ou R$ 1.100 por ano (equivale a R$ 92 por mês), mais impostos quando houver. O plano gratuito não inclui o Claude Code. Conferido em <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> em 28/12/2026.</dd><dt>Programas de edição</dt><dd>Remotion, HyperFrames, FFmpeg, Whisper.cpp e yt-dlp são gratuitos para quem edita os próprios vídeos.</dd></dl><h2>O caminho</h2><p>São 11 passos, na ordem do vídeo. Do 1 ao 7 você prepara tudo uma única vez. Do 8 em diante é o que se repete a cada vídeo. Marque cada passo no fim da tela: a marcação fica salva neste navegador.</p><details class="cx"><summary>Palavras que vão aparecer</summary><div><dl class="obj"><dt>Pedido</dt><dd>O texto que você escreve ou cola na conversa com o Claude.</dd><dt>Terminal</dt><dd>A janela de comandos do computador. Aqui quem digita nela é o Claude.</dd><dt>Skill</dt><dd>Um conjunto de instruções salvo, que o Claude reaproveita quando você chama.</dd><dt>Prévia</dt><dd>Uma versão de teste do vídeo, para você aprovar antes da final.</dd><dt>9:16</dt><dd>O formato em pé, de Reels, TikTok e Shorts.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-comeco"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><span></span><a class="prox" href="#app">Instale o app</a></nav></section>
+<section class="mod" id="m-app" data-m="app" hidden><header><p class="tc">Passo 1 de 11</p><h1 tabindex="-1">Instale o aplicativo do Claude</h1><p class="lead">Tudo acontece na aba Code do aplicativo. É ela que consegue abrir a pasta dos seus vídeos.</p></header>
+<div class="trilha"><div><i>1</i><b>Assine o Claude Pro</b><span>Em claude.com/pricing.</span></div><a href="https://claude.com/download" target="_blank" rel="noopener"><i>2</i><b>Baixe o aplicativo</b><span>Em claude.com/download.</span></a><div><i>3</i><b>Abra a aba Code</b><span>No menu do aplicativo.</span></div></div><h2>Onde clicar</h2><ol class="num"><li>Entre em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> e escolha Windows ou macOS.</li><li>Abra o arquivo baixado e conclua a instalação.</li><li>Abra o Claude pelo menu Iniciar (Windows) ou pela pasta Aplicativos (Mac).</li><li>Entre com a mesma conta em que assinou o plano.</li><li>Clique em <b>Code</b>. No campo do ambiente, escolha a opção local, que significa “neste computador”.</li></ol><p>Ao lado do campo de texto há o modo de permissão. No começo, deixe em <b>Manual</b>: o Claude mostra cada comando e cada alteração e espera o seu sim.</p><div class="certo"><b>O que deve aparecer</b><p>A aba Code aberta, com um campo para escolher a pasta e outro para escrever.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>A aba Code pede para assinar</dt><dd>A conta está no plano gratuito. Assine o Pro ou entre com a conta certa.</dd><dt>Não sei se meu computador serve</dt><dd>Windows 10 ou 11 e Mac recentes rodam o aplicativo. Para as animações, o Mac deve estar no macOS 15 ou mais novo.</dd><dt>O aplicativo não atualiza</dt><dd>Feche por completo, abra de novo e, se persistir, baixe outra vez pela mesma página.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-app"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#comeco">Comece</a><a class="prox" href="#pasta">Crie a pasta</a></nav></section>
+<section class="mod" id="m-pasta" data-m="pasta" hidden><header><p class="tc">Passo 2 de 11</p><h1 tabindex="-1">Crie a pasta de edição</h1><p class="lead">Uma pasta só para os vídeos. O Claude trabalha dentro dela, sem misturar com o resto do computador.</p></header>
+<p>A pasta escolhida define onde o Claude lê e salva arquivos. Se você apontar para Documentos ou Downloads, ele passa a enxergar tudo o que há ali. Uma pasta própria é mais segura e mais fácil de achar depois.</p><h2>Onde clicar</h2><ol class="num"><li>Abra o Explorador de Arquivos (Windows) ou o Finder (Mac).</li><li>Entre em Vídeos (no Mac, Filmes).</li><li>Crie uma pasta nova chamada <code>edicao-de-video</code>, sem acento e sem espaço. Isso evita erro em alguns programas.</li><li>Volte ao Claude, aba Code, clique no seletor de pasta, depois em <b>Open folder</b>, e escolha essa pasta.</li></ol><div class="certo"><b>O que deve aparecer</b><p>O nome <code>edicao-de-video</code> aparece no seletor de pasta, acima ou abaixo do campo de texto.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Abri a pasta errada</dt><dd>Inicie uma sessão nova e escolha a pasta certa. A anterior não muda nada sozinha.</dd><dt>A pasta está no OneDrive ou no iCloud</dt><dd>A sincronização pode travar a exportação. Prefira uma pasta que fique somente no computador.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-pasta"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#app">Instale o app</a><a class="prox" href="#subpastas">4 subpastas</a></nav></section>
+<section class="mod" id="m-subpastas" data-m="subpastas" hidden><header><p class="tc">Passo 3 de 11</p><h1 tabindex="-1">Separe em quatro subpastas</h1><p class="lead">Cada arquivo com seu lugar: o que você gravou, o que serve de apoio, o que está sendo feito e o que está pronto.</p></header>
+<p>Sem essa divisão, em poucas semanas ninguém sabe qual arquivo é o original e qual é a terceira tentativa. Com ela, o original fica protegido e o vídeo final é sempre encontrado no mesmo lugar.</p><dl class="obj"><dt>1-brutos</dt><dd>As gravações como saíram do celular ou da câmera.</dd><dt>2-materiais</dt><dd>Referências, logo, fontes, cores, imagens e músicas. O seu guia de estilo também fica aqui.</dd><dt>3-edicao</dt><dd>Transcrições, cortes, prévias e arquivos intermediários.</dd><dt>4-pronto</dt><dd>Somente os vídeos aprovados e exportados.</dd></dl><div class="ped"><p><b>Quando usar.</b> Uma única vez, logo depois de abrir a pasta.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> As quatro pastas, mais um arquivo CLAUDE.md com a regra que o Claude lê no início de cada conversa.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Estrutura de pastas</span></span><button type="button" class="copiar" aria-label="Copiar Estrutura de pastas">Copiar</button></figcaption><pre class="" tabindex="0">Organize esta pasta para edição de vídeo.
+
+1. Crie as subpastas 1-brutos, 2-materiais, 3-edicao e 4-pronto. Dentro de 2-materiais, crie referencias e identidade.
+2. Crie aqui o arquivo CLAUDE.md com a regra abaixo, para valer em todas as conversas.
+3. Me mostre a árvore de pastas quando terminar.
+
+REGRA FIXA
+Antes de salvar qualquer arquivo de um vídeo novo, crie a subpasta AAAA-MM-DD-assunto dentro de 1-brutos, 2-materiais, 3-edicao e 4-pronto. Faça isso sempre, sem eu pedir. Nunca altere, mova ou apague o que está em 1-brutos.</pre></figure><p>Como fica depois do primeiro vídeo:</p><figure class="bloco"><figcaption><span><span><small>Só para conferir</small>Exemplo de pastas</span></span><button type="button" class="copiar" aria-label="Copiar Exemplo de pastas">Copiar</button></figcaption><pre class="" tabindex="0">edicao-de-video/
+  CLAUDE.md
+  1-brutos/2026-12-29-troca-de-acordes/
+  2-materiais/estilo.md
+  2-materiais/identidade/
+  2-materiais/referencias/
+  3-edicao/2026-12-29-troca-de-acordes/
+  4-pronto/2026-12-29-troca-de-acordes/</pre></figure><div class="certo"><b>O que deve aparecer</b><p>As quatro pastas no Explorador ou no Finder, e o arquivo CLAUDE.md ao lado delas.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O Claude só descreveu as pastas</dt><dd>Responda: “Crie de verdade, neste computador”.</dd><dt>Num vídeo novo ele não criou a subpasta</dt><dd>Peça: “Siga a regra do CLAUDE.md e reorganize o que acabou de salvar”.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-subpastas"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#pasta">Crie a pasta</a><a class="prox" href="#ferramentas">Ferramentas</a></nav></section>
+<section class="mod" id="m-ferramentas" data-m="ferramentas" hidden><header><p class="tc">Passo 4 de 11</p><h1 tabindex="-1">Instale as ferramentas</h1><p class="lead">São cinco programas gratuitos. Instale todos pelo próprio Claude, com um pedido só.</p></header>
+<dl class="obj"><dt>FFmpeg</dt><dd>Corta, junta, converte, ajusta o volume e exporta. É o motor de quase tudo.</dd><dt>Whisper.cpp</dt><dd>Transcreve a fala no seu computador. Serve de base para as legendas e para achar os erros.</dd><dt>Remotion</dt><dd>Monta textos, legendas e animações a partir de código.</dd><dt>HyperFrames</dt><dd>Cria animações e elementos visuais a partir de páginas HTML. É uma segunda opção de motion.</dd><dt>yt-dlp</dt><dd>Baixa vídeos de referência de sites compatíveis. Use com material seu ou quando tiver autorização.</dd></dl><p>Nem toda edição usa os cinco. Um corte simples com legenda pede FFmpeg, Whisper.cpp e Remotion. Os outros entram quando o trabalho pedir. Deixe tudo instalado agora para não parar no meio.</p><p>Além dos cinco, o Claude vai instalar o Node.js (roda o Remotion e o HyperFrames) e, no Windows, o Git (baixa as skills).</p><div class="ped"><p><b>Quando usar.</b> Uma vez, com a pasta edicao-de-video aberta.</p><p><b>O que preencher.</b> Nada. Leia o que o Claude mostrar antes de autorizar.</p><p><b>O que você recebe.</b> Os programas instalados, testados e uma tabela do que funcionou e do que ficou pendente.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Instalação</span></span><button type="button" class="copiar" aria-label="Copiar Instalação">Copiar</button></figcaption><pre class="" tabindex="0">Prepare este computador para editar vídeos. Antes de instalar qualquer coisa, leia a documentação oficial de cada ferramenta e veja o que já existe aqui.
+
+Preciso de: Node.js LTS, Git, FFmpeg, Whisper.cpp com o modelo multilíngue small, um projeto Remotion na pasta 3-edicao/estudio, as skills oficiais do Remotion, as skills do HyperFrames e o yt-dlp.
+
+Para cada item que faltar, me explique para que serve, mostre o comando e peça minha autorização antes de rodar.
+
+No fim, teste de verdade: versão de cada programa, transcrição em português de um áudio curto que você mesmo pode gerar ou que eu envio, um quadro renderizado no Remotion e um no HyperFrames. Entregue uma tabela com o que funcionou e o que ficou pendente, sem marcar como pronto o que não foi testado.</pre></figure><details class="cx"><summary>Comandos, se quiser conferir o que ele vai rodar</summary><div><p>No Windows:</p><figure class="bloco"><figcaption><span><span><small>Só no Windows</small>Windows</span></span><button type="button" class="copiar" aria-label="Copiar Windows">Copiar</button></figcaption><pre class="" tabindex="0">winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+winget install Gyan.FFmpeg
+winget install yt-dlp.yt-dlp</pre></figure><p>No Windows, o Whisper.cpp vem como arquivo compactado na <a href="https://github.com/ggml-org/whisper.cpp/releases" target="_blank" rel="noopener">página de versões do projeto</a>. O Claude baixa e descompacta.</p><p>No Mac, com o <a href="https://brew.sh/index_pt-br" target="_blank" rel="noopener">Homebrew</a> instalado:</p><figure class="bloco comando"><figcaption><span><span><small>Só no Mac</small>Mac</span></span><button type="button" class="copiar" aria-label="Copiar Mac">Copiar</button></figcaption><pre class="" tabindex="0">brew install node git ffmpeg yt-dlp whisper.cpp</pre></figure><p>Nos dois sistemas:</p><figure class="bloco"><figcaption><span><span><small>Windows e Mac</small>Animação</span></span><button type="button" class="copiar" aria-label="Copiar Animação">Copiar</button></figcaption><pre class="" tabindex="0">npx create-video@latest --yes --blank estudio
+npx skills add remotion-dev/skills -g -a claude-code
+npx skills add heygen-com/hyperframes -g -a claude-code</pre></figure></div></details><div class="certo"><b>O que deve aparecer</b><p>Pedidos de autorização um a um e, ao final, a tabela de testes.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>“Comando não reconhecido” logo após instalar</dt><dd>Feche o aplicativo do Claude, abra de novo e peça: “Continue a instalação de onde parou”.</dd><dt>O Mac não tem Homebrew</dt><dd>Peça ao Claude o comando oficial do brew.sh. Ele pede a senha do Mac, que você digita somente no Terminal.</dd><dt>O antivírus bloqueou um programa</dt><dd>Confirme que veio do site oficial do projeto e só então libere. Na dúvida, não libere.</dd><dt>A instalação parou em um item</dt><dd>Envie: “Explique em linguagem simples o erro, tente outra forma oficial e me diga o que muda”.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-ferramentas"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#subpastas">4 subpastas</a><a class="prox" href="#referencias">Referências</a></nav></section>
+<section class="mod" id="m-referencias" data-m="referencias" hidden><header><p class="tc">Passo 5 de 11</p><h1 tabindex="-1">Envie referências</h1><p class="lead">Mostre o que você gosta. É muito mais preciso do que tentar descrever com palavras.</p></header>
+<p>Separe de 3 a 6 exemplos: vídeos inteiros, trechos ou prints. Print mostra a aparência (cor, fonte, posição do texto). Trecho de vídeo mostra movimento e ritmo.</p><p>Em cada um, diga o que agradou: a legenda, os cortes, os zooms, o ritmo, as animações ou o som. Sem isso, o Claude não sabe se você gostou da cor ou da velocidade.</p><h2>Onde colocar</h2><ol class="num"><li>Salve os arquivos em <code>2-materiais/referencias</code>.</li><li>Dê nomes que expliquem: <code>legenda-grande.mp4</code>, <code>zoom-suave.mp4</code>, <code>capa.png</code>.</li><li>Se tiver apenas o link, envie. Caso o Claude não consiga abrir, grave a tela ou tire prints e coloque na pasta.</li></ol><div class="ped"><p><b>Quando usar.</b> Depois de colocar os arquivos na pasta.</p><p><b>O que preencher.</b> A frase sobre o que você gostou em cada arquivo.</p><p><b>O que você recebe.</b> Um resumo do que se repete e do que vale adaptar, sem copiar ninguém.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Análise das referências</span></span><button type="button" class="copiar" aria-label="Copiar Análise das referências">Copiar</button></figcaption><pre class="" tabindex="0">Olhe os arquivos de 2-materiais/referencias. Extraia quadros e, nos vídeos, transcreva a fala.
+
+O que me chamou a atenção:
+- [arquivo 1]: [ex.: a legenda grande, duas palavras por vez]
+- [arquivo 2]: [ex.: o zoom lento quando a pessoa explica]
+- [arquivo 3]: [ex.: os cortes rápidos sem efeito]
+
+Me entregue uma tabela com o padrão de legenda, cortes, zoom, ritmo, animação e áudio de cada um. Depois sugira o que adaptar para os meus vídeos, com cara própria, sem copiar nenhum deles. Diga também o que você não conseguiu perceber pelos quadros.</pre></figure><div class="certo"><b>O que deve aparecer</b><p>Uma tabela comparando as referências e uma proposta curta para o seu caso.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O link não abre</dt><dd>Algumas redes exigem login. Coloque o arquivo ou a gravação de tela na pasta.</dd><dt>A análise veio genérica</dt><dd>Aponte o segundo exato: “Veja o que acontece no 0:04 do arquivo 2”.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-referencias"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#ferramentas">Ferramentas</a><a class="prox" href="#identidade">Identidade</a></nav></section>
+<section class="mod" id="m-identidade" data-m="identidade" hidden><header><p class="tc">Passo 6 de 11</p><h1 tabindex="-1">Envie a sua identidade visual</h1><p class="lead">Logo, fontes, cores e o que você não quer ver. É o que faz o vídeo parecer seu.</p></header>
+<p>Coloque em <code>2-materiais/identidade</code> o que tiver: a logo (de preferência em PNG com fundo transparente), os arquivos das fontes e os códigos das cores. Junte uma nota com preferências e proibições.</p><p>Exemplo de um professor de violão:</p><figure class="bloco"><figcaption><span><span><small>Exemplo</small>nota-de-identidade.txt</span></span><button type="button" class="copiar" aria-label="Copiar nota-de-identidade.txt">Copiar</button></figcaption><pre class="" tabindex="0">Fundo dos quadros de texto: verde bem escuro (#10231C).
+Destaque: amarelo (#FFC83D), só na palavra principal.
+Fonte: Montserrat.
+Legenda na parte de baixo, sem cobrir as mãos nem o braço do violão.
+Não quero: emoji, barulho de efeito a cada corte, texto piscando.</pre></figure><div class="ped"><p><b>Quando usar.</b> Quando você ainda não tem cores e fontes definidas.</p><p><b>O que preencher.</b> Seu assunto, seu público e a sensação que quer passar.</p><p><b>O que você recebe.</b> Uma proposta simples para aprovar antes de qualquer aplicação.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Proposta de identidade</span></span><button type="button" class="copiar" aria-label="Copiar Proposta de identidade">Copiar</button></figcaption><pre class="" tabindex="0">Ainda não tenho identidade visual. Meu assunto é [assunto], falo com [público] e quero passar uma impressão [ex.: calma e direta].
+
+Proponha duas opções, cada uma com 3 cores em código, 1 fonte gratuita sem serifa, estilo de legenda e uma lista do que evitar. Mostre cada opção aplicada sobre um quadro do meu vídeo em 1-brutos, se já houver um. Só salve em 2-materiais/identidade depois que eu escolher.</pre></figure><div class="certo"><b>O que deve aparecer</b><p>Os arquivos na pasta identidade, ou duas opções lado a lado para você escolher.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Não sei o código da minha cor</dt><dd>Envie a logo e peça: “Diga os códigos das cores deste arquivo”.</dd><dt>A fonte não aparece no vídeo</dt><dd>Coloque o arquivo da fonte (.ttf ou .otf) na pasta e peça para usar esse arquivo.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-identidade"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#referencias">Referências</a><a class="prox" href="#estilo">estilo.md</a></nav></section>
+<section class="mod" id="m-estilo" data-m="estilo" hidden><header><p class="tc">Passo 7 de 11</p><h1 tabindex="-1">Crie o arquivo estilo.md</h1><p class="lead">As referências e a identidade viram um documento de regras, que vale para todos os próximos vídeos.</p></header>
+<p>Um arquivo <code>.md</code> é um texto simples, que abre no Bloco de Notas. Nele ficam cores, fontes, legendas, cortes, zooms, animações e áudio. Como o Claude não lembra sozinho de cada preferência, esse arquivo precisa ser citado nos pedidos seguintes. O CLAUDE.md também pode apontar para ele.</p><div class="ped"><p><b>Quando usar.</b> Depois das referências e da identidade.</p><p><b>O que preencher.</b> Nada. Responda às perguntas que ele fizer.</p><p><b>O que você recebe.</b> O arquivo 2-materiais/estilo.md aprovado e uma prévia de 10 segundos feita com ele.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Guia de estilo</span></span><button type="button" class="copiar" aria-label="Copiar Guia de estilo">Copiar</button></figcaption><pre class="" tabindex="0">Com base na análise das referências e na minha identidade visual, proponha um guia de edição com medidas concretas: cores, fonte, tamanho e posição da legenda, palavras por bloco, quanto de pausa cortar, quando dar zoom, que animação usar, volume da música em relação à voz e o que é proibido.
+
+Me mostre a proposta e espere a minha aprovação. Depois salve em 2-materiais/estilo.md e acrescente no CLAUDE.md que ele deve ser lido antes de qualquer edição.
+
+Em seguida, teste o guia em 10 segundos de um vídeo de 1-brutos. Salve a prévia em 3-edicao, sem alterar o original.</pre></figure><details class="cx"><summary>Como é um estilo.md</summary><div><figure class="bloco"><figcaption><span><span><small>Exemplo</small>estilo.md</span></span><button type="button" class="copiar" aria-label="Copiar estilo.md">Copiar</button></figcaption><pre class="curto" tabindex="0"># Estilo dos meus vídeos
+
+## Formato
+9:16, 1080 x 1920, 30 quadros por segundo.
+
+## Legenda
+Montserrat em negrito, branca, palavra principal em amarelo #FFC83D.
+2 a 4 palavras por vez, abaixo do peito, longe das bordas.
+
+## Cortes
+Tirar erros e frases regravadas. Manter pausa de respiração curta.
+
+## Zoom
+Leve aproximação só quando eu dou a dica principal.
+
+## Áudio
+Voz clara em primeiro lugar. Música bem baixa ou nenhuma.
+
+## Proibido
+Emoji, texto piscando, efeito sonoro em todo corte, cobrir as mãos.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><div class="certo"><b>O que deve aparecer</b><p>O arquivo na pasta 2-materiais e uma prévia curta na 3-edicao.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>As regras estão vagas, como “legenda bonita”</dt><dd>Peça: “Troque cada adjetivo por uma medida, uma cor ou um exemplo”.</dd><dt>A prévia não seguiu o guia</dt><dd>Envie: “Releia o estilo.md, compare item por item com a prévia e corrija o que diferir”.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-estilo"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#identidade">Identidade</a><a class="prox" href="#teste">Primeira edição</a></nav></section>
+<section class="mod" id="m-teste" data-m="teste" hidden><header><p class="tc">Passo 8 de 11</p><h1 tabindex="-1">Teste a primeira edição</h1><p class="lead">Coloque a gravação na pasta e peça o plano antes de qualquer corte.</p></header>
+<h2>Onde colocar</h2><ol class="num"><li>Passe o vídeo do celular para o computador por cabo, AirDrop ou nuvem. Evite aplicativos de mensagem, que reduzem a qualidade.</li><li>Salve em <code>1-brutos</code>, dentro da subpasta do vídeo.</li><li>Anote o nome do arquivo para colocar no pedido.</li></ol><p>Comece com um vídeo curto. Os erros aparecem igual e cada nova prévia fica pronta bem mais rápido.</p><div class="ped"><p><b>Quando usar.</b> A cada vídeo novo.</p><p><b>O que preencher.</b> O nome do arquivo, o assunto, a rede e o formato.</p><p><b>O que você recebe.</b> Um plano por trechos, depois uma prévia e, só com a sua aprovação, o arquivo final.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Edição do vídeo</span></span><button type="button" class="copiar" aria-label="Copiar Edição do vídeo">Copiar</button></figcaption><pre class="" tabindex="0">Edite o vídeo [nome do arquivo], que está em 1-brutos. Assunto: [assunto]. Destino: [Reels, TikTok, Shorts ou YouTube]. Formato: [9:16 ou 16:9].
+
+Siga o 2-materiais/estilo.md: corte pausas longas, erros e frases repetidas (fica a melhor tentativa) e coloque legendas. Sugira os destaques visuais e diga se vale usar música.
+
+Antes de editar, me mostre o plano por trechos, com o tempo de início e fim, o que sai, o que fica e o que aparece na tela. Espere o meu sim.
+
+Salve a prévia em 3-edicao. Só depois da minha aprovação exporte para 4-pronto. O original não pode ser alterado.</pre></figure><p>Antes de aprovar, leia a legenda inteira: nomes próprios e termos da sua área costumam sair errados na transcrição. Use somente músicas e materiais que você tem o direito de publicar.</p><div class="certo"><b>O que deve aparecer</b><p>Primeiro uma lista de trechos. Depois do sim, um arquivo de vídeo na 3-edicao para assistir.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Uma palavra ficou cortada pela metade</dt><dd>Envie: “No 0:14 a palavra foi engolida. Corte apenas no silêncio e revise as outras emendas”.</dd><dt>A legenda está atrasada</dt><dd>Peça para refazer o tempo das palavras a partir do vídeo já cortado.</dd><dt>As cores ficaram lavadas (vídeo de iPhone)</dt><dd>Peça: “O original é HDR. Converta para SDR sem estourar o branco”.</dd><dt>A renderização demora muito</dt><dd>Feche outros programas e peça prévias em resolução menor.</dd><dt>O Claude parou por limite de uso</dt><dd>O plano tem limite a cada 5 horas e por semana. Espere a liberação e peça para continuar de onde parou.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-teste"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#estilo">estilo.md</a><a class="prox" href="#refina">Refine</a></nav></section>
+<section class="mod" id="m-refina" data-m="refina" hidden><header><p class="tc">Passo 9 de 11</p><h1 tabindex="-1">Refine o resultado</h1><p class="lead">Assista até o fim e peça mudanças exatas: o que mudar, onde e quanto.</p></header>
+<p>“Deixe melhor” obriga o Claude a adivinhar. Tempo, elemento e direção resolvem na primeira tentativa. Assista duas vezes: uma com som e outra sem, que é como muita gente vê no celular.</p><dl class="obj"><dt>Vago</dt><dd>“A legenda está estranha.”</dd><dt>Exato</dt><dd>“No 0:07 a legenda cobre a minha mão. Suba um pouco e reduza o tamanho.”</dd><dt>Vago</dt><dd>“Está parado.”</dd><dt>Exato</dt><dd>“Entre 0:20 e 0:28 nada muda na tela. Mostre o nome do acorde que estou tocando.”</dd></dl><div class="ped"><p><b>Quando usar.</b> Depois de assistir a uma prévia.</p><p><b>O que preencher.</b> Os tempos e o que você quer em cada um.</p><p><b>O que você recebe.</b> Uma nova prévia com somente esses pontos alterados.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Ajustes por trecho</span></span><button type="button" class="copiar" aria-label="Copiar Ajustes por trecho">Copiar</button></figcaption><pre class="" tabindex="0">Ajuste a última prévia:
+- De [0:05] a [0:08]: encurte a pausa.
+- Legenda: maior e mais afastada da borda de baixo.
+- Música: mais baixa enquanto eu falo.
+- Zoom: mais discreto.
+
+Não mexa em mais nada. Gere uma nova prévia com outro nome, mantendo a anterior, e me diga o que mudou.</pre></figure><div class="ped"><p><b>Quando usar.</b> Quando um ajuste aprovado deve valer para todos os vídeos.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> O estilo.md atualizado, para o erro não voltar.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Guardar a preferência</span></span><button type="button" class="copiar" aria-label="Copiar Guardar a preferência">Copiar</button></figcaption><pre class="" tabindex="0">Aprovei este ajuste. Atualize o 2-materiais/estilo.md com a regra, escrita com medida e exemplo, e me mostre a linha que mudou.</pre></figure><div class="certo"><b>O que deve aparecer</b><p>Uma segunda prévia ao lado da primeira, para comparar.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Mudou algo que você não pediu</dt><dd>Envie: “Volte à versão anterior e altere apenas o item que citei”.</dd><dt>Não sei o tempo exato</dt><dd>Pause o vídeo no ponto e anote o contador, ou descreva a frase que está sendo dita.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-refina"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#teste">Primeira edição</a><a class="prox" href="#skill">Skill</a></nav></section>
+<section class="mod" id="m-skill" data-m="skill" hidden><header><p class="tc">Passo 10 de 11</p><h1 tabindex="-1">Transforme em skill</h1><p class="lead">Com um processo aprovado, salve tudo para repetir com uma frase.</p></header>
+<p>Uma skill é uma pasta com um arquivo <code>SKILL.md</code>, onde ficam o passo a passo e os programas que funcionaram. As skills pessoais moram em <code>~/.claude/skills/</code> (o <code>~</code> é a sua pasta de usuário) e valem em qualquer projeto. Crie a sua depois de aprovar pelo menos um vídeo: antes disso, você só guardaria tentativas.</p><div class="ped"><p><b>Quando usar.</b> Depois do primeiro vídeo aprovado.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> A skill editar-meus-videos, seguindo o padrão oficial.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Criar a skill</span></span><button type="button" class="copiar" aria-label="Copiar Criar a skill">Copiar</button></figcaption><pre class="" tabindex="0">Transforme o processo que aprovamos em uma skill chamada editar-meus-videos, em ~/.claude/skills/editar-meus-videos/, seguindo a documentação oficial de skills do Claude Code. Guarde em scripts/ os programas que funcionaram.
+
+A skill deve:
+1. Começar sempre por esta regra: Antes de salvar qualquer arquivo de um vídeo novo, crie a subpasta AAAA-MM-DD-assunto dentro de 1-brutos, 2-materiais, 3-edicao e 4-pronto. Faça isso sempre, sem eu pedir. Nunca altere, mova ou apague o que está em 1-brutos.
+2. Ler o estilo.md da minha pasta de edição.
+3. Seguir a ordem: analisar, mostrar o plano, editar, revisar quadros e legendas, gerar a prévia, esperar minha aprovação e exportar.
+4. Manter os originais intactos.
+
+Escreva a descrição para ela ser usada quando eu pedir para editar, cortar ou legendar um vídeo. Depois teste e me diga como chamar.</pre></figure><div class="ped"><p><b>Quando usar.</b> Em cada gravação nova.</p><p><b>O que preencher.</b> O nome do arquivo.</p><p><b>O que você recebe.</b> A edição no seu padrão, começando pelo plano.</p></div><figure class="bloco"><figcaption><span><span><small>Uso diário</small>Uso no dia a dia</span></span><button type="button" class="copiar" aria-label="Copiar Uso no dia a dia">Copiar</button></figcaption><pre class="" tabindex="0">Use a skill editar-meus-videos para editar [nome do arquivo].</pre></figure><p>Também funciona digitar <code>/editar-meus-videos</code> no começo da mensagem.</p><div class="certo"><b>O que deve aparecer</b><p>A skill aparece quando você digita <code>/</code> no campo de texto.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>A skill não aparece</dt><dd>Abra uma sessão nova. Se continuar, peça para conferir o caminho e o início do SKILL.md.</dd><dt>A skill ignora uma regra</dt><dd>Peça para incluir a regra no SKILL.md, não apenas responder na conversa.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-skill"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#refina">Refine</a><a class="prox" href="#formatos">Repita</a></nav></section>
+<section class="mod" id="m-formatos" data-m="formatos" hidden><header><p class="tc">Passo 11 de 11</p><h1 tabindex="-1">Repita com outros formatos</h1><p class="lead">Com um estilo funcionando, crie outros sem perder o primeiro.</p></header>
+<dl class="obj"><dt>Limpo</dt><dd>Cortes, legenda e quase nada além disso. Bom para opinião e conversa.</dd><dt>Com movimento</dt><dd>Textos e desenhos animados acompanhando a explicação. Bom para ensinar um conceito.</dd><dt>Tutorial</dt><dd>Gravação de tela ou da mão em destaque, com marcações no ponto certo. Bom para mostrar como se faz.</dd></dl><div class="ped"><p><b>Quando usar.</b> Quando o estilo principal já estiver aprovado.</p><p><b>O que preencher.</b> O assunto do próximo vídeo.</p><p><b>O que você recebe.</b> Três propostas, uma prévia de 10 segundos da escolhida e um arquivo de estilo separado.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Três estilos novos</span></span><button type="button" class="copiar" aria-label="Copiar Três estilos novos">Copiar</button></figcaption><pre class="" tabindex="0">Mantendo a minha identidade visual, proponha 3 formas diferentes de editar o próximo vídeo, sobre [assunto]. Varie ritmo, legenda, enquadramento e animação, e diga para que tipo de conteúdo cada uma serve.
+
+Quando eu escolher, faça uma prévia de 10 segundos e salve as regras em um arquivo novo, 2-materiais/estilo-[nome].md, sem alterar o estilo.md atual.</pre></figure><h2>A rotina daqui para a frente</h2><ol class="num"><li>Grave e salve em 1-brutos.</li><li>Chame a skill e leia o plano.</li><li>Assista à prévia, peça os ajustes com tempo marcado.</li><li>Aprove, publique o arquivo de 4-pronto e anote no estilo.md o que aprendeu.</li></ol><div class="ped"><p><b>Quando usar.</b> No arquivo final, antes de postar.</p><p><b>O que preencher.</b> O nome do arquivo.</p><p><b>O que você recebe.</b> Uma lista do que conferir ou corrigir.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Conferência antes de publicar</span></span><button type="button" class="copiar" aria-label="Copiar Conferência antes de publicar">Copiar</button></figcaption><pre class="" tabindex="0">Revise o vídeo [nome do arquivo] em 4-pronto antes de eu publicar. Extraia um quadro a cada 2 segundos e transcreva o áudio final. Aponte: erro de escrita na legenda, texto coberto ou perto da borda, palavra cortada, quadro preto e volume desigual. Liste com o tempo de cada problema e não altere nada sem eu pedir.</pre></figure><div class="dica"><h3>Dica do Matheus</h3><p>Antes de gravar, faça três segundos de silêncio olhando para a câmera e, quando errar, pare, conte até dois e repita a frase inteira. O corte fica limpo e a edição anda muito mais rápido.</p></div>
+<div class="tarefas"><label><input type="checkbox" id="k-formatos"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#skill">Skill</a><span></span></nav></section>
+</main>
+</div>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i), todos=(s,r)=>[...(r||document).querySelectorAll(s)];
+const guarda={ler(){try{return JSON.parse(localStorage.getItem('guia-editar-video-v1'))||{}}catch(e){return{}}},
+  gravar(v){try{localStorage.setItem('guia-editar-video-v1',JSON.stringify(v))}catch(e){}}};
+const dados=guarda.ler(), marcas=dados.marcas||{};
+let relogio=[], escolhido=0;
+let aberto=false, primeiro='', atual='visao';
+const ids=todos('.mod').map(m=>m.dataset.m);
+function mostrar(id,foco){
+  if(!ids.includes(id))id='visao';atual=id;
+  todos('.mod').forEach(m=>m.hidden=m.dataset.m!==id);
+  todos('#indice a').forEach(a=>a.dataset.m===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const n=ids.indexOf(id);$('onde').textContent=n?'Passo '+n+' de '+(ids.length-1):'Antes de começar';
+  $('lateral').classList.remove('aberta');$('abre').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);if(foco)$('m-'+id).querySelector('h1').focus({preventScroll:true});
+}
+function ir(id){try{history.replaceState(null,'','#'+id)}catch(e){}mostrar(id,true)}
+function abrir(){aberto=true;relogio.forEach(clearTimeout);$('entrada').hidden=true;$('guia').hidden=false;
+  $('ola').textContent=primeiro?primeiro+', o guia está aberto.':'O guia está aberto.';
+  mostrar(location.hash.slice(1)||atual,false)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!aberto)return;
+  const id=a.getAttribute('href').slice(1);if(ids.includes(id)){e.preventDefault();ir(id)}});
+addEventListener('hashchange',()=>{if(aberto)mostrar(location.hash.slice(1),true)});
+$('abre').addEventListener('click',()=>$('abre').setAttribute('aria-expanded',$('lateral').classList.toggle('aberta')));
+const regras={
+  nome:v=>v.trim().length>=2&&/\p{L}{2}/u.test(v)?'':'Escreva o seu nome.',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Confira o e-mail, no formato nome@provedor.com.',
+  zap:v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{11}$)/,'');return /^[1-9]{2}9\d{8}$/.test(d)?'':'Informe o celular com DDD, 11 dígitos.'}};
+function validar(id){const m=regras[id]($(id).value);$('e-'+id).textContent=m;$(id).setAttribute('aria-invalid',!!m);return !m}
+Object.keys(regras).forEach(id=>$(id).addEventListener('input',()=>{if($(id).getAttribute('aria-invalid')==='true')validar(id)}));
+$('zap').addEventListener('input',e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;
+  let d=e.target.value.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);
+  e.target.value=d.length>7?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+$('aceite').addEventListener('change',()=>$('e-aceite').textContent='');
+$('form').addEventListener('submit',async ev=>{ev.preventDefault();
+  const ruins=Object.keys(regras).filter(id=>!validar(id));
+  $('e-aceite').textContent=$('aceite').checked?'':'Marque a caixa para continuar.';
+  if(ruins.length||!$('aceite').checked){$(ruins[0]||'aceite').focus();return}
+  const botao=$('form').querySelector('.botao');if(botao.disabled)return;
+  const corpo={material:'guia-editar-video',nome:$('nome').value,email:$('email').value,whatsapp:$('zap').value,consentimento:true,site_empresa:$('site_empresa').value};
+  const q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(u=>corpo[u]=q.get(u)||'');
+  botao.disabled=true;botao.textContent='Abrindo…';$('falha').textContent='';
+  try{
+    const r=await fetch('/api/guia',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),signal:AbortSignal.timeout(15000)});
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.erro||r.status);
+    primeiro=$('nome').value.trim().split(/\s+/)[0];dados.liberado=primeiro;guarda.gravar(dados);$('form').reset();abrir();
+  }catch(e){$('falha').textContent='Não foi possível salvar agora. Confira a sua internet e toque em "Abrir o guia" de novo.'}
+  botao.disabled=false;botao.textContent='Abrir o guia';
+});
+
+
+/* progresso: fica só neste navegador */
+const caixas=todos('.tarefas input');
+function pintar(){
+  const n=caixas.filter(c=>c.checked).length, pc=caixas.length?Math.round(n/caixas.length*100):0;
+  $('conta').textContent=pc+'%';$('barra').style.width=pc+'%';
+  todos('.mod').forEach(m=>{const t=todos('.tarefas input',m),f=t.filter(c=>c.checked).length;
+    $('indice').querySelector('a[data-m="'+m.dataset.m+'"] em').textContent=t.length?(f===t.length?'ok':f+'/'+t.length):''});
+}
+caixas.forEach(c=>{c.checked=!!marcas[c.id];c.addEventListener('change',()=>{marcas[c.id]=c.checked;dados.marcas=marcas;guarda.gravar(dados);pintar()})});
+pintar();
+todos('.copiar').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.bloco').querySelector('pre');
+  const fim=t=>{b.textContent=t;b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},2200)};
+  try{await navigator.clipboard.writeText(pre.textContent);fim('Copiado')}
+  catch(e){pre.classList.add('tudo');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);fim('Selecionado')}
+}));
+todos('.abrir').forEach(b=>b.addEventListener('click',()=>{const t=b.previousElementSibling.classList.toggle('tudo');b.textContent=t?'Recolher':'Ver o texto inteiro';b.setAttribute('aria-expanded',t)}));
+/* exemplo animado da capa */
+const EX=[
+ ['Cortar','Tire os silêncios e os trechos que eu regravei nesta aula de violão.',['Transcrevo o que você falou.','Mostro a lista do que vai sair.','Corto depois do seu sim.']],
+ ['Legendar','Ponha legenda grande, em branco e amarelo, sem cobrir as mãos.',['Passo o texto para você revisar.','Acerto o tempo de cada bloco.','Deixo o braço do violão livre.']],
+ ['Estilo','Olhe estas três referências e escreva o meu estilo.md.',['Separo quadros de cada vídeo.','Anoto legenda, corte e zoom.','Peço o seu ok antes de salvar.']],
+ ['Ajustar','Entre 0:12 e 0:18 a música está alta. Abaixe só ali.',['Mexo apenas nesse trecho.','Gero outra prévia.','O resto fica como estava.']]];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const depois=(t,f)=>relogio.push(setTimeout(f,t));
+function exemplo(n){
+  relogio.forEach(clearTimeout);relogio=[];escolhido=n;
+  const [,pedido,passos]=EX[n], d=$('digita');
+  todos('#exemplos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  $('passos').textContent='';d.textContent='';d.className='digitando';
+  const linha=t=>{const li=document.createElement('li');li.textContent=t;$('passos').appendChild(li)};
+  if(calmo){d.textContent=pedido;d.className='';passos.forEach(linha);return}
+  [...pedido].forEach((_,i)=>depois(250+i*28,()=>d.textContent=pedido.slice(0,i+1)));
+  const t=250+pedido.length*28+400;
+  depois(t,()=>d.className='');
+  passos.forEach((p,i)=>depois(t+200+i*600,()=>linha(p)));
+  depois(t+200+passos.length*600+3600,()=>exemplo((n+1)%EX.length));
+}
+EX.forEach(([nome],i)=>{const b=document.createElement('button');b.type='button';b.textContent=nome;b.addEventListener('click',()=>exemplo(i));$('exemplos').appendChild(b)});
+exemplo(0);
+/* ferramentas do passo 1 */
+todos('.ferramentas button').forEach(b=>b.addEventListener('click',()=>{
+  const c=b.closest('.ferramentas');todos('button',c).forEach(x=>x.setAttribute('aria-pressed',x===b));c.querySelector('output').textContent=b.dataset.txt}));
+$('recomecar').addEventListener('click',()=>{aberto=false;$('guia').hidden=true;$('entrada').hidden=false;window.scrollTo(0,0);exemplo(escolhido)});
+
+/* mantém a tela quando a página é republicada */
+const h=window.claude&&window.claude.hot;
+const volta=d=>{if(d&&d.aberto){primeiro=d.primeiro||'';atual=d.atual||'visao';abrir()}};
+if(typeof dados.liberado==='string'){primeiro=dados.liberado;abrir()}
+if(h){if(h.snapshot)h.snapshot(()=>({aberto,primeiro,atual}));h.ready?h.ready(volta):volta(h.data)}
+})();
+</script>
+</body>
+</html>
