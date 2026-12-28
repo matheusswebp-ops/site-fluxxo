@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia do Matheus: agente que acha clientes</title>
+<meta name="description" content="Guia curto para instalar o Sellbird com o Claude e montar a primeira campanha de clientes, aberto depois de um formulário. Sete partes: custos, instalação, envio, campanha, três exemplos, aprovação e acompanhamento. Pedidos para copiar. Visual escuro com laranja.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: índice fixo à esquerda e um módulo por vez à direita; no celular, barra com progresso e índice */
+:root{color-scheme:dark;
+--fundo:#0D0D0C;--sup:#161614;--sup2:#1E1E1B;--linha:#2C2C28;--texto:#F5F4EF;--texto2:#A6A49B;--laranja:#D97757;--claro:#F0A285;--erro:#FF8E7A;--tinta:#141413;
+--fonte:'Poppins',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--lado:24px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.65 var(--fonte);overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3{font-weight:600;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.03em}
+p{margin:0}
+a{color:var(--claro);text-underline-offset:3px}
+button,input{font-family:var(--fonte)}
+:focus-visible{outline:2px solid var(--claro);outline-offset:3px}
+.larg{width:100%;max-width:1120px;margin:0 auto;padding-inline:var(--lado)}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;line-height:1.3}
+.marca img{width:40px;height:40px;border-radius:50%;flex:none}
+.marca span{display:block;font-weight:400;color:var(--texto2);font-size:13px}
+.cl{width:24px;height:24px;flex:none;display:inline-block;background:url(data:image/png;base64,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) center/contain no-repeat}
+
+/* entrada */
+#entrada{min-height:100vh;padding:24px 0 64px;background:radial-gradient(760px 520px at 12% -8%,rgba(217,119,87,.20),transparent 68%),var(--fundo)}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "form" "demo";gap:28px;margin-top:36px}
+.grade>*{min-width:0}
+.titulo{grid-area:titulo}
+#entrada h1{font-size:clamp(36px,5.6vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1.04}
+#entrada h1 em{font-style:normal;color:var(--laranja);display:block}
+.chamada{margin-top:18px;color:var(--texto2);font-size:17px;max-width:40ch}
+.cartao{grid-area:form;align-self:start;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:24px 20px;box-shadow:0 30px 80px -30px rgba(217,119,87,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.cartao h2{font-size:20px}
+.campo{margin-top:16px}
+.campo label{display:block;font-weight:500;font-size:13px;color:var(--texto2);margin-bottom:6px}
+.campo input{width:100%;min-width:0;font-size:16px;font-weight:500;line-height:1.3;padding:14px;border:1px solid #3A3A35;border-radius:12px;background:var(--fundo);color:var(--texto)}
+.campo input::placeholder{color:#6F6D66}
+.campo input:focus{border-color:var(--laranja);outline:3px solid rgba(217,119,87,.25);outline-offset:0}
+.campo input[aria-invalid=true]{border-color:var(--erro)}
+.erro{display:block;color:var(--erro);font-size:13px;line-height:1.4;margin-top:4px}
+.botao{width:100%;margin-top:18px;font-weight:600;font-size:16px;line-height:1.2;border:0;border-radius:12px;background:var(--laranja);color:var(--tinta);padding:17px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.botao:hover{transform:translateY(-1px);box-shadow:0 10px 30px -8px rgba(217,119,87,.65)}
+.cartao .uso{font-size:12px;line-height:1.55;margin-top:14px;color:var(--texto2)}
+.demo{grid-area:demo;background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.fala{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6;min-height:48px}
+.fala p{min-width:0;font-weight:500}
+.fala p.digitando::after{content:"";display:inline-block;width:2px;height:1em;background:var(--laranja);margin-left:3px;vertical-align:-.15em;animation:pisca .9s steps(1) infinite}
+.demo ul{list-style:none;margin:0;padding:0 0 0 36px;font-size:14px;color:var(--texto2)}
+.demo li{position:relative;padding:5px 0 5px 18px;animation:surge .35s ease both}
+.demo li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--laranja)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.demo .chips{margin-top:auto;border-top:1px solid var(--linha);padding-top:14px}
+.chips button{font-weight:500;font-size:13px;line-height:1;padding:12px 15px;border-radius:999px;border:1px solid #3A3A35;background:transparent;color:var(--texto2);cursor:pointer;transition:color .15s,border-color .15s}
+.chips button:hover{color:var(--texto);border-color:var(--laranja)}
+.chips button[aria-pressed=true]{background:rgba(217,119,87,.14);border-color:var(--laranja);color:var(--texto)}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pisca{50%{opacity:0}}
+@media(min-width:900px){:root{--lado:48px}
+ .grade{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"titulo form" "demo form";grid-template-rows:auto auto;column-gap:72px;row-gap:36px;margin-top:64px}
+ .cartao{margin-top:6px;padding:30px 28px}}
+
+/* guia */
+#guia{min-height:100vh}
+.lateral{background:var(--sup);border-right:1px solid var(--linha)}
+.progresso{margin-top:18px;font-weight:500;font-size:12px;color:var(--texto2);display:flex;justify-content:space-between;gap:8px}
+.progresso b{color:var(--claro)}
+.barra{height:4px;background:var(--linha);border-radius:2px;margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--laranja);transition:width .4s}
+.indice{list-style:none;margin:16px 0 0;padding:0}
+.indice a{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;color:var(--texto2);text-decoration:none;font-weight:500;font-size:15px;min-height:46px}
+.indice a:hover{color:var(--texto);background:var(--sup2)}
+.indice a i{font-style:normal;font-weight:600;font-size:12px;line-height:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #3A3A35}
+.indice a em{font-style:normal;font-weight:600;font-size:12px;color:var(--claro)}
+.indice a[aria-current]{background:var(--sup2);color:var(--texto)}
+.indice a[aria-current] i{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+.abre-indice{font-weight:600;font-size:13px;line-height:1;background:var(--sup2);border:1px solid #3A3A35;color:var(--texto);border-radius:999px;padding:12px 16px;cursor:pointer;flex:none}
+.palco{min-width:0;padding:32px var(--lado) 64px}
+.mod{max-width:760px;margin:0 auto;animation:surge .35s ease both}
+.mod>*{min-width:0}
+.tc{font-weight:600;font-size:13px;color:var(--claro)}
+.mod h1{font-size:clamp(32px,4.4vw,46px);font-weight:700;margin-top:10px;letter-spacing:-.04em;outline:none}
+.lead{margin-top:14px;font-size:17px;color:var(--texto2);max-width:60ch}
+.mod h2{font-size:21px;margin-top:44px}
+.mod p{margin-top:14px}
+.mod code{font:500 .85em var(--mono);background:var(--sup2);padding:2px 6px;border-radius:6px}
+.trilha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.trilha a,.trilha div{display:block;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px;text-decoration:none;color:var(--texto)}
+.trilha i{font-style:normal;font-weight:700;font-size:14px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(217,119,87,.16);color:var(--claro);margin-bottom:14px}
+.trilha b{display:block;font-weight:600;font-size:15px;line-height:1.4}
+.trilha span{display:block;font-size:14px;color:var(--texto2);margin-top:4px}
+.trilha a:hover{border-color:var(--laranja)}
+.ferramentas .chips{margin-top:14px}
+.ferramentas output{display:block;margin-top:12px;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;min-height:80px;color:var(--texto2);font-size:15px}
+.bloco{margin:20px 0 0;border-radius:18px;background:var(--sup);border:1px solid var(--linha);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.bloco figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--linha);font-weight:600;font-size:15px;line-height:1.35}
+.bloco figcaption>span{min-width:0;display:flex;gap:12px;align-items:center}
+.bloco figcaption small{display:block;font-weight:400;font-size:12px;color:var(--texto2)}
+.copiar{flex:none;font-weight:600;font-size:13px;line-height:1;background:var(--laranja);color:var(--tinta);border:0;border-radius:10px;padding:13px 14px;cursor:pointer;min-width:92px;transition:box-shadow .2s}
+.copiar:hover{box-shadow:0 8px 24px -8px rgba(217,119,87,.7)}
+.copiar.ok{background:var(--texto)}
+.bloco pre{margin:0;padding:16px;font:400 13px/1.75 var(--mono);color:#D9D7CE;white-space:pre-wrap;overflow-wrap:anywhere}
+.bloco pre.curto{max-height:230px;overflow:auto;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.bloco pre.tudo{max-height:none;-webkit-mask-image:none}
+.abrir{width:100%;background:transparent;border:0;border-top:1px solid var(--linha);color:var(--claro);font-weight:600;font-size:13px;padding:14px;cursor:pointer}
+.obj dt{font-weight:600;margin-top:18px}.obj dd{margin:4px 0 0;color:var(--texto2)}
+.tarefas{margin-top:40px;border:1px solid var(--linha);border-radius:14px;padding:2px 16px}
+.tarefas label{display:flex;gap:14px;align-items:center;padding:12px 0;cursor:pointer;min-height:52px;font-weight:500;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--laranja);flex:none;margin:0;cursor:pointer}
+.passar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.passar a{border:1px solid var(--linha);border-radius:14px;padding:16px;text-decoration:none;color:var(--texto);font-weight:600;font-size:15px;background:var(--sup)}
+.passar .prox{background:var(--laranja);border-color:var(--laranja);color:var(--tinta);text-align:right}
+.dica{margin-top:44px;border:1px solid rgba(217,119,87,.45);background:rgba(217,119,87,.08);border-radius:18px;padding:22px 20px}
+.dica h3{font-size:18px;color:var(--claro)}
+.recomecar{margin-top:20px;background:none;border:0;color:var(--texto2);text-decoration:underline;font-weight:500;font-size:13px;cursor:pointer;padding:10px}
+@media(min-width:960px){
+ #guia{display:grid;grid-template-columns:280px minmax(0,1fr)}
+ .lateral{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 16px;align-self:start}
+ .abre-indice{display:none}
+ .palco{padding-top:56px}
+}
+@media(max-width:959px){
+ .lateral{position:sticky;top:0;z-index:6;padding:10px var(--lado) 12px;max-height:100vh;overflow-y:auto;border-right:0;border-bottom:1px solid var(--linha)}
+ .lateral .marca{display:none}
+ .progresso{margin-top:0;align-items:center}
+ .lateral:not(.aberta) .indice,.lateral:not(.aberta) .recomecar{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#entrada h1{font-size:clamp(31px,3.9vw,46px);letter-spacing:-.04em;line-height:1.1}
+.demo{min-height:0}
+.demo ul{min-height:118px}
+.ver{margin:14px 0 0;padding-left:20px}.ver li{margin-top:8px}.ver li::marker{color:var(--laranja)}
+h3.sub{font-size:17px;margin-top:30px}
+.num{margin:14px 0 0;padding:0;list-style:none;counter-reset:n}.num li{counter-increment:n;position:relative;padding-left:38px;margin-top:12px}
+.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:rgba(217,119,87,.16);color:var(--claro);font-weight:600;font-size:12px;display:grid;place-items:center}
+.cx{margin-top:16px;border:1px solid var(--linha);border-radius:14px;background:var(--sup)}
+.cx>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 16px;font-weight:600;font-size:15px;line-height:1.4;min-height:52px}
+.cx>summary::-webkit-details-marker{display:none}.cx>summary::after{content:"+";color:var(--claro);font-size:22px;line-height:1;flex:none}
+.cx[open]>summary::after{content:"\2212"}.cx[open]>summary{border-bottom:1px solid var(--linha)}
+.cx>div{padding:2px 14px 18px;min-width:0}.cx .bloco{background:var(--fundo)}
+.certo{margin-top:18px;border-left:3px solid var(--laranja);background:rgba(217,119,87,.07);border-radius:0 12px 12px 0;padding:12px 16px}.certo>b{font-size:13px;color:var(--claro)}.mod .certo p{margin-top:4px;font-size:15px}
+.ped{margin-top:24px}.mod .ped p{margin-top:4px;font-size:14px;color:var(--texto2)}.ped b{color:var(--texto)}.ped+.bloco{margin-top:10px}
+.cod dt{font-family:var(--mono);font-size:13px;color:var(--claro);overflow-wrap:anywhere}
+blockquote{margin:12px 0 0;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;font-size:15px;color:var(--texto2)}
+.demo .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.demo .chips button{padding:13px 2px;font-size:12px}
+.tarefas input{appearance:none;-webkit-appearance:none;border:1.5px solid #5A5A52;border-radius:7px;display:grid;place-items:center;background:transparent}
+.tarefas input:checked{background:var(--laranja);border-color:var(--laranja)}
+.tarefas input:checked::after{content:"";width:6px;height:11px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.passar .ant::before{content:"← "}
+.passar .prox::after{content:" →"}
+@media(min-width:900px){.grade{grid-template-columns:minmax(0,1fr) 390px;column-gap:56px;row-gap:28px;margin-top:56px}#entrada{display:flex;flex-direction:column}}
+.aceite{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;line-height:1.45;color:var(--texto2);cursor:pointer;min-height:44px}
+.aceite input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--laranja)}
+.mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.falha:empty{display:none}
+.botao[disabled]{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+
+<main id="entrada">
+<div class="larg">
+  <div class="marca"><img src="data:image/jpeg;base64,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" alt="Foto de Matheus de Paula"><div>Matheus de Paula<span>@mateussdepaula</span></div></div>
+  <div class="grade">
+    <div class="titulo">
+      <h1>Um agente que procura clientes. <em>Você só aprova.</em></h1>
+      <p class="chamada">O link do Sellbird e o passo a passo da sua primeira campanha com o Claude.</p>
+    </div>
+    <form class="cartao" id="form" novalidate>
+      <h2>Acesse o guia</h2>
+      <div class="campo"><label for="nome">Nome</label><input id="nome" autocomplete="name" aria-describedby="e-nome" required><span class="erro" id="e-nome" role="alert"></span></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email" required><span class="erro" id="e-email" role="alert"></span></div>
+      <div class="campo"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" aria-describedby="e-zap" required><span class="erro" id="e-zap" role="alert"></span></div>
+      <label class="aceite"><input type="checkbox" id="aceite" aria-describedby="e-aceite"><span>Autorizo o contato por e-mail e WhatsApp.</span></label><span class="erro" id="e-aceite" role="alert"></span>
+      <button class="botao" type="submit">Abrir o guia</button>
+      <div class="mel" aria-hidden="true"><label>Empresa<input id="site_empresa" tabindex="-1" autocomplete="off"></label></div>
+      <p class="erro falha" id="falha" role="alert"></p>
+      <p class="uso">Usamos seus dados para liberar o guia e falar com você. Você pode pedir a exclusão quando quiser. <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a></p>
+    </form>
+    <section class="demo" aria-label="Exemplo de pedido ao Claude">
+      <div class="fala"><i class="cl" role="img" aria-label="Claude"></i><p id="digita"></p></div>
+      <ul id="passos"></ul>
+      <div class="chips" id="exemplos" role="group" aria-label="Escolha um exemplo"></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<div id="guia" hidden>
+<aside class="lateral" id="lateral">
+  <div class="marca"><img src="data:image/jpeg;base64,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" alt=""><div>Matheus de Paula<span id="ola">O guia está aberto.</span></div></div>
+  <div class="progresso"><span><span id="onde">Passo 1</span> · <b id="conta">0%</b> concluído</span><button type="button" class="abre-indice" id="abre" aria-expanded="false" aria-controls="indice">Passos</button></div>
+  <div class="barra"><i id="barra"></i></div>
+  <nav aria-label="Passos do guia"><ul class="indice" id="indice"><li><a href="#visao" data-m="visao"><i>1</i><span>Comece</span><em></em></a></li><li><a href="#instalar" data-m="instalar"><i>2</i><span>Instalar</span><em></em></a></li><li><a href="#envio" data-m="envio"><i>3</i><span>Envio</span><em></em></a></li><li><a href="#campanha" data-m="campanha"><i>4</i><span>Campanha</span><em></em></a></li><li><a href="#exemplos" data-m="exemplos"><i>5</i><span>Exemplos</span><em></em></a></li><li><a href="#aprovar" data-m="aprovar"><i>6</i><span>Aprovar</span><em></em></a></li><li><a href="#rodar" data-m="rodar"><i>7</i><span>Rodar</span><em></em></a></li></ul></nav>
+  <button class="recomecar" id="recomecar" type="button">Voltar ao formulário</button>
+</aside>
+<main class="palco">
+<section class="mod" id="m-visao" data-m="visao" hidden><header><p class="tc">Passo 1 de 7</p><h1 tabindex="-1">Antes de começar</h1><p class="lead">O que o agente faz, o que você precisa ter e quanto custa. Leia esta página antes de instalar qualquer coisa.</p></header>
+<p>O <b>Sellbird</b> (antes chamado Harvey) é um programa grátis, com o código publicado para quem quiser ver, instalado na sua própria máquina. Endereço oficial: <a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">github.com/ethanplusai/sellbird</a>.</p><p>Em 28/12/2026 o projeto tinha mais de 13 mil estrelas no GitHub. Ele lê 29 sinais nos sites e, de fábrica, o primeiro e-mail tem menos de 75 palavras.</p><h2>O que ele faz, na ordem</h2><ol class="num"><li>Procura empresas do segmento e das cidades que você escolher.</li><li>Visita as páginas e registra pistas, como a falta de marcação de horário online.</li><li>Procura quem decide e confere o e-mail dessa pessoa.</li><li>Escreve um e-mail curto e pessoal para cada uma.</li><li>Espera a sua aprovação e envia pela sua caixa.</li><li>Lê as respostas, prepara o retorno e para de escrever para quem pedir.</li></ol><p>Ele pensa e escreve pelo Claude Code, usando a sua assinatura. Não existe chave de API nem cobrança por uso de IA.</p><h2>O que você precisa</h2><dl class="obj"><dt>Computador com Windows ou Mac</dt><dd>O agente só trabalha com o computador ligado e conectado.</dd><dt>Assinatura do Claude (Pro ou Max)</dt><dd>É o motor do agente. A conta gratuita não inclui o Claude Code. Quem usa Mac ou Linux pode trocar pelo Codex, da assinatura do ChatGPT; no Windows só funciona com o Claude, e é ele que usamos aqui.</dd><dt>Python, da versão 3.11 em diante</dt><dd>A instalação do passo 2 cuida disso.</dd><dt>Um site seu</dt><dd>O Sellbird aprende o que você vende lendo o seu site.</dd><dt>Um domínio e uma caixa só para prospecção</dt><dd>Protegem o seu e-mail principal.</dd><dt>Uma conta em um verificador de e-mail</dt><dd>Sem ela o agente não envia nada.</dd><dt>Um serviço de aquecimento</dt><dd>Faz a caixa nova ganhar reputação antes do primeiro envio.</dd></dl><h2>Quanto custa</h2><p>Valores conferidos nas páginas oficiais em 28/12/2026.</p><dl class="obj"><dt>Claude Pro</dt><dd>Mensal: R$ 110. Anual: R$ 1.100 pagos de uma vez, o que dá R$ 92 ao mês. <a href="https://claude.com/pricing" target="_blank" rel="noopener">Preços do Claude</a>. O Max custa R$ 550 por mês e não é necessário para começar.</dd><dt>Domínio .com.br</dt><dd>R$ 40 por ano no <a href="https://registro.br/" target="_blank" rel="noopener">Registro.br</a>.</dd><dt>Caixa de e-mail</dt><dd>Google Workspace Starter, R$ 40,90 por usuário ao mês. <a href="https://workspace.google.com/intl/pt-BR/pricing" target="_blank" rel="noopener">Preços no Brasil</a>.</dd><dt>Aquecimento</dt><dd>TrulyInbox tem plano gratuito. <a href="https://trulyinbox.com/pricing/" target="_blank" rel="noopener">Planos</a>.</dd><dt>Verificador</dt><dd>Reoon tem cota gratuita. <a href="https://www.reoon.com/email-verifier/" target="_blank" rel="noopener">Reoon</a>.</dd><dt>Sellbird e busca padrão</dt><dd>Gratuitos.</dd></dl><p>Para começar: R$ 110 do Claude, R$ 40,90 da caixa e R$ 40 do domínio no primeiro ano.</p><details class="cx"><summary>Todos os serviços, um por um</summary><div><h3 class="sub">Caixa de envio: Google Workspace</h3><p>O e-mail de onde as mensagens saem. Microsoft 365 e qualquer caixa com SMTP e IMAP também servem. O passo a passo está no passo 3.</p><h3 class="sub">Aquecimento: TrulyInbox</h3><p>Troca mensagens automáticas com outras caixas para a sua não cair no spam. Gratuito: 10 e-mails de aquecimento por dia em 1 caixa. O Starter sai por US$ 29 mensais; pagando o ano, cai para US$ 22. A integração por API, que deixa o Sellbird ler o resultado, aparece no plano Growth: US$ 99 por mês, ou US$ 84 no anual. O plano gratuito funciona sem a integração.</p><h3 class="sub">Verificador: Reoon</h3><p>Confirma que o endereço existe. Gratuito: 20 verificações por dia, cerca de 600 por mês, e mais 100 no cadastro. Pago: US$ 11,90 por 10 mil.</p><h3 class="sub">Segundo verificador: ZeroBounce</h3><p>Ajuda nos domínios hospedados no Google ou na Microsoft, que costumam responder “existe” para tudo. São 100 conferências mensais sem custo, desde que o cadastro use um e-mail corporativo. Avulso a partir de US$ 39 por 2 mil. <a href="https://www.zerobounce.net/email-validation-pricing" target="_blank" rel="noopener">Preços</a>.</p><h3 class="sub">Quem decide: Hunter</h3><p>Descobre o nome do responsável e como os endereços da firma são montados, quando as páginas não contam. Gratuito: 50 créditos por mês (uma busca vale 1, uma verificação vale meio). Starter: US$ 49 por mês, ou US$ 34 no anual. <a href="https://hunter.io/pricing" target="_blank" rel="noopener">Planos</a>.</p><h3 class="sub">Busca de empresas</h3><dl class="obj"><dt>OpenStreetMap</dt><dd>Padrão. Grátis e sem conta. Cobre poucos segmentos.</dd><dt>TinyFish</dt><dd>Grátis, 30 buscas por minuto e 500 por hora, sem cartão. <a href="https://www.tinyfish.ai/pricing" target="_blank" rel="noopener">Preços</a>.</dd><dt>Serper</dt><dd>A cota inicial é de 2.500 consultas, e o cadastro não pede cartão. Acabou, o pacote de 50 mil custa US$ 50. <a href="https://serper.dev/" target="_blank" rel="noopener">Serper</a>.</dd><dt>DataForSEO</dt><dd>Lista de empresas locais por cerca de US$ 0,31 a 0,37 por mil, com US$ 1 de crédito para testar e recarga mínima de US$ 50. Serve ainda para medir o ranking da empresa na busca e no Maps. <a href="https://dataforseo.com/pricing" target="_blank" rel="noopener">Preços</a>.</dd><dt>Scavio</dt><dd>Lista do Google Maps e busca. 50 créditos grátis sem cartão; depois US$ 30 por mês com 7 mil créditos. <a href="https://scavio.dev/" target="_blank" rel="noopener">Scavio</a>.</dd></dl><h3 class="sub">Checagem por país: PreCleared</h3><p>Consulta se o e-mail frio é permitido pelas regras do país. O Brasil não está entre os países de origem aceitos, então deixe desligado. Referência: 3 consultas por dia sem chave; com chave grátis, 100 por dia nos primeiros 14 dias e 100 por mês depois; £ 15 por mês para 100 por dia. <a href="https://precleared.dev/" target="_blank" rel="noopener">PreCleared</a>.</p></div></details><h2>Quanto tempo leva</h2><p>Instalação e configuração cabem em uma tarde. O aquecimento leva 14 dias, e só então o primeiro e-mail frio sai. Use esse intervalo para montar a lista e revisar os textos.</p>
+<div class="tarefas"><label><input type="checkbox" id="k-visao"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><span></span><a class="prox" href="#instalar">Instalar</a></nav></section>
+<section class="mod" id="m-instalar" data-m="instalar" hidden><header><p class="tc">Passo 2 de 7</p><h1 tabindex="-1">Instale o agente</h1><p class="lead">Você vai instalar tudo pelo aplicativo do Claude. Ele executa os comandos e você só confirma.</p></header>
+<div class="trilha"><div><i>1</i><b>Assine o Claude Pro</b><span>Em claude.com/pricing, botão do plano Pro.</span></div><a href="https://claude.com/download" target="_blank" rel="noopener"><i>2</i><b>Baixe o aplicativo</b><span>Em claude.com/download.</span></a><div><i>3</i><b>Abra a aba Code</b><span>No topo do aplicativo.</span></div></div><h2>Abra o projeto</h2><ol class="num"><li>Crie no computador uma pasta vazia chamada <code>prospeccao</code>, em Documentos.</li><li>Abra o aplicativo do Claude, entre na sua conta e clique em <b>Code</b>.</li><li>Clique no seletor de pasta, escolha <code>prospeccao</code> e inicie a conversa.</li><li>Quando o Claude pedir permissão para rodar um comando, leia o que ele explica e aprove.</li></ol><h2>Crie as pastas e a regra</h2><div class="ped"><p><b>Quando usar.</b> Uma única vez, na primeira conversa.</p><p><b>O que preencher.</b> Nada. O Claude pergunta o que falta.</p><p><b>O que você recebe.</b> A pasta campanhas/, o arquivo negocio.md com os seus dados e a regra gravada no CLAUDE.md.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Estrutura de pastas</span></span><button type="button" class="copiar" aria-label="Copiar Estrutura de pastas">Copiar</button></figcaption><pre class="curto" tabindex="0">Nesta pasta, crie a estrutura da minha prospecção e salve a regra para valer em todas as conversas.
+
+1. A pasta campanhas/.
+2. O arquivo negocio.md. Pergunte uma coisa por vez e anote: meu site, o que vendo, preço, para quem, cidades, quem assina e o que entrego de graça em uma semana.
+3. O arquivo CLAUDE.md com o texto abaixo.
+
+REGRAS FIXAS
+- Toda campanha nova começa pela pasta: antes de qualquer outra coisa, crie campanhas/AAAA-MM-DD-segmento-cidade/ com 1-briefing, 2-listas, 3-emails e 4-relatorios. Faça isso sempre, sem eu pedir.
+- A pasta sellbird/ é o programa. Os meus arquivos de campanha ficam em campanhas/.
+- Leia negocio.md antes de escrever qualquer texto em meu nome.
+- Nunca invente número, resultado ou depoimento.
+- Nunca aprove, envie ou gaste dinheiro sem o meu sim. Senhas e chaves eu mesmo digito no arquivo .env.</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><div class="certo"><b>Quando dá certo</b><p>Ao lado aparecem a pasta <code>campanhas</code>, o <code>negocio.md</code> e o <code>CLAUDE.md</code>.</p></div><h2>Instale tudo</h2><div class="ferramentas"><p>Toque em cada nome para saber o que é.</p><div class="chips"><button type="button" aria-pressed="true" data-txt="O motor. O Sellbird pensa e escreve por ele, usando a sua assinatura.">Claude Code</button><button type="button" aria-pressed="false" data-txt="Baixa o Sellbird e, depois, as atualizações.">Git</button><button type="button" aria-pressed="false" data-txt="A linguagem em que o Sellbird foi feito. Versões anteriores à 3.11 não rodam.">Python 3.12</button><button type="button" aria-pressed="false" data-txt="Acha empresas, pontua, escreve, envia e acompanha as respostas.">Sellbird</button><button type="button" aria-pressed="false" data-txt="Um navegador que o Claude usa para conferir o site de cada empresa.">Playwright</button><button type="button" aria-pressed="false" data-txt="Liga o Sellbird ao aplicativo do Claude: você pergunta o que precisa da sua atenção e ele responde.">Conexão</button></div><output>O motor. O Sellbird pensa e escreve por ele, usando a sua assinatura.</output></div><div class="ped"><p><b>Quando usar.</b> Logo depois das pastas.</p><p><b>O que preencher.</b> Nada. No meio do caminho o navegador abre para você entrar na conta do Claude.</p><p><b>O que você recebe.</b> Tudo instalado e uma tabela com o resultado dos testes.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Instalação completa</span></span><button type="button" class="copiar" aria-label="Copiar Instalação completa">Copiar</button></figcaption><pre class="" tabindex="0">Instale o Sellbird nesta pasta, com tudo, sem nada opcional. Veja o que já existe, mostre cada comando antes de rodar e fale em português simples.
+
+1. Git e Python 3.12. No Windows use o winget; no Mac, o Homebrew.
+2. O Claude Code de linha de comando, pelo instalador oficial (no Windows, irm https://claude.ai/install.ps1 | iex; no Mac, curl -fsSL https://claude.ai/install.sh | bash). O Sellbird precisa dele, além do aplicativo.
+3. Rode claude auth login para eu entrar na minha conta pelo navegador. Confira com claude auth status.
+4. git clone https://github.com/ethanplusai/sellbird.git
+5. Dentro de sellbird/, crie o ambiente .venv, rode pip install -e . e depois python -m playwright install chromium.
+6. Leia o CLAUDE.md do repositório e siga o que ele diz sobre instalação.
+7. Rode sellbird connect, me mostre o que ele vai acrescentar e confirme só depois do meu sim.
+8. Teste com claude -p "diga oi" e sellbird status --check, mostre o resultado e resolva o que falhar.</pre></figure><details class="cx"><summary>Os comandos, um por um</summary><div><p>Você não precisa digitar nada disso. Serve para acompanhar o que o Claude está fazendo. No Windows o programa fica em <code>.venv\Scripts\sellbird</code>; no Mac, em <code>.venv/bin/sellbird</code>.</p><figure class="bloco"><figcaption><span><span><small>Comandos que o Claude roda</small>Windows</span></span><button type="button" class="copiar" aria-label="Copiar Windows">Copiar</button></figcaption><pre class="curto" tabindex="0">winget install --id Git.Git -e
+winget install --id Python.Python.3.12 -e
+irm https://claude.ai/install.ps1 | iex
+claude auth login
+git clone https://github.com/ethanplusai/sellbird.git
+cd sellbird
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -e .
+.venv\Scripts\python -m playwright install chromium
+.venv\Scripts\sellbird connect
+.venv\Scripts\sellbird status --check</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><figure class="bloco"><figcaption><span><span><small>Comandos que o Claude roda</small>Mac</span></span><button type="button" class="copiar" aria-label="Copiar Mac">Copiar</button></figcaption><pre class="curto" tabindex="0">brew install git python@3.12
+curl -fsSL https://claude.ai/install.sh | bash
+claude auth login
+git clone https://github.com/ethanplusai/sellbird.git
+cd sellbird
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python -m playwright install chromium
+sellbird connect
+sellbird status --check</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><p>Ao final, feche o aplicativo do Claude por completo, abra de novo e escolha a mesma pasta. É assim que a conexão passa a valer.</p><div class="certo"><b>Quando dá certo</b><p><code>claude auth status</code> mostra a sua conta.</p><p><code>sellbird status --check</code> termina sem erro.</p><p>Ao escrever “Abra o Sellbird”, o painel aparece.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>“claude” ou “python” não é reconhecido</dt><dd>O programa acabou de ser instalado. Feche e abra o aplicativo e peça para continuar de onde parou.</dd><dt>No Mac, erro estranho logo após instalar</dt><dd>O ambiente foi criado com o Python antigo do sistema. Peça: “apague o .venv e recrie com o python3.12”.</dd><dt>“externally-managed-environment”</dt><dd>A instalação foi feita fora do ambiente. Peça para usar o .venv.</dd><dt>O teste do Claude falha</dt><dd>Rode claude auth login de novo e confira se a assinatura está ativa. Se citar uma opção que falta, peça claude update.</dd><dt>A conexão não aparece</dt><dd>Feche o aplicativo por completo, inclusive pelo ícone perto do relógio, e abra de novo.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-instalar"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#visao">Comece</a><a class="prox" href="#envio">Envio</a></nav></section>
+<section class="mod" id="m-envio" data-m="envio" hidden><header><p class="tc">Passo 3 de 7</p><h1 tabindex="-1">Prepare o <span style="white-space:nowrap">e-mail</span> de envio</h1><p class="lead">Esta é a parte que decide se a mensagem chega na caixa de entrada ou no spam. Faça na ordem e não pule o aquecimento.</p></header>
+<h2>1. Compre o domínio</h2><p>É um endereço parecido com o seu, usado só para prospecção. Se algo der errado, o seu domínio principal não é afetado.</p><ol class="num"><li>Entre em <a href="https://registro.br/" target="_blank" rel="noopener">registro.br</a> e crie a conta.</li><li>Pesquise um nome próximo do seu, como <code>suamarcadigital.com.br</code>.</li><li>Pague o primeiro ano e guarde o acesso ao painel de DNS.</li></ol><h2>2. Crie a caixa</h2><ol class="num"><li>Entre em <a href="https://workspace.google.com/intl/pt-BR/pricing" target="_blank" rel="noopener">workspace.google.com</a>, escolha o Starter e informe o domínio que você comprou.</li><li>Crie o usuário com o seu nome, como <code>seunome@</code>, e não um genérico como <code>contato@</code>.</li><li>Siga a verificação do domínio: o Google mostra um texto para colar no DNS.</li><li>Entre na caixa e envie um e-mail de teste para você.</li></ol><h2>3. Configure SPF, DKIM e DMARC</h2><p>São três registros no DNS que provam que o e-mail saiu mesmo de você. Sem os três, o Gmail manda para o spam.</p><details class="cx"><summary>O que colar em cada registro (Google Workspace)</summary><div><dl class="obj"><dt>SPF</dt><dd>Tipo TXT, nome em branco (ou @), valor: <code>v=spf1 include:_spf.google.com ~all</code></dd><dt>DKIM</dt><dd>No admin.google.com: Apps, Google Workspace, Gmail, Autenticar e-mail. Gere a chave, copie o nome e o valor para um registro TXT e clique em Iniciar autenticação.</dd><dt>DMARC</dt><dd>Tipo TXT, nome <code>_dmarc</code>, valor: <code>v=DMARC1; p=none; rua=mailto:seunome@seudominio.com.br</code></dd></dl><p>A mudança no DNS pode demorar algumas horas.</p></div></details><h2>4. Gere a senha de app</h2><p>É uma senha separada para o programa. A sua senha principal não entra em arquivo nenhum.</p><ol class="num"><li>Na caixa nova, ative a verificação em duas etapas.</li><li>Abra <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</li><li>Crie uma senha com o nome Sellbird e copie os 16 caracteres.</li></ol><h2>5. Crie a chave do verificador</h2><ol class="num"><li>Cadastre-se em <a href="https://www.reoon.com/email-verifier/" target="_blank" rel="noopener">reoon.com</a>.</li><li>No painel, procure a área de API e copie a chave.</li><li>Opcional para aumentar a cobertura: repita em <a href="https://www.zerobounce.net/members/signup" target="_blank" rel="noopener">zerobounce.net</a> e <a href="https://hunter.io/users/sign_up" target="_blank" rel="noopener">hunter.io</a>.</li></ol><h2>6. Cole no Sellbird</h2><div class="ped"><p><b>Quando usar.</b> Com o domínio, a caixa e as chaves já criados.</p><p><b>O que preencher.</b> Seu domínio e o endereço da caixa. As senhas você digita no arquivo, nunca no chat.</p><p><b>O que você recebe.</b> A caixa conectada e um diagnóstico do que ainda falta.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Configurar o envio</span></span><button type="button" class="copiar" aria-label="Copiar Configurar o envio">Copiar</button></figcaption><pre class="" tabindex="0">Vamos preparar o envio de e-mails do Sellbird. Um passo por vez, esperando a minha confirmação em cada um.
+
+Meu domínio de prospecção é [dominio.com.br] e a caixa é [nome@dominio.com.br].
+
+1. Confira se SPF, DKIM e DMARC estão publicados. Se faltar algum, mostre exatamente o que colar em cada campo.
+2. Use o provedor smtp: coloque channels.email.provider: smtp no sellbird.local.yaml (ou no sellbird.yaml, se ainda não existir o local). Crie o .env a partir do .env.example, abra o arquivo para eu digitar a senha de app e a chave do Reoon e espere. Não peça que eu cole nada no chat.
+3. Mantenha require_approval ligado.
+4. Me guie para ligar o aquecimento no TrulyInbox, rode sellbird trulyinbox other para registrar que uso o plano sem integração e preencha channels.email.warmup.start_date com a data de hoje.
+5. Rode sellbird warmup e me explique cada item que ainda não estiver pronto.</pre></figure><details class="cx"><summary>O que vai no arquivo .env</summary><div><figure class="bloco"><figcaption><span><span><small>Arquivo de configuração</small>.env</span></span><button type="button" class="copiar" aria-label="Copiar .env">Copiar</button></figcaption><pre class="curto" tabindex="0">SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=seunome@seudominio.com.br
+SMTP_PASSWORD=            # senha de app, digitada por você
+IMAP_HOST=imap.gmail.com
+IMAP_PORT=993
+
+REOON_API_KEY=            # sem verificador, nada é enviado
+ZEROBOUNCE_API_KEY=       # opcional
+HUNTER_API_KEY=           # opcional
+
+SERPER_API_KEY=           # opcional, busca de empresas
+DATAFORSEO_LOGIN=         # opcional
+DATAFORSEO_PASSWORD=      # senha da API, diferente da senha da conta</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure></div></details><h2>7. Ligue o aquecimento</h2><ol class="num"><li>Cadastre-se em <a href="https://trulyinbox.com/" target="_blank" rel="noopener">trulyinbox.com</a>.</li><li>Clique em adicionar caixa, escolha Google e autorize a caixa nova.</li><li>Ative o aquecimento e deixe ligado, inclusive depois que começar a enviar.</li></ol><div class="certo"><b>Quando dá certo</b><p><code>sellbird warmup</code> lista SPF, DKIM e DMARC como corretos.</p><p>No fim dos 14 dias, ele responde <b>READY</b>. Antes disso, responde NOT READY, e é o esperado.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Senha recusada</dt><dd>Confira se você usou a senha de app, sem espaços, e não a senha da conta.</dd><dt>A opção de senha de app não aparece</dt><dd>A verificação em duas etapas ainda não está ativa, ou o administrador bloqueou a opção no Workspace.</dd><dt>SPF, DKIM ou DMARC não encontrados</dt><dd>O DNS ainda está atualizando. Espere algumas horas e rode sellbird warmup de novo.</dd><dt>Usa Microsoft 365</dt><dd>Não use SMTP: o caminho é o comando sellbird microsoft auth, explicado em <a href="https://github.com/ethanplusai/sellbird/blob/main/docs/microsoft365.md" target="_blank" rel="noopener">docs/microsoft365.md</a>.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-envio"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#instalar">Instalar</a><a class="prox" href="#campanha">Campanha</a></nav></section>
+<section class="mod" id="m-campanha" data-m="campanha" hidden><header><p class="tc">Passo 4 de 7</p><h1 tabindex="-1">Monte a primeira campanha</h1><p class="lead">Uma campanha é a soma de quatro escolhas: o que você oferece, para quem, onde e por qual motivo. Faça uma campanha por vez.</p></header>
+<h2>1. Ensine o que você vende</h2><p>O treino é o momento em que o agente estuda as suas páginas e monta uma ficha do seu negócio: oferta, vantagens, valores, o problema do cliente e quem disputa com você. A ficha não sai da sua máquina.</p><div class="ped"><p><b>Quando usar.</b> Depois da instalação, mesmo antes do fim do aquecimento.</p><p><b>O que preencher.</b> O endereço do seu site.</p><p><b>O que você recebe.</b> Um resumo em português do que o agente entendeu, para você corrigir.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Treino</span></span><button type="button" class="copiar" aria-label="Copiar Treino">Copiar</button></figcaption><pre class="" tabindex="0">Leia o negocio.md e rode sellbird train [endereço do meu site]. Depois resuma skills/product_knowledge.md para mim, em português e em tópicos: como você descreveria o meu serviço, quanto cobro, que incômodo ele tira do cliente e com quem disputo. Pergunte o que está errado ou faltando, um item por vez, e corrija o arquivo com as minhas respostas. Não deduza preço nem resultado que não esteja no site.</pre></figure><div class="certo"><b>Quando dá certo</b><p>Existem os arquivos <code>sellbird.local.yaml</code> e <code>skills/product_knowledge.md</code> com os seus dados.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O resumo veio errado ou vazio</dt><dd>O site tem pouco texto ou carrega tudo por script. Responda às perguntas do Claude e peça para gravar no arquivo.</dd></dl></div></details><h2>2. Escolha a oferta que abre a conversa</h2><p>A oferta é o que a pessoa ganha por responder. Tem que valer alguma coisa sozinha, mesmo que ela nunca contrate, e caber na sua semana. Se parece anúncio, ainda não é uma oferta.</p><div class="ped"><p><b>Quando usar.</b> Antes de gerar qualquer rascunho.</p><p><b>O que preencher.</b> O que você consegue entregar rápido.</p><p><b>O que você recebe.</b> Três ofertas com um e-mail de exemplo em cada.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Oferta</span></span><button type="button" class="copiar" aria-label="Copiar Oferta">Copiar</button></figcaption><pre class="" tabindex="0">Quero criar o presente que vai no primeiro e-mail. Antes de sugerir, me entreviste: o que eu já sei fazer rápido, quanto tempo tenho por semana e qual trabalho meu mais impressiona. Sei entregar: [liste].
+Depois proponha 3 opções. Para cada uma diga: que problema visto no site ela resolve, qual sinal do Sellbird mostra esse problema, quantos minutos me custa entregar e como fica o e-mail em português. Descarte o que for só propaganda ou exigir uma reunião para ter valor. Quando eu escolher, registre a proposta no Sellbird.</pre></figure><p>Para ativar a oferta escolhida, abra o painel (basta pedir “Abra o Sellbird”). Na área <b>Your company</b> existe o quadro <b>Your offer</b>, com o botão <b>Use this offer</b>. O agente não aperta esse botão por você.</p><h2>3. Diga para quem e onde procurar</h2><p>No arquivo de configuração existe uma parte chamada <code>icp</code>. É a descrição de quem você quer atender: ramo, porte, cargo de quem assina a compra e região. Escreva cada município em sua própria linha, assim: <code>"Sorocaba, São Paulo, Brazil"</code>. Sigla de estado atrapalha a busca paga da DataForSEO. As coordenadas o programa descobre sozinho.</p><p>O programa reconhece melhor cargos escritos em inglês e francês. Por isso a lista leva Owner e Founder junto de Dono e Dona, Sócio e Sócia.</p><div class="ped"><p><b>Quando usar.</b> Depois da oferta.</p><p><b>O que preencher.</b> Segmentos, faixa de funcionários e cidades.</p><p><b>O que você recebe.</b> O bloco icp gravado e a indicação da fonte de busca para cada segmento.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Cliente ideal</span></span><button type="button" class="copiar" aria-label="Copiar Cliente ideal">Copiar</button></figcaption><pre class="" tabindex="0">Preencha comigo a parte icp do sellbird.local.yaml.
+Meu serviço: [descreva em uma linha].
+Ramos que quero atender: [lista]. Porte: de [mínimo] a [máximo] pessoas.
+Municípios e estados: [lista]. Grave cada um como "Município, Estado, Brazil", sem sigla.
+Cargos de quem contrata: Owner, CEO, Founder, Presidente, Dono, Dona, Sócio, Sócia, Proprietário, Proprietária, Diretor, Diretora.
+Antes de salvar, consulte o TAG_MAP no código da busca (sellbird/collectors/discover.py) e separe os meus ramos em dois grupos: os que a fonte sem custo encontra e os que vão precisar de outra.</pre></figure><h2>4. Busque as empresas</h2><p>A fonte gratuita, OpenStreetMap, reconhece poucos segmentos em português: <b>dentista, clínica, restaurante, contador, supermercado e farmacia</b> (sem acento). Fora dessa lista a resposta vem vazia; aí entram o TinyFish ou um serviço pago. Toda busca paga mostra o custo antes.</p><div class="ped"><p><b>Quando usar.</b> Com o cliente ideal gravado.</p><p><b>O que preencher.</b> Quantas empresas você quer no primeiro grupo.</p><p><b>O que você recebe.</b> Uma tabela de fontes com custo e a lista encontrada.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Busca</span></span><button type="button" class="copiar" aria-label="Copiar Busca">Copiar</button></figcaption><pre class="" tabindex="0">Preciso da lista de empresas e não quero pagar por nada que eu não precise. Primeiro rode a estimativa (sellbird discover --providers e --estimate) e me explique, em linguagem simples, o que cada fonte consegue e não consegue nos meus segmentos e cidades. Meta do primeiro grupo: [número] empresas. Tente tudo o que for gratuito. Se não bater a meta, diga quanto falta, quanto custaria completar e espere eu decidir; use sempre --max-spend. Salve o resultado em 2-listas, com a fonte de cada empresa.</pre></figure><details class="cx"><summary>Comandos de busca</summary><div><figure class="bloco"><figcaption><span><span><small>Comandos que o Claude roda</small>Busca</span></span><button type="button" class="copiar" aria-label="Copiar Busca">Copiar</button></figcaption><pre class="" tabindex="0">sellbird discover --providers
+sellbird discover --estimate
+sellbird discover
+sellbird discover --provider dataforseo_listings --max-spend 2.00</pre></figure></div></details><div class="certo"><b>Quando dá certo</b><p>O painel ganha registros em <b>People</b>; na aba <b>Companies</b>, cada linha traz uma pontuação de 0 a 100.</p></div><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Nenhum resultado</dt><dd>O segmento não existe na fonte gratuita ou está escrito de outro jeito. Use um dos termos acima ou outra fonte.</dd><dt>A busca gratuita demora ou falha</dt><dd>O serviço é mantido por voluntários e às vezes limita o acesso. Espere alguns minutos.</dd></dl></div></details><h2>5. Escolha as pistas e separe o público</h2><p>Sinal é um fato sobre a empresa, como “sem site” ou “já anuncia”. O agente não usa nenhum sem a sua confirmação. O grupo da campanha é quem tem o sinal obrigatório e não tem o que desqualifica.</p><div class="ped"><p><b>Quando usar.</b> Depois que a lista foi criada.</p><p><b>O que preencher.</b> A sua oferta.</p><p><b>O que você recebe.</b> Uma seleção enxuta, explicando por que cada nome entrou.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Sinais e grupo</span></span><button type="button" class="copiar" aria-label="Copiar Sinais e grupo">Copiar</button></figcaption><pre class="" tabindex="0">Rode sellbird signals --confirm free e depois sellbird profile. Com base na minha oferta [oferta], me proponha 1 sinal obrigatório, no máximo 1 complementar e o que desqualifica, explicando cada escolha em uma frase. Depois do meu sim, vá comigo até a área Signals do painel para montar o filtro. Rode sellbird companies e salve em 2-listas uma tabela com até 20 empresas: nome, nota, o que foi visto no site, melhor ângulo de abordagem e o que não foi possível confirmar.</pre></figure><details class="cx"><summary>Comandos dos sinais</summary><div><figure class="bloco"><figcaption><span><span><small>Comandos que o Claude roda</small>Sinais</span></span><button type="button" class="copiar" aria-label="Copiar Sinais">Copiar</button></figcaption><pre class="" tabindex="0">sellbird signals
+sellbird signals --confirm free
+sellbird signals --confirm SERP_RANK,MAPS_RANK
+sellbird profile
+sellbird companies</pre></figure></div></details><h3 class="sub">Os 29 sinais</h3><p>Toque em um grupo para ver o código, o significado e quando usar.</p><details class="cx"><summary>Onde a empresa aparece (4)</summary><div><dl class="obj cod"><dt>SERP_RANK</dt><dd>Em que lugar a empresa sai na pesquisa mais importante para ela. Use entre 11 e 30: já tenta aparecer e ainda perde. Consome crédito.</dd><dt>MAPS_RANK</dt><dd>Posição no Google Maps. Use para quem vende presença local. Consome crédito.</dd><dt>IN_LOCAL_PACK</dt><dd>Está entre os três do mapa. Use para tirar da lista quem já vai bem. Vem com a busca paga.</dd><dt>FOUND_IN_SERP</dt><dd>A empresa surgiu em uma busca. Só registra como ela foi encontrada. Vem com a busca.</dd></dl></div></details><details class="cx"><summary>Presença e reputação (4)</summary><div><dl class="obj cod"><dt>NO_WEBSITE</dt><dd>Aparece no mapa, com número para ligar, sem nenhuma página própria. É o alvo natural de quem cria sites.</dd><dt>UNCLAIMED_LISTING</dt><dd>Ninguém assumiu o perfil no Google. Use se você cuida de presença local.</dd><dt>REVIEW_RATING</dt><dd>Nota média. Baixa pede reputação; alta com poucas avaliações pede divulgação.</dd><dt>REVIEW_COUNT</dt><dd>Quantidade de avaliações. Indica porte e atenção ao online.</dd></dl></div></details><details class="cx"><summary>Investimento (3)</summary><div><dl class="obj cod"><dt>INCUMBENT_AGENCY</dt><dd>O rodapé credita uma agência. Use para excluir, ou para abordar quem quer trocar.</dd><dt>RUNNING_GOOGLE_ADS</dt><dd>Há código de anúncio do Google no site. A empresa já paga por cliente.</dd><dt>RUNNING_META_ADS</dt><dd>Há o pixel da Meta. Bom para quem vende vídeo, arte ou tráfego.</dd></dl></div></details><details class="cx"><summary>Falhas e estrutura do site (6)</summary><div><dl class="obj cod"><dt>NO_ONLINE_BOOKING</dt><dd>Não foi achado agendamento. Use para agenda e atendimento. Confira no site.</dd><dt>NO_SCHEMA_MARKUP</dt><dd>Sem dados estruturados para o Google. Argumento técnico e verificável.</dd><dt>BLOG_STALE</dt><dd>Conteúdo parado há muito tempo. Use se você produz conteúdo.</dd><dt>SITE_PAGE_COUNT</dt><dd>Número de páginas. Poucas indicam pouco investimento.</dd><dt>TECH_STACK</dt><dd>Plataforma e ferramentas do site, como WordPress ou um chat.</dd><dt>BLOCKS_AI_CRAWLERS</dt><dd>O arquivo robots.txt barra os leitores das ferramentas de IA, então a empresa some das respostas delas.</dd></dl></div></details><details class="cx"><summary>Momento da empresa (5)</summary><div><dl class="obj cod"><dt>HIRING_ROLE</dt><dd>Vaga aberta que indica compra. Informe os cargos em hiring_signals.</dd><dt>OPEN_ROLES</dt><dd>Quantas vagas estão abertas. Mede crescimento.</dd><dt>YC_BACKED</dt><dd>A startup diz que passou pela Y Combinator.</dd><dt>ACCELERATOR</dt><dd>Passou por outra aceleradora, segundo o próprio site.</dd><dt>FUNDING_ROUND</dt><dd>Anunciou investimento. Notícia com mais de 18 meses não é usada como novidade.</dd></dl></div></details><details class="cx"><summary>Pessoa e contato (7)</summary><div><dl class="obj cod"><dt>CONTACT_FOUND</dt><dd>Há uma pessoa com nome na página da equipe.</dd><dt>DECISION_MAKER_TITLE</dt><dd>O cargo é de quem decide.</dd><dt>LIKELY_OWNER</dt><dd>O próprio site indica que é dono ou fundador.</dd><dt>REGISTRY_VERIFIED</dt><dd>Confirmado em um registro público profissional.</dd><dt>EMAIL_PATTERN</dt><dd>Como os endereços daquele domínio são montados, por exemplo nome@.</dd><dt>EMAIL_STATUS</dt><dd>Se o endereço é verificado, arriscado, palpite ou inválido. Consome crédito.</dd><dt>CONTACT_FORM_URL</dt><dd>Endereço do formulário de contato.</dd></dl></div></details><p>Documentação: <a href="https://github.com/ethanplusai/sellbird/blob/main/docs/signals-and-pipeline.md" target="_blank" rel="noopener">sinais, grupos e fontes</a>.</p>
+<div class="tarefas"><label><input type="checkbox" id="k-campanha"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#envio">Envio</a><a class="prox" href="#exemplos">Exemplos</a></nav></section>
+<section class="mod" id="m-exemplos" data-m="exemplos" hidden><header><p class="tc">Passo 5 de 7</p><h1 tabindex="-1">Três campanhas prontas</h1><p class="lead">Três negócios diferentes com a configuração inteira. Escolha o mais parecido com o seu, copie e ajuste.</p></header>
+<ol class="num"><li>Abra a caixa do exemplo e toque em Copiar no arquivo.</li><li>Cole o pedido abaixo no Claude e, na sequência, o arquivo copiado.</li><li>Preencha os campos marcados com [ ] e ajuste o dia em que o aquecimento começou.</li></ol><div class="ped"><p><b>Quando usar.</b> Quando quiser partir de um modelo pronto.</p><p><b>O que preencher.</b> Cole o arquivo do exemplo depois deste texto.</p><p><b>O que você recebe.</b> A configuração ajustada ao seu negócio, sem apagar o que o treino criou.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Aplicar um exemplo</span></span><button type="button" class="copiar" aria-label="Copiar Aplicar um exemplo">Copiar</button></figcaption><pre class="" tabindex="0">Crie a pasta desta campanha em campanhas/. Use o arquivo de configuração abaixo como modelo para o meu sellbird.local.yaml: mescle com o que o treino já gravou, sem apagar nada. Pergunte um item por vez o que precisa ser trocado para o meu negócio, confira se os segmentos existem na fonte escolhida e não envie nada.
+
+[cole o arquivo aqui]</pre></figure><details class="cx"><summary>Vídeos para restaurantes, em Joinville e Blumenau</summary><div><dl class="obj"><dt>Quem vende</dt><dd>Videomaker ou editor.</dd><dt>Oferta</dt><dd>Três roteiros de Reels escritos a partir do cardápio.</dd><dt>Sinal obrigatório</dt><dd>RUNNING_META_ADS: já paga para aparecer.</dd><dt>Desqualifica</dt><dd>INCUMBENT_AGENCY.</dd><dt>Busca</dt><dd>Gratuita (OpenStreetMap).</dd></dl><figure class="bloco"><figcaption><span><span><small>Arquivo de configuração</small>sellbird.local.yaml</span></span><button type="button" class="copiar" aria-label="Copiar sellbird.local.yaml">Copiar</button></figcaption><pre class="curto" tabindex="0">product:
+  offer:
+    entry: "Três roteiros de Reels feitos a partir do seu cardápio"
+    goal: "get_reply"
+    booking_method: "suggest_times"
+    booking_url: ""          # o seu link de agenda, se tiver
+    meeting_duration: "20 minutes"
+
+icp:
+  industries: ["restaurante"]
+  company_size: "5-40 funcionários"
+  titles: ["Owner", "CEO", "Founder", "Dono", "Dona", "Sócio", "Sócia", "Proprietário", "Proprietária", "Diretor", "Diretora"]
+  geography:
+    - "Joinville, Santa Catarina, Brazil"
+    - "Blumenau, Santa Catarina, Brazil"
+  hiring_signals: []
+
+writer:
+  email_rules: "skills/email_rules.md"
+  sequence_length: 3
+
+channels:
+  email:
+    provider: "smtp"
+    require_approval: true
+    max_daily_sends: 30
+    warmup:
+      start_date: "2027-01-05"   # o dia em que você ligar o aquecimento
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+    send_window:
+      start: "09:00"
+      end: "16:30"
+      weekdays_only: true
+      recipient_timezone: true
+
+usage:
+  max_daily_claude_percent: 60
+  quiet_hours:
+    start: "20:00"
+    end: "08:00"
+    timezone: "America/Sao_Paulo"
+
+compliance:
+  postal_address: "[sua empresa, CNPJ, endereço]"
+  opt_out_line: "Se preferir não receber, responda sair e eu paro por aqui."
+  do_not_contact:
+    - "dominio-do-seu-cliente.com.br"
+  precleared:
+    enabled: false
+
+# grupo: tem RUNNING_META_ADS; tira INCUMBENT_AGENCY</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><h3 class="sub">Como o e-mail deve soar</h3><blockquote>Oi, Carla. Vi que o Forno da Praça está anunciando e que o site mostra o cardápio só em texto. Prato filmado costuma explicar melhor que uma lista. Posso te mandar três roteiros curtos feitos com o seu cardápio?</blockquote><p>A empresa é fictícia. O agente escreve a partir do que encontrar no site de verdade.</p></div></details><details class="cx"><summary>Sites para escritórios de contabilidade, em Goiânia</summary><div><dl class="obj"><dt>Quem vende</dt><dd>Web designer.</dd><dt>Oferta</dt><dd>A primeira tela do site redesenhada, em imagem, em três dias.</dd><dt>Sinal obrigatório</dt><dd>NO_SCHEMA_MARKUP, com SITE_PAGE_COUNT até 6.</dd><dt>Desqualifica</dt><dd>INCUMBENT_AGENCY.</dd><dt>Busca</dt><dd>Gratuita. O segmento precisa ser escrito como “contador”.</dd></dl><figure class="bloco"><figcaption><span><span><small>Arquivo de configuração</small>sellbird.local.yaml</span></span><button type="button" class="copiar" aria-label="Copiar sellbird.local.yaml">Copiar</button></figcaption><pre class="curto" tabindex="0">product:
+  offer:
+    entry: "A primeira tela do seu site redesenhada, em imagem, em três dias"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    booking_url: ""          # o seu link de agenda, se tiver
+    meeting_duration: "25 minutes"
+
+icp:
+  industries: ["contador"]
+  company_size: "3-25 funcionários"
+  titles: ["Owner", "CEO", "Founder", "Dono", "Dona", "Sócio", "Sócia", "Proprietário", "Proprietária", "Diretor", "Diretora"]
+  geography:
+    - "Goiânia, Goiás, Brazil"
+    - "Aparecida de Goiânia, Goiás, Brazil"
+  hiring_signals: []
+
+writer:
+  email_rules: "skills/email_rules.md"
+  sequence_length: 3
+
+channels:
+  email:
+    provider: "smtp"
+    require_approval: true
+    max_daily_sends: 30
+    warmup:
+      start_date: "2027-01-05"   # o dia em que você ligar o aquecimento
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+    send_window:
+      start: "09:00"
+      end: "16:30"
+      weekdays_only: true
+      recipient_timezone: true
+
+usage:
+  max_daily_claude_percent: 60
+  quiet_hours:
+    start: "20:00"
+    end: "08:00"
+    timezone: "America/Sao_Paulo"
+
+compliance:
+  postal_address: "[sua empresa, CNPJ, endereço]"
+  opt_out_line: "Se preferir não receber, responda sair e eu paro por aqui."
+  do_not_contact:
+    - "dominio-do-seu-cliente.com.br"
+  precleared:
+    enabled: false
+
+# grupo: tem NO_SCHEMA_MARKUP e SITE_PAGE_COUNT até 6; tira INCUMBENT_AGENCY</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><h3 class="sub">Como o e-mail deve soar</h3><blockquote>Oi, Renato. Abri o site da Prumo Contábil pelo celular e os serviços só aparecem depois de muita rolagem. Quem procura contador costuma decidir rápido. Quer ver como ficaria a primeira tela reorganizada?</blockquote><p>A empresa é fictícia. O agente escreve a partir do que encontrar no site de verdade.</p></div></details><details class="cx"><summary>Automação de atendimento para imobiliárias, em Londrina</summary><div><dl class="obj"><dt>Quem vende</dt><dd>Quem monta automações e atendimento com IA.</dd><dt>Oferta</dt><dd>Um teste do tempo de resposta fora do horário, com relatório. Você mesmo faz o teste antes de contar o resultado.</dd><dt>Sinal obrigatório</dt><dd>RUNNING_GOOGLE_ADS: paga por contato que precisa ser respondido.</dd><dt>Desqualifica</dt><dd>INCUMBENT_AGENCY.</dd><dt>Busca</dt><dd>Serper, que tem cota gratuita. A gratuita do mapa não reconhece imobiliária.</dd></dl><figure class="bloco"><figcaption><span><span><small>Arquivo de configuração</small>sellbird.local.yaml</span></span><button type="button" class="copiar" aria-label="Copiar sellbird.local.yaml">Copiar</button></figcaption><pre class="curto" tabindex="0">product:
+  offer:
+    entry: "Um teste do seu atendimento fora do horário, com o tempo de resposta anotado"
+    goal: "book_call"
+    booking_method: "suggest_times"
+    booking_url: ""          # o seu link de agenda, se tiver
+    meeting_duration: "30 minutes"
+
+icp:
+  industries: ["imobiliária"]
+  keyword_variants:
+    "imobiliária": ["corretora de imóveis", "aluguel de imóveis"]
+  company_size: "8-60 funcionários"
+  titles: ["Owner", "CEO", "Founder", "Dono", "Dona", "Sócio", "Sócia", "Proprietário", "Proprietária", "Diretor", "Diretora"]
+  geography:
+    - "Londrina, Paraná, Brazil"
+  hiring_signals: ["atendente", "recepcionista"]
+
+writer:
+  email_rules: "skills/email_rules.md"
+  sequence_length: 3
+
+channels:
+  email:
+    provider: "smtp"
+    require_approval: true
+    max_daily_sends: 30
+    warmup:
+      start_date: "2027-01-05"   # o dia em que você ligar o aquecimento
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+    send_window:
+      start: "09:00"
+      end: "16:30"
+      weekdays_only: true
+      recipient_timezone: true
+
+usage:
+  max_daily_claude_percent: 60
+  quiet_hours:
+    start: "20:00"
+    end: "08:00"
+    timezone: "America/Sao_Paulo"
+
+compliance:
+  postal_address: "[sua empresa, CNPJ, endereço]"
+  opt_out_line: "Se preferir não receber, responda sair e eu paro por aqui."
+  do_not_contact:
+    - "dominio-do-seu-cliente.com.br"
+  precleared:
+    enabled: false
+
+# buscar com: sellbird discover --provider serper --max-spend 1.00
+# grupo: tem RUNNING_GOOGLE_ADS; tira INCUMBENT_AGENCY</pre><button type="button" class="abrir" aria-expanded="false">Ver o texto inteiro</button></figure><h3 class="sub">Como o e-mail deve soar</h3><blockquote>Oi, Sílvia. Vi que a Morada Norte anuncia no Google e que o contato do site é só um formulário. Posso testar uma mensagem à noite e te mandar quanto tempo levou para voltar?</blockquote><p>A empresa é fictícia. O agente escreve a partir do que encontrar no site de verdade.</p></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-exemplos"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#campanha">Campanha</a><a class="prox" href="#aprovar">Aprovar</a></nav></section>
+<section class="mod" id="m-aprovar" data-m="aprovar" hidden><header><p class="tc">Passo 6 de 7</p><h1 tabindex="-1">Aprove o primeiro lote</h1><p class="lead">A aprovação vem ligada: nenhum e-mail sai sem o seu clique. É nesta revisão que a campanha fica boa.</p></header>
+<h2>1. Defina as regras do texto</h2><p>Sem ajuste, o agente segue um roteiro escrito em inglês, com abertura abaixo de 75 palavras. Para soar como você, em português, ele precisa de um documento com as suas preferências.</p><div class="ped"><p><b>Quando usar.</b> Antes do primeiro rascunho.</p><p><b>O que preencher.</b> A sua assinatura.</p><p><b>O que você recebe.</b> O arquivo de regras e três exemplos para você julgar.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Regras do e-mail</span></span><button type="button" class="copiar" aria-label="Copiar Regras do e-mail">Copiar</button></figcaption><pre class="" tabindex="0">Vamos gravar o meu jeito de escrever. Peça que eu cole duas mensagens que já mandei a clientes e observe o tom. Depois crie skills/email_rules.md, aponte writer.email_rules para ele no sellbird.local.yaml e inclua:
+- português do Brasil, frases curtas, como uma pessoa falando com outra;
+- primeiro e-mail de até 60 palavras: o que foi visto, o efeito disso e uma pergunta que se responde com sim ou não;
+- segundo traz um exemplo do que eu faria; terceiro avisa que é o último;
+- nada de link no primeiro, de elogio genérico ou de adjetivo sobre o meu próprio serviço;
+- assunto com até 4 palavras, em minúsculas;
+- fecho com [seu nome], [função], [sua marca] e [contato].
+Preencha também, em português, compliance.opt_out_line, postal_address, do_not_contact, o horário de Brasília (America/Sao_Paulo) e os dias úteis como período de disparo. Antes de gravar, escreva três amostras para firmas fictícias e espere a minha opinião.</pre></figure><h2>2. Confira as afirmações</h2><p>O agente lê o site de forma automática. Um botão de agendamento que demora a carregar, ou que está em outra página, vira uma frase errada no e-mail.</p><div class="ped"><p><b>Quando usar.</b> Sempre que houver rascunhos novos.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> Uma tabela dizendo o que está certo, errado ou sem confirmação.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Revisão do lote</span></span><button type="button" class="copiar" aria-label="Copiar Revisão do lote">Copiar</button></figcaption><pre class="" tabindex="0">Seja o meu revisor antes de eu aprovar. Para cada rascunho na fila, separe as frases que afirmam algo sobre a empresa e abra o site em um navegador de verdade para testar uma a uma, inclusive no tamanho de celular. Para agendamento, procure também WhatsApp, Doctoralia e outros sistemas usados no Brasil. Classifique cada rascunho: pode aprovar, precisa editar (com a frase nova) ou recusar (com o motivo). Na dúvida, não marque como certo. Salve a tabela em 3-emails. Os botões de aprovar são meus.</pre></figure><h2>3. Aprove no painel</h2><ol class="num"><li>Peça “Abra o Sellbird” no Claude.</li><li>Entre em <b>Outbound</b> e abra a fila <b>Waiting for you</b>.</li><li>Leia o motivo que aparece acima de cada rascunho.</li><li>Tecle <b>A</b> para aprovar, <b>E</b> para editar ou <b>R</b> para recusar. <b>J</b> e <b>K</b> passam para o próximo.</li></ol><p>Há ainda um filtro automático, que segura a mensagem se sobrou alguma lacuna do modelo, se usa expressão vetada, se passou do tamanho, se leva links em excesso ou se o destinatário não pode receber. Mesmo assim, aprove uma por vez.</p><details class="cx"><summary>Comandos da fila</summary><div><figure class="bloco"><figcaption><span><span><small>Comandos que o Claude roda</small>Fila</span></span><button type="button" class="copiar" aria-label="Copiar Fila">Copiar</button></figcaption><pre class="" tabindex="0">sellbird dashboard
+sellbird outbox
+sellbird sending pause
+sellbird sending resume</pre></figure></div></details><h2>Piloto automático</h2><p>É o modo em que os e-mails saem sem o seu clique. Deixe desligado até ter aprovado alguns lotes e gostado do que leu. Para ligar, vá em <b>Set up</b>, <b>Sending and keys</b>, e digite <code>autopilot</code>. Para desligar basta um clique. Nesse modo, ficam retidas para você as mensagens que citam site ou número de terceiros, falam em transferir dinheiro ou repetem as ordens internas do agente. Limites, horário, aquecimento e pedidos de saída continuam valendo.</p><h2>Confira antes do primeiro clique</h2><p>Abra um rascunho e responda em voz alta:</p><ul class="ver"><li>Se eu fosse o dono, entenderia em uma leitura por que recebi isto?</li><li>Consigo mostrar, no site dele, o que o texto afirma?</li><li>Se ele disser “sim” hoje, consigo cumprir o que prometi?</li><li>Ele sabe quem eu sou e como parar de receber?</li><li>Esta empresa não é cliente minha nem concorrente?</li><li>O <code>sellbird warmup</code> já diz READY?</li></ul><p>Um “não” já basta para editar ou recusar.</p><h2>Ajustes para o Brasil</h2><dl class="obj"><dt>Idioma</dt><dd>O português entra pelo arquivo de regras.</dd><dt>Fuso</dt><dd>De fábrica o relógio segue Nova York. Ajuste para America/Sao_Paulo.</dd><dt>Cargos</dt><dd>Sócio e proprietário podem passar sem ser lidos. Liste os cargos nos dois idiomas e use o Hunter quando faltar o nome.</dd><dt>Sinais</dt><dd>A leitura de agendamento e de crédito de agência foi feita para sites em inglês. Confira no site.</dd><dt>LGPD</dt><dd>Use contato profissional que a empresa publicou, fale com quem cuida do assunto e diga quem você é. Pedido de saída é definitivo no Sellbird.</dd><dt>PreCleared</dt><dd>Não atende remetente do Brasil. Deixe desligado.</dd></dl><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>Não aparece rascunho</dt><dd>Confira se os sinais foram confirmados, se há endereço verificado e se o ciclo está ligado.</dd><dt>O painel diz “locked”</dt><dd>Abra pelo link que o comando sellbird dashboard mostra, ou peça “Abra o Sellbird”.</dd><dt>Rascunho veio em inglês</dt><dd>O writer.email_rules não está apontando para o arquivo. Peça ao Claude para conferir qual configuração está em uso.</dd></dl></div></details>
+<div class="tarefas"><label><input type="checkbox" id="k-aprovar"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#exemplos">Exemplos</a><a class="prox" href="#rodar">Rodar</a></nav></section>
+<section class="mod" id="m-rodar" data-m="rodar" hidden><header><p class="tc">Passo 7 de 7</p><h1 tabindex="-1">Rode e acompanhe</h1><p class="lead">Com o ciclo ligado, o agente trabalha em rodadas de um quarto de hora: olha as pendências, resolve uma, anota o que fez e espera a próxima. Máquina desligada, nada acontece.</p></header>
+<h2>1. Ligue o ciclo</h2><div class="ped"><p><b>Quando usar.</b> Depois de revisar o primeiro lote.</p><p><b>O que preencher.</b> Nada.</p><p><b>O que você recebe.</b> O ícone perto do relógio, o ciclo rodando e a forma de parar.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Ligar o agente</span></span><button type="button" class="copiar" aria-label="Copiar Ligar o agente">Copiar</button></figcaption><pre class="" tabindex="0">Ligue o Sellbird: rode sellbird autostart install, abra com sellbird tray, me peça para iniciar o agente pelo ícone perto do relógio e confirme com sellbird status que o ciclo está rodando. Me mostre como pausar os envios e como retomar.</pre></figure><details class="cx"><summary>Comandos do ciclo</summary><div><figure class="bloco"><figcaption><span><span><small>Comandos que o Claude roda</small>Ciclo</span></span><button type="button" class="copiar" aria-label="Copiar Ciclo">Copiar</button></figcaption><pre class="" tabindex="0">sellbird run                  # começa a trabalhar nesta janela
+sellbird tray                 # ícone perto do relógio
+sellbird autostart install    # faz o ícone subir junto com o sistema
+sellbird status
+sellbird usage                # consumo da sua assinatura
+sellbird export               # lista em CSV
+sellbird sending pause        # para todos os envios</pre></figure></div></details><div class="certo"><b>Quando dá certo</b><p>O painel mostra em <b>Today</b> o que o agente fez e o que espera por você.</p></div><h2>2. A primeira semana</h2><dl class="obj"><dt>Primeiro dia: preparar</dt><dd>Feche a oferta, revise a ficha do treino, salve o perfil de cliente, ative as pistas e ligue o aquecimento, anotando no arquivo quando ele começou.</dd><dt>Segundo e terceiro: conferir nomes</dt><dd>Na lista de empresas de People, olhe a pontuação e o motivo de alguma ter ficado sem contato. O comando sellbird companies gera uma planilha.</dd><dt>Até o fim da semana: afinar o texto</dt><dd>Nas primeiras levas, leia tudo, mensagem por mensagem, e corrija o seu documento de regras; o ajuste vale já na rodada seguinte.</dd><dt>A partir do dia 15: o envio</dt><dd>São 5 no primeiro dia de disparo, com 3 a mais a cada dia, até o teto que você escolheu.</dd><dt>Devoluções</dt><dd>Se passar de 3 em cada 100, suspenda e limpe os contatos. Aos 5% o próprio programa trava os disparos.</dd><dt>Respostas e saídas</dt><dd>Abra Outbound, Replies, uma vez por dia. A sequência para sozinha quando a pessoa responde, aceita ou pede para sair.</dd><dt>Placar e consumo</dt><dd>A área Numbers mostra o funil até a reunião, por período. Em Model usage está o gasto da assinatura; de fábrica o agente segura o ritmo ao chegar em 80% da cota diária.</dd></dl><h2>3. Responda quem se interessou</h2><div class="ped"><p><b>Quando usar.</b> Quando aparecer uma resposta.</p><p><b>O que preencher.</b> Nome, empresa e o seu link de agenda.</p><p><b>O que você recebe.</b> Uma resposta pronta esperando aprovação.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Responder um interessado</span></span><button type="button" class="copiar" aria-label="Copiar Responder um interessado">Copiar</button></figcaption><pre class="" tabindex="0">Chegou resposta de [nome], da [empresa]. Recupere a troca de mensagens e descreva o tom da pessoa (interessada, desconfiada, ocupada ou saindo) e o que ela está pedindo. Escreva uma resposta do tamanho da dela, com um único próximo passo: [entregar o que prometi / meu link de agenda]. Se ela tiver uma dúvida, responda só essa dúvida, sem novo discurso. Se quiser sair, agradeça em uma linha e confirme que não haverá outra mensagem. Deixe na fila para eu aprovar.</pre></figure><h2>4. Revise a semana</h2><div class="ped"><p><b>Quando usar.</b> Toda sexta-feira.</p><p><b>O que preencher.</b> O nome da campanha.</p><p><b>O que você recebe.</b> Os números e três ajustes para a semana seguinte.</p></div><figure class="bloco"><figcaption><span><i class="cl" aria-hidden="true"></i><span><small>Cole no Claude</small>Relatório semanal</span></span><button type="button" class="copiar" aria-label="Copiar Relatório semanal">Copiar</button></figcaption><pre class="" tabindex="0">Reunião de sexta da campanha [nome]. Me entregue em uma página, salva em 4-relatorios: o caminho de empresa achada até reunião, com os números de cada etapa; o que mudou desde a semana passada; o e-mail que mais recebeu resposta e o que mais foi ignorado; devoluções e saídas; uso do plano do Claude; e o resultado do sellbird warmup. Escolha uma única mudança para testar na próxima semana, diga o que esperamos ver e só aplique depois do meu sim.</pre></figure><details class="cx"><summary>Se der errado</summary><div><dl class="obj"><dt>O agente não faz nada durante o dia</dt><dd>Confira o horário de silêncio e se o limite de uso do Claude foi atingido. O sellbird status mostra.</dd><dt>Os e-mails caem no spam</dt><dd>Quase sempre é o domínio. Confira SPF, DKIM e DMARC, veja se o aquecimento rodou e corte o volume pela metade.</dd><dt>Preciso parar agora</dt><dd>Rode sellbird sending pause. Nada se perde.</dd><dt>Onde ficam os meus dados</dt><dd>No seu computador, na pasta do Sellbird: data/sellbird.db, .env e sellbird.local.yaml.</dd></dl></div></details><h2>Links oficiais</h2><ul class="ver"><li><a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">Sellbird no GitHub</a></li><li><a href="https://sellbird.ai/" target="_blank" rel="noopener">Site do Sellbird (versão hospedada em breve)</a></li><li><a href="https://github.com/ethanplusai/sellbird/blob/main/docs/signals-and-pipeline.md" target="_blank" rel="noopener">Sinais e fontes de busca</a></li><li><a href="https://github.com/ethanplusai/sellbird/blob/main/docs/approval-and-sending.md" target="_blank" rel="noopener">Aprovação e envio</a></li><li><a href="https://github.com/ethanplusai/sellbird/blob/main/docs/deliverability.md" target="_blank" rel="noopener">Descadastro, domínio e aquecimento</a></li><li><a href="https://github.com/ethanplusai/sellbird/blob/main/docs/skills-and-agents.md" target="_blank" rel="noopener">Agentes e regras de texto</a></li><li><a href="https://github.com/ethanplusai/sellbird/blob/main/docs/configuration.md" target="_blank" rel="noopener">Configuração e comandos</a></li><li><a href="https://github.com/ethanplusai/sellbird/blob/main/docs/troubleshooting.md" target="_blank" rel="noopener">Solução de problemas</a></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Preços do Claude</a></li><li><a href="https://claude.com/download" target="_blank" rel="noopener">Aplicativo do Claude</a></li></ul><div class="dica"><h3>Dica do Matheus</h3><p>Antes de pedir os rascunhos, escreva você mesmo um e-mail para uma empresa real da lista. Se travar na oferta, o problema está nela, e é melhor descobrir antes de o agente escrever cinquenta.</p></div>
+<div class="tarefas"><label><input type="checkbox" id="k-rodar"><span>Fiz este passo</span></label></div>
+<nav class="passar" aria-label="Outros passos"><a class="ant" href="#aprovar">Aprovar</a><span></span></nav></section>
+</main>
+</div>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i), todos=(s,r)=>[...(r||document).querySelectorAll(s)];
+const guarda={ler(){try{return JSON.parse(localStorage.getItem('guia-clientes-v1'))||{}}catch(e){return{}}},
+  gravar(v){try{localStorage.setItem('guia-clientes-v1',JSON.stringify(v))}catch(e){}}};
+const dados=guarda.ler(), marcas=dados.marcas||{};
+let relogio=[], escolhido=0;
+let aberto=false, primeiro='', atual='visao';
+const ids=todos('.mod').map(m=>m.dataset.m);
+function mostrar(id,foco){
+  if(!ids.includes(id))id='visao';atual=id;
+  todos('.mod').forEach(m=>m.hidden=m.dataset.m!==id);
+  todos('#indice a').forEach(a=>a.dataset.m===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('onde').textContent='Passo '+(ids.indexOf(id)+1)+' de '+ids.length;
+  $('lateral').classList.remove('aberta');$('abre').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);if(foco)$('m-'+id).querySelector('h1').focus({preventScroll:true});
+}
+function ir(id){try{history.replaceState(null,'','#'+id)}catch(e){}mostrar(id,true)}
+function abrir(){aberto=true;relogio.forEach(clearTimeout);$('entrada').hidden=true;$('guia').hidden=false;
+  $('ola').textContent=primeiro?primeiro+', o guia está aberto.':'O guia está aberto.';
+  mostrar(location.hash.slice(1)||atual,false)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!aberto)return;
+  const id=a.getAttribute('href').slice(1);if(ids.includes(id)){e.preventDefault();ir(id)}});
+addEventListener('hashchange',()=>{if(aberto)mostrar(location.hash.slice(1),true)});
+$('abre').addEventListener('click',()=>$('abre').setAttribute('aria-expanded',$('lateral').classList.toggle('aberta')));
+const regras={
+  nome:v=>v.trim().length>=2&&/\p{L}{2}/u.test(v)?'':'Escreva o seu nome.',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Confira o e-mail, no formato nome@provedor.com.',
+  zap:v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{11}$)/,'');return /^[1-9]{2}9\d{8}$/.test(d)?'':'Informe o celular com DDD, 11 dígitos.'}};
+function validar(id){const m=regras[id]($(id).value);$('e-'+id).textContent=m;$(id).setAttribute('aria-invalid',!!m);return !m}
+Object.keys(regras).forEach(id=>$(id).addEventListener('input',()=>{if($(id).getAttribute('aria-invalid')==='true')validar(id)}));
+$('zap').addEventListener('input',e=>{if(e.inputType&&e.inputType.startsWith('delete'))return;
+  let d=e.target.value.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);
+  e.target.value=d.length>7?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+$('aceite').addEventListener('change',()=>$('e-aceite').textContent='');
+$('form').addEventListener('submit',async ev=>{ev.preventDefault();
+  const ruins=Object.keys(regras).filter(id=>!validar(id));
+  $('e-aceite').textContent=$('aceite').checked?'':'Marque a caixa para continuar.';
+  if(ruins.length||!$('aceite').checked){$(ruins[0]||'aceite').focus();return}
+  const botao=$('form').querySelector('.botao');if(botao.disabled)return;
+  const corpo={material:'guia-clientes-novos',nome:$('nome').value,email:$('email').value,whatsapp:$('zap').value,consentimento:true,site_empresa:$('site_empresa').value};
+  const q=new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(u=>corpo[u]=q.get(u)||'');
+  botao.disabled=true;botao.textContent='Abrindo…';$('falha').textContent='';
+  try{
+    const r=await fetch('/api/guia',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo),signal:AbortSignal.timeout(15000)});
+    const d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.erro||r.status);
+    primeiro=$('nome').value.trim().split(/\s+/)[0];dados.liberado=primeiro;guarda.gravar(dados);$('form').reset();abrir();
+  }catch(e){$('falha').textContent='Não foi possível salvar agora. Confira a sua internet e toque em "Abrir o guia" de novo.'}
+  botao.disabled=false;botao.textContent='Abrir o guia';
+});
+
+
+/* progresso: fica só neste navegador */
+const caixas=todos('.tarefas input');
+function pintar(){
+  const n=caixas.filter(c=>c.checked).length, pc=caixas.length?Math.round(n/caixas.length*100):0;
+  $('conta').textContent=pc+'%';$('barra').style.width=pc+'%';
+  todos('.mod').forEach(m=>{const t=todos('.tarefas input',m),f=t.filter(c=>c.checked).length;
+    $('indice').querySelector('a[data-m="'+m.dataset.m+'"] em').textContent=t.length?(f===t.length?'ok':f+'/'+t.length):''});
+}
+caixas.forEach(c=>{c.checked=!!marcas[c.id];c.addEventListener('change',()=>{marcas[c.id]=c.checked;dados.marcas=marcas;guarda.gravar(dados);pintar()})});
+pintar();
+todos('.copiar').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.bloco').querySelector('pre');
+  const fim=t=>{b.textContent=t;b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},2200)};
+  try{await navigator.clipboard.writeText(pre.textContent);fim('Copiado')}
+  catch(e){pre.classList.add('tudo');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);fim('Selecionado')}
+}));
+todos('.abrir').forEach(b=>b.addEventListener('click',()=>{const t=b.previousElementSibling.classList.toggle('tudo');b.textContent=t?'Recolher':'Ver o texto inteiro';b.setAttribute('aria-expanded',t)}));
+/* exemplo animado da capa */
+const EX=[
+ ['Buscar','Ache restaurantes em Joinville que já anunciam.',['Procuro as casas na cidade.','Leio o site de cada um.','Dou uma nota de 0 a 100.']],
+ ['Escrever','Escreva o primeiro e-mail para as melhores empresas.',['Acho quem decide.','Confiro o endereço.','Escrevo menos de 75 palavras.']],
+ ['Aprovar','O que está esperando o meu ok?',['Mostro cada rascunho.','Explico por que escolhi a empresa.','Só envio depois do seu clique.']],
+ ['Medir','Como foi a campanha nesta semana?',['Conto envios e respostas.','Separo quem quer conversar.','Sugiro o próximo ajuste.']]];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const depois=(t,f)=>relogio.push(setTimeout(f,t));
+function exemplo(n){
+  relogio.forEach(clearTimeout);relogio=[];escolhido=n;
+  const [,pedido,passos]=EX[n], d=$('digita');
+  todos('#exemplos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  $('passos').textContent='';d.textContent='';d.className='digitando';
+  const linha=t=>{const li=document.createElement('li');li.textContent=t;$('passos').appendChild(li)};
+  if(calmo){d.textContent=pedido;d.className='';passos.forEach(linha);return}
+  [...pedido].forEach((_,i)=>depois(250+i*28,()=>d.textContent=pedido.slice(0,i+1)));
+  const t=250+pedido.length*28+400;
+  depois(t,()=>d.className='');
+  passos.forEach((p,i)=>depois(t+200+i*600,()=>linha(p)));
+  depois(t+200+passos.length*600+3600,()=>exemplo((n+1)%EX.length));
+}
+EX.forEach(([nome],i)=>{const b=document.createElement('button');b.type='button';b.textContent=nome;b.addEventListener('click',()=>exemplo(i));$('exemplos').appendChild(b)});
+exemplo(0);
+/* ferramentas do passo 1 */
+todos('.ferramentas button').forEach(b=>b.addEventListener('click',()=>{
+  const c=b.closest('.ferramentas');todos('button',c).forEach(x=>x.setAttribute('aria-pressed',x===b));c.querySelector('output').textContent=b.dataset.txt}));
+$('recomecar').addEventListener('click',()=>{aberto=false;$('guia').hidden=true;$('entrada').hidden=false;window.scrollTo(0,0);exemplo(escolhido)});
+
+/* mantém a tela quando a página é republicada */
+const h=window.claude&&window.claude.hot;
+const volta=d=>{if(d&&d.aberto){primeiro=d.primeiro||'';atual=d.atual||'visao';abrir()}};
+if(typeof dados.liberado==='string'){primeiro=dados.liberado;abrir()}
+if(h){if(h.snapshot)h.snapshot(()=>({aberto,primeiro,atual}));h.ready?h.ready(volta):volta(h.data)}
+})();
+</script>
+</body>
+</html>
