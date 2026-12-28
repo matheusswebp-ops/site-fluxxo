@@ -13,6 +13,7 @@ const PREFIXO = 'g:';
 const MATERIAIS = {
   'guia-editor': 'Edição de Reels',
   'guia-clientes-novos': 'Agente que acha clientes',
+  'guia-site': 'Pedir um site pro Claude',
 };
 const HASH_SENHA = 'a34d4ee787dd7a4a5322cc440c69765014fd1cf94dcf84424dd3c34a72f76787';
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
